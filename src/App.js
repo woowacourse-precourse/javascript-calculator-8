@@ -21,8 +21,18 @@ class App {
   }
 
   calculate(input) {
-    // 계산 로직
-    return 0;
+    //빈 문자열
+    if (input === '') {
+      return 0;
+    }
+
+    //기본구분자 처리
+    const numbers = input.split(/[,:]/);
+    const sum = numbers.reduce((a, b) => {
+      return a + Number(b);
+    }, 0);
+
+    return sum;
   }
 }
 
