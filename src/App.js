@@ -16,6 +16,7 @@ class App {
 
     const { delimiter, numberString, isCustom } = this.parseInput(input);
     const numbers = this.splitNumbers(numberString, delimiter, isCustom);
+    this.validateNumbers(numbers);
     return numbers.reduce((sum, num) => sum + num, 0);
   }
 
@@ -38,7 +39,21 @@ class App {
       ? delimiter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
       : delimiter;
     const regex = new RegExp(regexPattern);
-    return numberString.split(regex).map((str) => Number(str));
+    return numberString.split(regex).map((str) => {
+      const num = Number(str);
+      if (isNaN(num)) {
+        throw new Error("[ERROR] 숫자가 아닌 값이 포함되어 있습니다.");
+      }
+      return num;
+    });
+  }
+
+  validateNumbers(numbers) {
+    numbers.forEach((num) => {
+      if (num < 0) {
+        throw new Error("[ERROR] 음수는 입력할 수 없습니다.");
+      }
+    });
   }
 }
 
