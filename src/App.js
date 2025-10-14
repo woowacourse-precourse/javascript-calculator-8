@@ -14,13 +14,31 @@ class App {
       return 0;
     }
 
-    const numbers = this.splitNumbers(input);
+    const { delimiter, numberString, isCustom } = this.parseInput(input);
+    const numbers = this.splitNumbers(numberString, delimiter, isCustom);
     return numbers.reduce((sum, num) => sum + num, 0);
   }
 
-  splitNumbers(input) {
-    const regex = new RegExp(",|:");
-    return input.split(regex).map((str) => Number(str));
+  parseInput(input) {
+    if (input.startsWith("//")) {
+      const delimiterEndIndex = input.indexOf("\\n");
+      if (delimiterEndIndex === -1) {
+        throw new Error("[ERROR] 커스텀 구분자 형식이 올바르지 않습니다.");
+      }
+      const customDelimiter = input.substring(2, delimiterEndIndex);
+      const numberString = input.substring(delimiterEndIndex + 2);
+      return { delimiter: customDelimiter, numberString, isCustom: true };
+    }
+
+    return { delimiter: ",|:", numberString: input, isCustom: false };
+  }
+
+  splitNumbers(numberString, delimiter, isCustom) {
+    const regexPattern = isCustom
+      ? delimiter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+      : delimiter;
+    const regex = new RegExp(regexPattern);
+    return numberString.split(regex).map((str) => Number(str));
   }
 }
 
