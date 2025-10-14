@@ -13,7 +13,14 @@ class App {
     if (input === "") {
       return 0;
     }
-    return 0;
+
+    const numbers = this.splitNumbers(input);
+    return numbers.reduce((sum, num) => sum + num, 0);
+  }
+
+  splitNumbers(input) {
+    const regex = new RegExp(",|:");
+    return input.split(regex).map((str) => Number(str));
   }
 }
 
