@@ -1,3 +1,3 @@
-const CUSTOM_DELIMITER_REGEXP = /^\/\/(.*)\\n/g;
+const CUSTOM_DELIMITER_REGEXP = /^\/\/(.*)\\n/;
 
 export { CUSTOM_DELIMITER_REGEXP };
