@@ -1,6 +1,7 @@
+import { CUSTOM_DELIMITER_REGEXP } from "./constants/delimiter.js";
+
 const parseCustomDelimiter = (inputValue) => {
-  const customDelimiterRegexp = /^\/\/(.*)\\n/gm;
-  const matchedResult = customDelimiterRegexp.exec(inputValue);
+  const matchedResult = CUSTOM_DELIMITER_REGEXP.exec(inputValue);
 
   if (!matchedResult) return false;
 
