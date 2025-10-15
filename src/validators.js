@@ -9,3 +9,9 @@ function validateIsNumeric(tokens) {
       throw new Error("[ERROR] 숫자가 아닌 값이 포함되어 있습니다.");
   });
 }
+
+function validateNoNegativeNumbers(tokens) {
+  tokens.forEach((token) => {
+    if (Number(token) < 0) throw new Error("[ERROR] 음수는 허용되지 않습니다.");
+  });
+}
