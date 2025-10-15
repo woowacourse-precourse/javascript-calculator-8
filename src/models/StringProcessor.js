@@ -1,4 +1,5 @@
 import Numbers from '../domains/Numbers.js';
+import { validateNumericValue } from '../utils/validators.js';
 
 class StringProcessor {
   removeDelimiterPrefix(string) {
@@ -8,7 +9,10 @@ class StringProcessor {
   parseNumbers(string, delimiters) {
     const delimiterPattern = new RegExp(`[${delimiters.join('')}]`);
     const tokens = string.split(delimiterPattern);
-    const parsedNumbers = tokens.map((token) => Number(token));
+    const parsedNumbers = tokens.map((token) => {
+      validateNumericValue(token);
+      return Number(token);
+    });
     return new Numbers(parsedNumbers);
   }
 }
