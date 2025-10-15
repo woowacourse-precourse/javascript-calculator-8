@@ -4,7 +4,7 @@ async function userInput() {
   const input = await Console.readLineAsync(MESSAGES.START);
 
   if (input.trim() === "") {
-    return 0;
+    throw new Error(VALIDATES.INPUT);
   }
 
   return input;
