@@ -1,9 +1,8 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
+import { INPUT_MESSAGE } from "../constants/message";
 
 const readUserInput = async () => {
-  const input = await MissionUtils.Console.readLineAsync(
-    "덧셈할 문자열을 입력해주세요.\n"
-  );
+  const input = await MissionUtils.Console.readLineAsync(INPUT_MESSAGE);
 
   return input;
 };
