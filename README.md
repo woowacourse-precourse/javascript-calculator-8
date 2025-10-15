@@ -58,7 +58,7 @@
 ### validators.js
 
 - [x] `validateCustomDelimiterFormat()` : 커스텀 구분자 지정 형식을 검증하는 기능
-- [ ] `validateNonEmptySplitValues()` : 빈 토큰이 아닌지 검증하는 기능 (구분자가 연속되거나 문자열의 시작/끝에 위치한 경우)
+- [x] `validateNonEmptySplitValues()` : 빈 토큰이 아닌지 검증하는 기능 (구분자가 연속되거나 문자열의 시작/끝에 위치한 경우)
 - [x] `validateIsNumeric()` : 토큰이 모두 숫자인지 검증하는 기능
 - [x] `validateNoNegativeNumbers()` : 토큰이 음수가 아닌지 검증하는 기능
 - [ ] `validateAllowedDelimiters()` : 정의된 구분자만 사용했는지 검증하는 기능
