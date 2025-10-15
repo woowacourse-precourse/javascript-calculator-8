@@ -23,6 +23,17 @@ function validateInput(numbers) {
     }
 }
 
+/* 4. ===== 계산 및 출력 ===== */
+function calculate(numbers) {
+    const convertNumbers = [...numbers].map(Number);
+    let result = 0;
+
+    for (let add of convertNumbers) {
+        result += add;
+    }
+    return MissionUtils.Console.print(`결과 : ${result}`);
+}
+
 class App {
     async run() {
         /* 1. ===== 입력(input) ===== */
@@ -50,8 +61,10 @@ class App {
             const customDelimiterNums = actualString.split(customDelimiter);
 
             validateInput(customDelimiterNums);
+            calculate(customDelimiterNums);
         } else {
             validateInput(nums);
+            calculate(nums);
         }
     }
 }
