@@ -1,13 +1,16 @@
 import DelimitersParser from './DelimitersParser.js';
-import StringProcessor from './StringProcessor.js';
+import DelimiterPrefixRemover from './DelimiterPrefixRemover.js';
+import NumbersParser from './NumbersParser.js';
 
 class Calculator {
   #delimitersParser;
-  #stringProcessor;
+  #delimiterPrefixRemover;
+  #numbersParser;
 
   constructor() {
     this.#delimitersParser = new DelimitersParser();
-    this.#stringProcessor = new StringProcessor();
+    this.#delimiterPrefixRemover = new DelimiterPrefixRemover();
+    this.#numbersParser = new NumbersParser();
   }
 
   calculate(input) {
@@ -15,8 +18,8 @@ class Calculator {
       return 0;
     }
     const delimiters = this.#delimitersParser.parse(input);
-    const calculationString = this.#stringProcessor.removeDelimiterPrefix(input);
-    const numbers = this.#stringProcessor.parseNumbers(
+    const calculationString = this.#delimiterPrefixRemover.removePrefix(input);
+    const numbers = this.#numbersParser.parse(
       calculationString,
       delimiters.getDelimiters(),
     );
