@@ -2,15 +2,19 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 
 class App {
   async run() {
-    const input = await MissionUtils.Console.readLineAsync(
-      "덧셈할 문자열을 입력해 주세요.\n"
-    );
-    const separatorArray = [":", ","];
-    let targetInput = this.addCustomSeperator(input, separatorArray);
+    try {
+      const input = await MissionUtils.Console.readLineAsync(
+        "덧셈할 문자열을 입력해 주세요.\n"
+      );
+      const separatorArray = [":", ","];
+      let targetInput = this.addCustomSeperator(input, separatorArray);
 
-    const result = this.calculate(targetInput, separatorArray);
+      const result = this.calculate(targetInput, separatorArray);
 
-    MissionUtils.Console.print(`결과 : ${result}`);
+      MissionUtils.Console.print(`결과 : ${result}`);
+    } catch {
+      MissionUtils.Console.print("[ERROR]");
+    }
   }
 
   addCustomSeperator(input, separatorArray) {
