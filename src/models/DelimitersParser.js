@@ -1,8 +1,9 @@
 import Delimiters from '../domains/Delimiters.js';
+import { CUSTOM_DELIMITER_PATTERN } from '../constants';
 
 class DelimitersParser {
   parse(string) {
-    const match = string.match(/^\/\/(.)\\n/);
+    const match = string.match(CUSTOM_DELIMITER_PATTERN);
     if (match) {
       return new Delimiters(match[1]);
     }

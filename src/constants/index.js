@@ -6,3 +6,5 @@ export const ERROR_MESSAGES = Object.freeze({
   NEGATIVE_NOT_ALLOWED: '[ERROR] 음수는 입력할 수 없습니다.',
   NON_NUMERIC_NOT_ALLOWED: '[ERROR] 숫자가 아닌 값은 입력할 수 않습니다.',
 });
+
+export const CUSTOM_DELIMITER_PATTERN = /^\/\/(.)\\n/;
