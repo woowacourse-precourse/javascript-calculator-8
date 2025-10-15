@@ -1,3 +1,14 @@
+export default function mySum(input) {
+  const inputArr = input.split("");
+
+  const numbers = parseNumbers(inputArr);
+
+  // 배열의 모든 숫자를 더함
+  const sum = numbers.reduce((acc, cur) => acc + Number(cur), 0);
+
+  return sum;
+}
+
 // 입력받은 문자열을 파싱하여 숫자만 존재하는 배열로 반환하는 함수
 function parseNumbers(arr) {
   let separator = "";
