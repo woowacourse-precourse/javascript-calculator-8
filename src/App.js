@@ -2,11 +2,6 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 
 /* 3. ===== 검증(verify) ===== */
 function validateInput(numbers) {
-    // numbers.length가 1일 경우에 출력되는 배열 ['1,2,3']
-    if (numbers.length < 2) {
-        throw new Error("[ERROR] ❌ 구분자를 찾을 수 없습니다. ❌");
-    }
-
     // 숫자형으로 변환
     const converted = numbers.map(Number);
 
