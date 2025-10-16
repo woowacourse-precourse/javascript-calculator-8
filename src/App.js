@@ -1,6 +1,7 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import check_not_custom_expression from "./check-not-custom-expression.js";
-import parse_not_custom_expression from "./parse-not-custom-expression.js";
+import check_default_expression from "./check-default-expression.js";
+import parse_default_expression from "./parse-default-expression.js";
+import check_custom_expression from "./check-custom-expression.js";
 
 class App {
   async run() {
@@ -12,10 +13,11 @@ class App {
           expression[0] === "/" &&
           expression[1] === "/"
         ) {
+          check_custom_expression(expression);
           return [];
         } else {
-          check_not_custom_expression(expression);
-          parse_not_custom_expression(expression);
+          check_default_expression(expression);
+          parse_default_expression(expression);
         }
         console.log(`결과 : ${expression}`);
       }

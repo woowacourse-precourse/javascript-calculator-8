@@ -1,4 +1,4 @@
-function check_not_custom_expression(expression) {
+function check_default_expression(expression) {
   const allowedPattern = /^[0-9,:;\n/]*$/;
 
   if (!allowedPattern.test(expression)) {
@@ -14,4 +14,4 @@ function check_not_custom_expression(expression) {
   }
 }
 
-export default check_not_custom_expression;
+export default check_default_expression;

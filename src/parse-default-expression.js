@@ -1,4 +1,4 @@
-function parse_not_custom_expression(expression) {
+function parse_default_expression(expression) {
   const split_numbers = [];
   let num = "";
 
@@ -16,4 +16,4 @@ function parse_not_custom_expression(expression) {
   return split_numbers;
 }
 
-export default parse_not_custom_expression;
+export default parse_default_expression;
