@@ -25,7 +25,7 @@ class App {
 
       // 구분자 배열 선언 및 커스텀 구분자 선별
       const separatorArray = [":", ","];
-      let targetInput = this.addCustomSeperator(input, separatorArray);
+      let targetInput = this.addCustomSeparator(input, separatorArray);
 
       // 계산
       const result = this.calculate(targetInput, separatorArray);
@@ -38,24 +38,24 @@ class App {
   }
 
   // 커스텀 구분자 선별
-  addCustomSeperator(input, separatorArray) {
+  addCustomSeparator(input, separatorArray) {
     if (!input.startsWith("//")) {
       return input;
     }
-    const customSeperatorEndIndex = input.indexOf("\\n");
+    const customSeparatorEndIndex = input.indexOf("\\n");
 
     // "//"는 있지만 "\n"이 없는 경우
-    if (customSeperatorEndIndex === -1) {
+    if (customSeparatorEndIndex === -1) {
       throw new Error(ERROR_MESSAGES.MISSING_CUSTOM_SEPARATOR_FORMAT);
     }
-    const customSeperator = input.substring(2, customSeperatorEndIndex);
+    const customSeparator = input.substring(2, customSeparatorEndIndex);
 
-    if (!customSeperator) {
+    if (!customSeparator) {
       throw new Error(ERROR_MESSAGES.EMPTY_CUSTOM_SEPARATOR);
     }
 
-    separatorArray.push(customSeperator);
-    return input.substring(customSeperatorEndIndex + 2);
+    separatorArray.push(customSeparator);
+    return input.substring(customSeparatorEndIndex + 2);
   }
 
   // 계산기
@@ -87,7 +87,7 @@ class App {
 
   // 입력값 검증
   validateInput(input) {
-    if ((input === null) | (input === undefined)) {
+    if (input === null || input === undefined) {
       throw new Error(ERROR_MESSAGES.NULL_OR_UNDEFINED);
     }
 
