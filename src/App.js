@@ -1,8 +1,8 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import check_default_expression from "./check-default-expression.js";
-import parse_default_expression from "./parse-default-expression.js";
-import check_custom_expression from "./check-custom-expression.js";
-import parse_custom_expression from "./parse-custom-expression.js";
+import check_default_expression from "./default/check-default-expression.js";
+import parse_default_expression from "./default/parse-default-expression.js";
+import check_custom_expression from "./custom/check-custom-expression.js";
+import parse_custom_expression from "./custom/parse-custom-expression.js";
 import add_expression from "./add-expression.js";
 
 class App {
@@ -22,7 +22,6 @@ class App {
         const numbers = parse_default_expression(expression);
         answer = add_expression(numbers);
       }
-
       MissionUtils.Console.print(`결과 : ${answer}`);
     } catch (error) {
       MissionUtils.Console.print(error.message);
