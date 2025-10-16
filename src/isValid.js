@@ -1,10 +1,8 @@
 function isValid(input) {
-  if (input === "") return { isValid: true, delimiter: [",", ":"], value: "" };
-
   // 2자리 이하일 때: 숫자만 올 수 있음
   if (input.length <= 2) {
     if (!isNaN(input)) {
-      return { isValid: true, delimiter: [",", ":"], value: input };
+      return { delimiter: [",", ":"], value: input };
     }
     throw new Error(
       "[ERROR] 잘못된 수식입니다. 숫자 또는 올바른 구분자를 포함해야 합니다."
@@ -73,7 +71,7 @@ function isValid(input) {
   }
 
   // 검증 통과
-  return { isValid: true, delimiter, value };
+  return { delimiter, value };
 }
 
 export default isValid;
