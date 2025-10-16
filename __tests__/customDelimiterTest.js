@@ -1,19 +1,30 @@
 import parseCustomDelimiter from "../src/customDelimiter.js";
 
-describe("커스텀 구분자 식별 parseCustomDelimiter", () => {
+describe("parseCustomDelimiter", () => {
   describe("정상 동작", () => {
     test.each([
-      ["기본 구분자가 ,(쉼표)가 포함된", "//,\\n1,2,3", ","],
-      ["기본 구분자가 ;(콜론)이 포함된", "//;\\n1;2;3", ";"],
-      ["숫자가 포함된", "//4\\n14243", "4"],
-      ["여러 숫자로 구성된", "//89\\n1892893", "89"],
-      ["여러 문자로 구성된", "//?^^?\\n1?^^?23", "?^^?"],
-      ["빈 문자열로 구성된", "//\\n1;2;3", ""],
-      ["공백이 포함된", "//  \\n1;2;3", "  "],
-      ["공백과 문자의 조합으로 구성된", "// - \\n1 - 2 - 3", " - "],
-    ])("%s 문자열(%s)의 커스텀 구분자는 '%s'이다.", (_, input, delimiter) => {
-      expect(parseCustomDelimiter(input)).toBe(delimiter);
-    });
+      ["기본 구분자가 ,(쉼표)가 포함된", "//,\\n1,2,3", ",", "1,2,3"],
+      ["기본 구분자가 ;(콜론)이 포함된", "//;\\n1;2;3", ";", "1;2;3"],
+      ["숫자가 포함된", "//4\\n14243", "4", "14243"],
+      ["여러 숫자로 구성된", "//89\\n1892893", "89", "1892893"],
+      ["여러 문자로 구성된", "//?^^?\\n1?^^?23", "?^^?", "1?^^?23"],
+      ["빈 문자열로 구성된", "//\\n1;2;3", "", "1;2;3"],
+      ["공백이 포함된", "//  \\n1;2;3", "  ", "1;2;3"],
+      [
+        "공백과 문자의 조합으로 구성된",
+        "// - \\n1 - 2 - 3",
+        " - ",
+        "1 - 2 - 3",
+      ],
+    ])(
+      "%s 문자열(%s)의 커스텀 구분자는 '%s'이고 계산할 문자열은 '%s'이다.",
+      (_, input, customDelimiter, contentString) => {
+        expect(parseCustomDelimiter(input)).toEqual({
+          customDelimiter,
+          contentString,
+        });
+      }
+    );
   });
 
   describe("예외 동작", () => {
@@ -26,7 +37,7 @@ describe("커스텀 구분자 식별 parseCustomDelimiter", () => {
     ])(
       "%s 문자열(%s)은 커스텀 구분자가 아니므로 false를 반환한다.",
       (_, input) => {
-        expect(parseCustomDelimiter(input)).toBe(false);
+        expect(parseCustomDelimiter(input)).toEqual(false);
       }
     );
   });
