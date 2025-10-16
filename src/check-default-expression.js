@@ -1,5 +1,5 @@
 function check_default_expression(expression) {
-  const allowedPattern = /^[0-9,:;\n/]*$/;
+  const allowedPattern = /^[0-9,:;\n/-]*$/;
 
   if (!allowedPattern.test(expression)) {
     throw new Error("[ERROR] 허용되지 않은 문자가 포함되어 있습니다.");
