@@ -10,6 +10,7 @@ const ERROR_MESSAGES = {
   START_WITH_SEPARATOR: "[ERROR] 구분자로 시작할 수 없습니다.",
   END_WITH_SEPARATOR: "[ERROR] 구분자로 끝날 수 없습니다.",
   CONTINUED_SEPARATOR: "[ERROR] 연속된 구분자가 있습니다.",
+  CONTAIN_SPACE: "[ERROR] 공백이 포함되어 있습니다.",
   CANNOT_CONVERT_TO_NUMBER: "[ERROR] 숫자로 변환할 수 없는 값입니다.",
   NOT_POSITIVE_NUMBER: "[ERROR] 양수만 입력 가능합니다.",
 };
@@ -114,6 +115,11 @@ class App {
     // 연속 구분자 검증 (구분자가 연속될 경우 빈 문자열)
     if (value === "") {
       throw new Error(ERROR_MESSAGES.CONTINUED_SEPARATOR);
+    }
+
+    // 공백 포함 검증
+    if (value.includes(" ")) {
+      throw new Error(ERROR_MESSAGES.CONTAIN_SPACE);
     }
 
     const number = parseInt(value, 10);
