@@ -2,21 +2,31 @@ import { Console } from "@woowacourse/mission-utils";
 import isValid from "./isValid.js";
 
 class App {
-  async run() {
-    const input = await Console.readLineAsync(
+  constructor() {
+    this.input = null;
+    this.delimiter = null;
+    this.value = null;
+    this.total = 0;
+  }
+
+  // 입력받는 함수
+  async getInput() {
+    this.input = await Console.readLineAsync(
       "덧셈할 문자열을 입력해 주세요.\n"
     );
+  }
 
-    const { isValid: ok, delimiter, value } = isValid(input);
-    if (!ok) throw new Error("[ERROR] 잘못된 입력입니다.");
+  // 입력값을 검증하고, 구분자와 문자열을 나눔
+  parseInput() {
+    const { value, delimiter } = isValid(this.input);
+    this.value = value;
+    this.delimiter = delimiter;
+  }
 
-    if (value === "") {
-      Console.print("결과 : 0");
-      return;
-    }
-
-    const pattern = new RegExp(`[${delimiter.join("")}]`); // delimiter를 문자열로 만들고 정규식화 시킴
-    const tokens = value.split(pattern).filter((t) => t.trim() !== "");
+  // 구분자를 기준으로 계산하는 함수
+  calculate() {
+    const pattern = new RegExp(`[${this.delimiter.join("")}]`); // delimiter를 문자열로 만들고 정규식화 시킴
+    const tokens = this.value.split(pattern).filter((t) => t.trim() !== "");
 
     const numbers = tokens.map((num) => {
       const n = Number(num);
@@ -24,8 +34,24 @@ class App {
       return n;
     });
 
-    const total = numbers.reduce((acc, curr) => acc + curr, 0);
-    Console.print(`결과 : ${total}`);
+    this.total = numbers.reduce((acc, curr) => acc + curr, 0);
+  }
+
+  // 결과 출력 함수
+  printResult() {
+    Console.print(`결과 : ${this.total}`);
+  }
+
+  async run() {
+    await this.getInput();
+    if (this.input === "") {
+      Console.print("결과 : 0");
+      return;
+    }
+
+    this.parseInput();
+    this.calculate();
+    this.printResult();
   }
 }
 
