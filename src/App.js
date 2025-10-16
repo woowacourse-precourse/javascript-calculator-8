@@ -20,8 +20,6 @@ class App {
 
     const numbers = tokens.map((num) => {
       const n = Number(num);
-      if (isNaN(n))
-        throw new Error("[ERROR] 숫자가 아닌 값이 포함되어 있습니다.");
       if (n < 0) throw new Error("[ERROR] 음수는 허용되지 않습니다.");
       return n;
     });
