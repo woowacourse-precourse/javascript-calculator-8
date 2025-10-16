@@ -53,14 +53,16 @@ class App {
     let processedInput = input;
 
     // 구분자 배열의 첫번째로 통일
-    separatorArray.forEach((separator, index) => {
+    separatorArray.forEach((separator) => {
       processedInput = processedInput.split(separator).join(separatorArray[0]);
     });
 
     const numbers = processedInput.split(separatorArray[0]);
 
     const sum = numbers.reduce((acc, number) => {
-      return acc + parseInt(number, 10);
+      // 숫자 검증
+      const num = this.validateNumber(number);
+      return acc + num;
     }, 0);
 
     return sum;
@@ -88,6 +90,28 @@ class App {
     if (separatorArray.some((separator) => input.endsWith(separator))) {
       throw new Error();
     }
+  }
+
+  // 숫자 검증
+  validateNumber(value) {
+    // 연속 구분자 검증 (구분자가 연속될 경우 빈 문자열)
+    if (value === "") {
+      throw new Error();
+    }
+
+    const number = parseInt(value, 10);
+
+    // 숫자 변환 불가
+    if (isNaN(number)) {
+      throw new Error();
+    }
+
+    // 양수가 아닌 경우
+    if (number <= 0) {
+      throw new Error();
+    }
+
+    return number;
   }
 }
 
