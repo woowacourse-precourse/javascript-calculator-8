@@ -12,6 +12,7 @@ function parse_not_custom_expression(expression) {
   }
 
   if (num) split_numbers.push(Number(num));
+  if (split_numbers.length === 0) split_numbers.push(0);
   return split_numbers;
 }
 
