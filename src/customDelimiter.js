@@ -1,11 +1,11 @@
 import { CUSTOM_DELIMITER_REGEXP } from "./constants/delimiter.js";
 
 const parseCustomDelimiter = (inputValue) => {
-  const matchedResult = CUSTOM_DELIMITER_REGEXP.exec(inputValue);
+  const execResult = CUSTOM_DELIMITER_REGEXP.exec(inputValue);
 
-  if (!matchedResult) return false;
+  if (!execResult) return false;
 
-  const customDelimiter = matchedResult[1];
+  const customDelimiter = execResult[1];
   return customDelimiter;
 };
 
