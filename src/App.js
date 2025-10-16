@@ -6,9 +6,14 @@ class App {
       const input = await MissionUtils.Console.readLineAsync(
         "덧셈할 문자열을 입력해 주세요.\n"
       );
+      // 입력값 검증
+      this.validateInput(input);
+
+      // 구분자 배열 선언 및 커스텀 구분자 선별
       const separatorArray = [":", ","];
       let targetInput = this.addCustomSeperator(input, separatorArray);
 
+      // 계산
       const result = this.calculate(targetInput, separatorArray);
 
       MissionUtils.Console.print(`결과 : ${result}`);
@@ -56,6 +61,17 @@ class App {
     }, 0);
 
     return sum;
+  }
+
+  // 입력값 검증
+  validateInput(input) {
+    if ((input === null) | (input === undefined)) {
+      throw new Error();
+    }
+
+    if (typeof input !== "string") {
+      throw new Error();
+    }
   }
 }
 
