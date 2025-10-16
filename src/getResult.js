@@ -1,3 +1,5 @@
+import { VALIDATES } from "./constants/messages";
+
 async function getResult(separator, input) {
   const numbers = [];
   const index = input.indexOf("\\n");
@@ -18,10 +20,10 @@ async function getResult(separator, input) {
   const result = numbers.map((number) => {
     const num = Number(number);
     if (isNaN(number)) {
-      throw new Error("sadsa");
+      throw new Error(VALIDATES.NOT_NUMBER_STRING);
     }
     if (num < 0) {
-      throw new Error("sadsa");
+      throw new Error(VALIDATES.NEGATIVE_NUMBER);
     }
     return num;
   });

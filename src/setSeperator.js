@@ -10,7 +10,7 @@ async function setSeperator(input) {
     const [customs, _] = input.split("\\n");
     const arr = Array.isArray(customs) ? customs : [customs];
     if (arr.some((c) => !Number.isNaN(Number(c))))
-      throw new Error(VALIDATES.NOT_NUMBER);
+      throw new Error(VALIDATES.NOT_NUMBER_SEPERATOR);
     if (customs.length > 1)
       [...customs].forEach((c) => custom_seperator.push(c));
     else custom_seperator.push(customs);
