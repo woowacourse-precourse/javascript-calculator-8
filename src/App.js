@@ -122,12 +122,12 @@ class App {
       throw new Error(ERROR_MESSAGES.CONTAIN_SPACE);
     }
 
-    const number = parseInt(value, 10);
-
-    // 숫자 변환 불가
-    if (isNaN(number)) {
+    // 숫자 변환 불가 검증 (고도화)
+    if (String(Number(value)) !== value) {
       throw new Error(ERROR_MESSAGES.CANNOT_CONVERT_TO_NUMBER);
     }
+
+    const number = parseInt(value, 10);
 
     // 양수가 아닌 경우
     if (number <= 0) {
