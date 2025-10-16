@@ -1,5 +1,19 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 
+// 에러 메시지 상수
+const ERROR_MESSAGES = {
+  NULL_OR_UNDEFINED: "[ERROR] 입력값이 null 또는 undefined입니다.",
+  INVALID_INPUT_TYPE: "[ERROR] 입력값은 문자열이어야 합니다.",
+  MISSING_CUSTOM_SEPARATOR_FORMAT:
+    "[ERROR] 커스텀 구분자 형식이 올바르지 않습니다. (\\n 누락)",
+  EMPTY_CUSTOM_SEPARATOR: "[ERROR] 커스텀 구분자는 비어있을 수 없습니다.",
+  START_WITH_SEPARATOR: "[ERROR] 구분자로 시작할 수 없습니다.",
+  END_WITH_SEPARATOR: "[ERROR] 구분자로 끝날 수 없습니다.",
+  CONTINUED_SEPARATOR: "[ERROR] 연속된 구분자가 있습니다.",
+  CANNOT_CONVERT_TO_NUMBER: "[ERROR] 숫자로 변환할 수 없는 값입니다.",
+  NOT_POSITIVE_NUMBER: "[ERROR] 양수만 입력 가능합니다.",
+};
+
 class App {
   async run() {
     try {
@@ -17,11 +31,13 @@ class App {
       const result = this.calculate(targetInput, separatorArray);
 
       MissionUtils.Console.print(`결과 : ${result}`);
-    } catch {
-      MissionUtils.Console.print("[ERROR]");
+    } catch (error) {
+      MissionUtils.Console.print(error.message);
+      throw error;
     }
   }
 
+  // 커스텀 구분자 선별
   addCustomSeperator(input, separatorArray) {
     if (!input.startsWith("//")) {
       return input;
@@ -30,18 +46,19 @@ class App {
 
     // "//"는 있지만 "\n"이 없는 경우
     if (customSeperatorEndIndex === -1) {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.MISSING_CUSTOM_SEPARATOR_FORMAT);
     }
     const customSeperator = input.substring(2, customSeperatorEndIndex);
 
     if (!customSeperator) {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.EMPTY_CUSTOM_SEPARATOR);
     }
 
     separatorArray.push(customSeperator);
     return input.substring(customSeperatorEndIndex + 2);
   }
 
+  // 계산기
   calculate(input, separatorArray) {
     if (input === "") {
       return 0;
@@ -71,11 +88,11 @@ class App {
   // 입력값 검증
   validateInput(input) {
     if ((input === null) | (input === undefined)) {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.NULL_OR_UNDEFINED);
     }
 
     if (typeof input !== "string") {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.INVALID_INPUT_TYPE);
     }
   }
 
@@ -83,12 +100,12 @@ class App {
   validateFormat(input, separatorArray) {
     // 첫 시작이 구분자인지 체크
     if (separatorArray.some((separator) => input.startsWith(separator))) {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.START_WITH_SEPARATOR);
     }
 
     // 마지막이 구분자인지 체크
     if (separatorArray.some((separator) => input.endsWith(separator))) {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.END_WITH_SEPARATOR);
     }
   }
 
@@ -96,19 +113,19 @@ class App {
   validateNumber(value) {
     // 연속 구분자 검증 (구분자가 연속될 경우 빈 문자열)
     if (value === "") {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.CONTINUED_SEPARATOR);
     }
 
     const number = parseInt(value, 10);
 
     // 숫자 변환 불가
     if (isNaN(number)) {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.CANNOT_CONVERT_TO_NUMBER);
     }
 
     // 양수가 아닌 경우
     if (number <= 0) {
-      throw new Error();
+      throw new Error(ERROR_MESSAGES.NOT_POSITIVE_NUMBER);
     }
 
     return number;
