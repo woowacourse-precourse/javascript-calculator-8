@@ -7,26 +7,27 @@ import add_expression from "./add-expression.js";
 
 class App {
   async run() {
-    MissionUtils.Console.readLine(
-      "덧셈할 문자열을 입력해 주세요.",
-      (expression) => {
-        let answer;
-        if (
-          expression.length >= 2 &&
-          expression[0] === "/" &&
-          expression[1] === "/"
-        ) {
-          check_custom_expression(expression);
-          const numbers = parse_custom_expression(expression);
-          answer = add_expression(numbers);
-        } else {
-          check_default_expression(expression);
-          const numbers = parse_default_expression(expression);
-          answer = add_expression(numbers);
-        }
-        console.log(`결과 : ${answer}`);
+    try {
+      const expression = await MissionUtils.Console.readLineAsync(
+        "덧셈할 문자열을 입력해 주세요."
+      );
+
+      let answer;
+      if (expression.startsWith("//")) {
+        check_custom_expression(expression);
+        const numbers = parse_custom_expression(expression);
+        answer = add_expression(numbers);
+      } else {
+        check_default_expression(expression);
+        const numbers = parse_default_expression(expression);
+        answer = add_expression(numbers);
       }
-    );
+
+      MissionUtils.Console.print(`결과 : ${answer}`);
+    } catch (error) {
+      MissionUtils.Console.print(error.message);
+      throw error;
+    }
   }
 }
 
