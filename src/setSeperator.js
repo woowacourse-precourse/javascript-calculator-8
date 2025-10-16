@@ -1,3 +1,5 @@
+import { VALIDATES } from "./constants/messages";
+
 async function setSeperator(input) {
   const default_seperator = [",", ":"];
   const custom_seperator = [];
@@ -5,13 +7,15 @@ async function setSeperator(input) {
   if (input[0] === "/" && input[1] === "/") {
     input = input.slice(2);
 
-    const [customs, numbers] = input.split("\\n");
+    const [customs, _] = input.split("\\n");
+    const arr = Array.isArray(customs) ? customs : [customs];
+    if (arr.some((c) => !Number.isNaN(Number(c))))
+      throw new Error(VALIDATES.NOT_NUMBER);
     if (customs.length > 1)
       [...customs].forEach((c) => custom_seperator.push(c));
     else custom_seperator.push(customs);
   }
-  if (custom_seperator.length) return custom_seperator;
-  else return default_seperator;
+  return custom_seperator.length ? custom_seperator : default_seperator;
 }
 
 export default setSeperator;
