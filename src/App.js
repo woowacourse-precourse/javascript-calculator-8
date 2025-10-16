@@ -47,6 +47,9 @@ class App {
       return 0;
     }
 
+    // 형식 검증
+    this.validateFormat(input, separatorArray);
+
     let processedInput = input;
 
     // 구분자 배열의 첫번째로 통일
@@ -70,6 +73,19 @@ class App {
     }
 
     if (typeof input !== "string") {
+      throw new Error();
+    }
+  }
+
+  // 형식 검증
+  validateFormat(input, separatorArray) {
+    // 첫 시작이 구분자인지 체크
+    if (separatorArray.some((separator) => input.startsWith(separator))) {
+      throw new Error();
+    }
+
+    // 마지막이 구분자인지 체크
+    if (separatorArray.some((separator) => input.endsWith(separator))) {
       throw new Error();
     }
   }
