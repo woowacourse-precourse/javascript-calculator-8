@@ -6,7 +6,7 @@ import StringCalculator from "./StringCalculator.js";
 class App {
   async run() {
 
-    const userInput = await Console.readLineAsync("숫자 입력: \n");
+    const userInput = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요. ");
  
     const calculator = new StringCalculator();
     const result = calculator.add(userInput);
