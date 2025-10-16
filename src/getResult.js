@@ -1,4 +1,5 @@
 import { VALIDATES } from "./constants/messages";
+import sum from "./sum.js";
 
 async function getResult(separator, input) {
   const numbers = [];
@@ -19,7 +20,7 @@ async function getResult(separator, input) {
   }
   const result = numbers.map((number) => {
     const num = Number(number);
-    if (isNaN(number)) {
+    if (Number.isNaN(number)) {
       throw new Error(VALIDATES.NOT_NUMBER_STRING);
     }
     if (num < 0) {
@@ -27,7 +28,7 @@ async function getResult(separator, input) {
     }
     return num;
   });
-  return result.reduce((a, b) => a + Number(b), 0);
+  return sum(result);
 }
 
 export default getResult;
