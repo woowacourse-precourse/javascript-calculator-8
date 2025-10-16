@@ -1,6 +1,6 @@
-import parseCustomDelimiter from "../src/customDelimiter.js";
+import extractCustomDelimiter from "../src/customDelimiter.js";
 
-describe("parseCustomDelimiter", () => {
+describe("extractCustomDelimiter", () => {
   describe("정상 동작", () => {
     test.each([
       ["기본 구분자가 ,(쉼표)가 포함된", "//,\\n1,2,3", ",", "1,2,3"],
@@ -19,7 +19,7 @@ describe("parseCustomDelimiter", () => {
     ])(
       "%s 문자열(%s)의 커스텀 구분자는 '%s'이고 계산할 문자열은 '%s'이다.",
       (_, input, customDelimiter, contentString) => {
-        expect(parseCustomDelimiter(input)).toEqual({
+        expect(extractCustomDelimiter(input)).toEqual({
           customDelimiter,
           contentString,
         });
@@ -37,7 +37,7 @@ describe("parseCustomDelimiter", () => {
     ])(
       "%s 문자열(%s)은 커스텀 구분자가 아니므로 false를 반환한다.",
       (_, input) => {
-        expect(parseCustomDelimiter(input)).toEqual(false);
+        expect(extractCustomDelimiter(input)).toEqual(false);
       }
     );
   });
