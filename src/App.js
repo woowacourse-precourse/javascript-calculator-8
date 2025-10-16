@@ -1,5 +1,6 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import check_not_custom_expression from "./check-not-custom-expression.js";
+import parse_not_custom_expression from "./parse-not-custom-expression.js";
 
 class App {
   async run() {
@@ -14,6 +15,7 @@ class App {
           return [];
         } else {
           check_not_custom_expression(expression);
+          parse_not_custom_expression(expression);
         }
         console.log(`결과 : ${expression}`);
       }
