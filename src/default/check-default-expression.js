@@ -1,7 +1,7 @@
-function check_default_expression(expression) {
-  const allowedPattern = /^[0-9,:;\n/]*$/;
+function checkDefaultExpression(expression) {
+  const ALLOWED_PATTERN = /^[0-9,:;\n/]*$/;
 
-  if (!allowedPattern.test(expression)) {
+  if (!ALLOWED_PATTERN.test(expression)) {
     throw new Error("[ERROR] 허용되지 않은 문자가 포함되어 있습니다.");
   }
 
@@ -14,4 +14,4 @@ function check_default_expression(expression) {
   }
 }
 
-export default check_default_expression;
+export default checkDefaultExpression;

@@ -1,5 +1,5 @@
-function add_expression(numbers) {
+function addExpression(numbers) {
   return numbers.reduce((acc, num) => acc + num, 0);
 }
 
-export default add_expression;
+export default addExpression;

@@ -1,26 +1,26 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import check_default_expression from "./default/check-default-expression.js";
-import parse_default_expression from "./default/parse-default-expression.js";
-import check_custom_expression from "./custom/check-custom-expression.js";
-import parse_custom_expression from "./custom/parse-custom-expression.js";
-import add_expression from "./add-expression.js";
+import checkDefaultExpression from "./default/check-default-expression.js";
+import parseDefaultExpression from "./default/parse-default-expression.js";
+import checkCustomExpression from "./custom/check-custom-expression.js";
+import parseCustomExpression from "./custom/parse-custom-expression.js";
+import addExpression from "./add-expression.js";
 
 class App {
   async run() {
     try {
-      const expression = await MissionUtils.Console.readLineAsync(
+      const EXPRESSION = await MissionUtils.Console.readLineAsync(
         "덧셈할 문자열을 입력해 주세요."
       );
 
       let answer;
-      if (expression.startsWith("//")) {
-        check_custom_expression(expression);
-        const numbers = parse_custom_expression(expression);
-        answer = add_expression(numbers);
+      if (EXPRESSION.startsWith("//")) {
+        checkCustomExpression(EXPRESSION);
+        const numbers = parseCustomExpression(EXPRESSION);
+        answer = addExpression(numbers);
       } else {
-        check_default_expression(expression);
-        const numbers = parse_default_expression(expression);
-        answer = add_expression(numbers);
+        checkDefaultExpression(EXPRESSION);
+        const numbers = parseDefaultExpression(EXPRESSION);
+        answer = addExpression(numbers);
       }
       MissionUtils.Console.print(`결과 : ${answer}`);
     } catch (error) {

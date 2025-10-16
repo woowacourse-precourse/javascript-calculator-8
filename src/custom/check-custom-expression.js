@@ -1,6 +1,6 @@
-function check_custom_expression(expression) {
-  const regex = /\\n/;
-  if (!regex.test(expression)) {
+function checkCustomExpression(expression) {
+  const REGEX = /\\n/;
+  if (!REGEX.test(expression)) {
     throw new Error("[ERROR] 커스텀 구분자가 완전하지 않습니다.");
   }
   if (expression.length <= 4) {
@@ -8,4 +8,4 @@ function check_custom_expression(expression) {
   }
 }
 
-export default check_custom_expression;
+export default checkCustomExpression;

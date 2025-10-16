@@ -1,19 +1,19 @@
-function parse_default_expression(expression) {
-  const split_numbers = [];
+function parseDefaultExpression(expression) {
+  const SPLIT_NUMBERS = [];
   let num = "";
 
-  for (const ch of expression) {
-    if (ch === "," || ch === ";") {
-      if (num) split_numbers.push(Number(num));
+  for (const CH of expression) {
+    if (CH === "," || CH === ";") {
+      if (num) SPLIT_NUMBERS.push(Number(num));
       num = "";
     } else {
-      num += ch;
+      num += CH;
     }
   }
 
-  if (num) split_numbers.push(Number(num));
-  if (split_numbers.length === 0) split_numbers.push(0);
-  return split_numbers;
+  if (num) SPLIT_NUMBERS.push(Number(num));
+  if (SPLIT_NUMBERS.length === 0) SPLIT_NUMBERS.push(0);
+  return SPLIT_NUMBERS;
 }
 
-export default parse_default_expression;
+export default parseDefaultExpression;
