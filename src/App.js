@@ -4,6 +4,9 @@ class App {
   async run() {
     let inputString = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
 
+    // 공백 처리 > 공백을 에러가 아닌 사용자의 실수로 판단. -> 값 보정
+    inputString = inputString.replace(/ /g, "");
+
     // 빈 문자열 처리하기
     if (inputString === '') return Console.print(0);
 
@@ -27,7 +30,7 @@ class App {
 
     // 커스텀 구분자와 기본 구분자를 합친 최종 구분자로 문자열 자르기
     const resultArr = inputString.split(new RegExp(`[${separator},:]`));
-    Console.print(`최종 구분자로 나눈 결과: ${resultArr}`);
+    Console.print(`최종 구분자로 나눈 결과: [${resultArr}]`);
 
     // 합 구하기
     const sum = resultArr.reduce((acc, num) => parseInt(acc) + parseInt(num));
