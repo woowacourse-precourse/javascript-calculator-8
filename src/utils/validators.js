@@ -11,3 +11,14 @@ export function validateNumericValue(string) {
     throw new Error(ERROR_MESSAGES.NON_NUMERIC_NOT_ALLOWED);
   }
 }
+
+export function validateInputFormat(string) {
+  const CUSTOM_DELIMITER = /\/\/(.?)\\n/;
+  const POSITIVE_NUMBER = '(?:0|[1-9]\\d*)';
+  const BASE_DELIMITERS = '[,:]';
+  const PATTERN = `^(?:${CUSTOM_DELIMITER.source})?(?:${POSITIVE_NUMBER}(?:(?:${BASE_DELIMITERS}|\\1)${POSITIVE_NUMBER})*)?$`;
+
+  if (!new RegExp(PATTERN).test(string)) {
+    throw new Error(ERROR_MESSAGES.INVALID_INPUT_FORMAT);
+  }
+}
