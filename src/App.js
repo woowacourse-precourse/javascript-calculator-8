@@ -6,7 +6,8 @@ class App {
     const calculator = new StringCalculator();
     const input = await calculator.inputString();
 
-    calculator.printString(input);
+    const result = calculator.parseInput(input);
+    Console.print(`${result.delimiters} \n${result.numberField}`);
   }
 }
 
