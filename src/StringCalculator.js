@@ -1,4 +1,5 @@
 import { Console } from '@woowacourse/mission-utils';
+import { ERROR_MESSAGES } from './constants/errorMessages.js';
 
 class StringCalculator {
   // 1. 입력 기능
@@ -53,23 +54,21 @@ class StringCalculator {
   // 6. 에외 처리 기능
   isNumbersValid(numbers) {
     numbers.map((number) => {
-      if (number.trim() === '') throw new Error('입력 형태가 잘못되었습니다.');
+      if (number.trim() === '') throw new Error(ERROR_MESSAGES.INVALID_FORMAT);
       const num = Number(number);
-      if (isNaN(number))
-        throw new Error('구분자 사이에 문자가 존재할 수 없습니다.');
-      if (num < 0) throw new Error('구분자 사이에 음수가 존재할 수 없습니다.');
+      if (isNaN(number)) throw new Error(ERROR_MESSAGES.CHAR_NOT_ALLOWED);
+      if (num < 0) throw new Error(ERROR_MESSAGES.NEGATIVE_NUMBER_NOT_ALLOWED);
     });
   }
   isDelimiterValid(delimiters) {
-    if (/\d/.test(delimiters)) {
-      throw new Error('숫자를 커스텀 구분자로 사용할 수 없습니다.');
-    }
-    if (/\s/.test(delimiters)) {
-      throw new Error('공백을 커스텀 구분자로 사용할 수 없습니다.');
-    }
     const defaultDelimiters = /,|:/;
-    if (delimiters.test(defaultDelimiters))
-      throw new Error('기본 구분자를 커스텀 구분자로 사용할 수 없습니다.');
+    if (
+      /\d/.test(delimiters) ||
+      /\s/.test(delimiters) ||
+      delimiters.test(defaultDelimiters)
+    ) {
+      throw new Error(ERROR_MESSAGES.INVALID_CUSTOM_DELIMITER);
+    }
   }
 }
 
