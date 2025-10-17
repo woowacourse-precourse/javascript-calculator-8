@@ -7,7 +7,11 @@ class App {
     const input = await calculator.inputString();
 
     const result = calculator.parseInput(input);
-    Console.print(`${result.delimiters} \n${result.numberField}`);
+    const numbers = calculator.splitNumbers(
+      result.delimiters,
+      result.numberField,
+    );
+    Console.print(numbers);
   }
 }
 

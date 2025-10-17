@@ -16,7 +16,7 @@ class StringCalculator {
 
   // 4. 숫자 영역 및 구분자 추출 기능
   parseInput(str) {
-    let delimiters = /','|':'/;
+    let delimiters = /,|:/;
     let numberField = str;
 
     if (str.startsWith('//')) {
@@ -31,6 +31,12 @@ class StringCalculator {
     }
 
     return { delimiters, numberField };
+  }
+
+  // 5. 숫자 추출 기능
+  splitNumbers(delimiters, numberField) {
+    const numbers = numberField.split(delimiters);
+    return numbers;
   }
 }
 
