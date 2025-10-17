@@ -3,7 +3,10 @@ import { Console } from "@woowacourse/mission-utils";
 class App {
   async run() {
     let inputString = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
-    
+
+    // 올바른 구분자가 아님
+    if (!/^[0-9,:]+$/.test(inputString)) throw new Error('[Error] 올바른 구분자가 아닙니다.');
+
     // 커스텀 구분자가 있는지 확인
     const customPattern = /^\/\/(.+)\\n(.*)$/;
     const isCustomString = inputString.match(customPattern);
@@ -14,6 +17,10 @@ class App {
       separator = isCustomString[1];
       inputString = isCustomString[2];
     }
+
+    // 구분자와 양수로 구성된 문자열이 아닐 경우
+    if (inputString.includes('-')) throw new Error('[Error] 음수는 입력 불가입니다.');
+    else if (!/[0-9]/.test(inputString)) throw new Error('[Error] 숫자가 있어야 합니다.');
 
     // 커스텀 구분자와 기본 구분자를 합친 최종 구분자로 문자열 자르기
     const resultArr = inputString.split(new RegExp(`[${separator},:]`));
