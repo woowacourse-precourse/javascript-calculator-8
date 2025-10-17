@@ -28,3 +28,9 @@ function validateNoNegativeNumbers(tokens) {
     if (Number(token) < 0) throw new Error("[ERROR] 음수는 허용되지 않습니다.");
   });
 }
+
+export function validateTokens(tokens, delimiters) {
+  validateAllowedDelimiters(tokens, delimiters);
+  validateNonEmptySplitValues(tokens);
+  validateNoNegativeNumbers(tokens);
+}
