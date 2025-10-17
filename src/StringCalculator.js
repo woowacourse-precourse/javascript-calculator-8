@@ -19,6 +19,16 @@ class StringCalculator {
 
         const numberAsString = numberString.split(delimiter);
 
+        for (const str of numberAsString) {
+
+            const number = parseInt(str, 10);
+
+            if (isNaN(number)) {
+                throw new Error("[ERROR] 숫자가 아닌 값이 포함되어 있습니다.");
+            }
+
+        }
+
         const result = numberAsString.reduce((accumulator, currentString) => {
             const number = parseInt(currentString, 10);
             return accumulator + number;
