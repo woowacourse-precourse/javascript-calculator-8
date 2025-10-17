@@ -10,7 +10,10 @@ class App {
     // 빈 문자열 처리하기
     if (inputString === '') return Console.print(0);
 
-    // 올바른 구분자가 아님
+    // 음수 검사
+    if (/-(\d+)/.test(inputString)) throw new Error('[Error] 음수는 입력 불가입니다.');
+
+    // 올바른 구분자가 아님 (,나 :가 아닌 다른 기호가 있는 지 확인)
     if (!/^[0-9,:]+$/.test(inputString)) throw new Error('[Error] 올바른 구분자가 아닙니다.');
 
     // 커스텀 구분자가 있는지 확인
@@ -25,8 +28,7 @@ class App {
     }
 
     // 구분자와 양수로 구성된 문자열이 아닐 경우
-    if (inputString.includes('-')) throw new Error('[Error] 음수는 입력 불가입니다.');
-    else if (!/[0-9]/.test(inputString)) throw new Error('[Error] 숫자가 있어야 합니다.');
+    if (!/[0-9]/.test(inputString)) throw new Error('[Error] 숫자가 있어야 합니다.');
 
     // 커스텀 구분자와 기본 구분자를 합친 최종 구분자로 문자열 자르기
     const resultArr = inputString.split(new RegExp(`[${separator},:]`));
