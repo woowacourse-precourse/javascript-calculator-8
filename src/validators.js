@@ -12,14 +12,15 @@ export function validateTokens(tokens, delimiters) {
 }
 
 function validateNonEmptySplitValue(token) {
-  if (token.trim().length === 0)
+  if (token.trim().length === 0) {
     throw new Error(
-      "[[ERROR] 구분자가 연속되었거나 문자열의 시작/끝에 위치해 비어 있는 값이 있습니다."
+      "[ERROR] 구분자가 연속되었거나 문자열의 시작/끝에 위치해 비어 있는 값이 있습니다."
     );
+  }
 }
 
 function validateAllowedDelimiter(token, delimiters) {
-  if (!Number(token) && !delimiters.includes(token)) {
+  if (isNaN(token) && !delimiters.includes(token)) {
     throw new Error(
       `[ERROR] 정의되지 않은 구분자가 포함되어 있습니다: '${token}'`
     );
@@ -27,5 +28,7 @@ function validateAllowedDelimiter(token, delimiters) {
 }
 
 function validateNoNegativeNumber(token) {
-  if (Number(token) < 0) throw new Error("[ERROR] 음수는 허용되지 않습니다.");
+  if (Number(token) < 0) {
+    throw new Error("[ERROR] 음수는 허용되지 않습니다.");
+  }
 }
