@@ -1,6 +1,7 @@
 import Calculator from '../models/Calculator.js';
 import InputView from '../views/InputView.js';
 import OutputView from '../views/OutputView.js';
+import { validateInputFormat } from '../utils/validators.js';
 
 class CalculatorController {
   #calculator;
@@ -16,6 +17,7 @@ class CalculatorController {
   async start() {
     try {
       const string = await this.#inputView.readString();
+      validateInputFormat(string);
       const result = this.#calculator.calculate(string);
       this.#outputView.printResult(result);
     } catch (error) {
