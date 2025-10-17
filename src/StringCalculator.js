@@ -30,7 +30,7 @@ class StringCalculator {
     let numberField = str;
 
     if (str.startsWith('//')) {
-      let parts = str.match(/^\/\/(.+)\\n(.*)/);
+      let parts = str.match(/^\/\/(.*)\\n(.*)/);
 
       if (parts) {
         delimiters = new RegExp(
@@ -39,9 +39,11 @@ class StringCalculator {
         numberField = parts[2];
 
         this.isDelimiterValid(delimiters, numberField, parts[1]);
+        return { delimiters, numberField };
       }
     }
 
+    this.isDefaultInputValid(str);
     return { delimiters, numberField };
   }
 
@@ -71,6 +73,11 @@ class StringCalculator {
     }
     if (/[^0-9]/.test(numberField) && !numberField.includes(part))
       throw new Error(ERROR_MESSAGES.CUSTOM_DELIMITER_NOT_USED);
+  }
+  isDefaultInputValid(str) {
+    if (/[^0-9,:]/.test(str)) {
+      throw new Error(ERROR_MESSAGES.INVALID_CHARACTERS);
+    }
   }
 }
 

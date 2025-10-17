@@ -23,7 +23,7 @@ class App {
 
       calculator.printString(sum);
     } catch (error) {
-      Console.print(error);
+      throw error;
     }
   }
 }
