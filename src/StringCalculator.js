@@ -8,6 +8,11 @@ class StringCalculator {
     );
     return input;
   }
+
+  // 2. 출력 기능
+  printString(sum) {
+    Console.print(`결과 : ${sum}`);
+  }
 }
 
 export default StringCalculator;

@@ -5,7 +5,8 @@ class App {
   async run() {
     const calculator = new StringCalculator();
     const input = await calculator.inputString();
-    Console.print(input);
+
+    calculator.printString(input);
   }
 }
 
