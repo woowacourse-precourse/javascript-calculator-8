@@ -11,7 +11,7 @@ export function validateTokens(tokens, delimiters) {
 
 function validateAllowedDelimiters(tokens, delimiters) {
   for (const token of tokens) {
-    if (token === "") continue;
+    if (token.trim().length === 0) continue;
 
     if (!Number(token) && !delimiters.includes(token)) {
       throw new Error(
@@ -23,7 +23,7 @@ function validateAllowedDelimiters(tokens, delimiters) {
 
 function validateNonEmptySplitValues(tokens) {
   for (const token of tokens) {
-    if (token.length === 0)
+    if (token.trim().length === 0)
       throw new Error(
         "[[ERROR] 구분자가 연속되었거나 문자열의 시작/끝에 위치해 비어 있는 값이 있습니다."
       );
