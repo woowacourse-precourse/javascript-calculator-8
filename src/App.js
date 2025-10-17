@@ -17,6 +17,7 @@ class App {
         result.delimiters,
         result.numberField,
       );
+      Console.print(numbers);
       calculator.isNumbersValid(numbers);
 
       const sum = calculator.calculate(numbers);

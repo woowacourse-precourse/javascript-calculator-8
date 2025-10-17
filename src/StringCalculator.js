@@ -54,9 +54,9 @@ class StringCalculator {
   // 6. 에외 처리 기능
   isNumbersValid(numbers) {
     numbers.map((number) => {
-      if (number.trim() === '') throw new Error(ERROR_MESSAGES.INVALID_FORMAT);
+      if (number.trim() === '' || number.includes(' ') || isNaN(number))
+        throw new Error(ERROR_MESSAGES.CHAR_AND_SPACE_NOT_ALLOWED_IN_NUMBER);
       const num = Number(number);
-      if (isNaN(number)) throw new Error(ERROR_MESSAGES.CHAR_NOT_ALLOWED);
       if (num < 0) throw new Error(ERROR_MESSAGES.NEGATIVE_NUMBER_NOT_ALLOWED);
     });
   }
