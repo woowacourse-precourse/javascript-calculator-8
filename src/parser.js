@@ -15,10 +15,16 @@ export function parseInput(input) {
 }
 
 export function splitByDelimiters(expression, delimiters) {
-  const delimiterRegex = new RegExp(delimiters.join("|"));
+  const delimiterRegex = new RegExp(
+    `[${delimiters.map(escapeRegex).join("")}]`
+  );
   const tokens = expression.split(delimiterRegex);
 
   validateTokens(tokens, delimiters);
 
   return tokens.map(Number);
+}
+
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
