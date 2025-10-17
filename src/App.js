@@ -6,6 +6,7 @@ class App {
     const input = await Console.readLineAsync(
       "덧셈할 문자열을 입력해주세요.\n"
     );
+    const result = calculate(input);
   }
 }
 
