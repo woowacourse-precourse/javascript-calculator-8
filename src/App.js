@@ -1,3 +1,5 @@
+import StringCalculator from './StringCalculator';
+
 class App {
   async run() {}
 }
