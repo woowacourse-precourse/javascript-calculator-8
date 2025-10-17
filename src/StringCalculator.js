@@ -38,7 +38,7 @@ class StringCalculator {
         );
         numberField = parts[2];
 
-        this.isDelimiterValid(delimiters);
+        this.isDelimiterValid(delimiters, numberField, parts[1]);
       }
     }
 
@@ -60,7 +60,7 @@ class StringCalculator {
       if (num < 0) throw new Error(ERROR_MESSAGES.NEGATIVE_NUMBER_NOT_ALLOWED);
     });
   }
-  isDelimiterValid(delimiters) {
+  isDelimiterValid(delimiters, numberField, part) {
     const defaultDelimiters = /,|:/;
     if (
       /\d/.test(delimiters) ||
@@ -69,6 +69,8 @@ class StringCalculator {
     ) {
       throw new Error(ERROR_MESSAGES.INVALID_CUSTOM_DELIMITER);
     }
+    if (/[^0-9]/.test(numberField) && !numberField.includes(part))
+      throw new Error(ERROR_MESSAGES.CUSTOM_DELIMITER_NOT_USED);
   }
 }
 
