@@ -13,6 +13,9 @@ class App {
     // 음수 검사
     if (/-(\d+)/.test(inputString)) throw new Error('[Error] 음수는 입력 불가입니다.');
 
+    // 문자가 들어갔는지 검사
+    if (/[a-zA-Zㄱ-ㅎ가-힣]/.test(inputString)) throw new Error('[Error] 문자는 입력 불가입니다.') 
+
     // 올바른 구분자가 아님 (,나 :가 아닌 다른 기호가 있는 지 확인)
     if (!/^[0-9,:]+$/.test(inputString)) throw new Error('[Error] 올바른 구분자가 아닙니다.');
 
