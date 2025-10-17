@@ -35,6 +35,10 @@ class App {
 
     // 커스텀 구분자와 기본 구분자를 합친 최종 구분자로 문자열 자르기
     const resultArr = inputString.split(new RegExp(`[${separator},:]`));
+
+    // 연속된 구분자
+    if (resultArr.includes('')) throw new Error('[Error] 올바른 구분자가 아닙니다.');
+
     Console.print(`최종 구분자로 나눈 결과: [${resultArr}]`);
 
     // 합 구하기
