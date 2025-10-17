@@ -1,7 +1,8 @@
 import extractCustomDelimiter from "./customDelimiter.js";
+import { DEFAULT_DELIMITER_REGEXP } from "./constants/delimiter.js";
 
 const parseString = (inputString) => {
-  let delimiter = /,|:/;
+  let delimiter = DEFAULT_DELIMITER_REGEXP;
   let contentString = inputString;
 
   const extractionCustomDelimiter = extractCustomDelimiter(inputString);
