@@ -51,7 +51,7 @@
 ### parser.js
 
 - [ ] `parseInput()` : 입력한 문자열에서 커스텀 구분자와 실제 수식 문자열을 파싱하는 기능
-- [ ] `extractCustomDelimiter()`: 커스텀 구분자를 추출하는 기능
+- [x] `extractCustomDelimiter()`: 커스텀 구분자를 추출하는 기능
 - [ ] `splitByDelimiters()` : 구분자를 기준으로 숫자 토큰을 분리하는 기능
 
 ### validators.js
