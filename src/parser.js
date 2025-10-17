@@ -7,8 +7,8 @@ export function parseInput(input) {
   if (!input.startsWith("//")) return { customDelimiter, expression };
 
   validateCustomDelimiterFormat(input);
-  const matched = input.match(/^\/\/(.)\\n([\s\S]*)$/);
 
+  const matched = input.match(/^\/\/(.)\\n([\s\S]*)$/);
   customDelimiter = matched[1];
   expression = matched[2];
   return { customDelimiter, expression };
@@ -17,6 +17,8 @@ export function parseInput(input) {
 export function splitByDelimiters(expression, delimiters) {
   const delimiterRegex = new RegExp(delimiters.join("|"));
   const tokens = expression.split(delimiterRegex);
+
   validateTokens(tokens, delimiters);
+
   return tokens.map(Number);
 }
