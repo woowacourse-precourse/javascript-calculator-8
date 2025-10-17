@@ -1,4 +1,4 @@
-import { validateCustomDelimiterFormat } from "./validators.js";
+import { validateCustomDelimiterFormat, validateTokens } from "./validators.js";
 
 export function parseInput(input) {
   let customDelimiter = null;
@@ -12,4 +12,11 @@ export function parseInput(input) {
   customDelimiter = matched[1];
   expression = matched[2];
   return { customDelimiter, expression };
+}
+
+export function splitByDelimiters(expression, delimiters) {
+  const delimiterRegex = new RegExp(delimiters.join("|"));
+  const tokens = expression.split(delimiterRegex);
+  validateTokens(tokens, delimiters);
+  return tokens.map(Number);
 }
