@@ -18,7 +18,13 @@ class App {
     
     /*숫자 더하기*/
     var RESULT = 0;
+    /* 값을 더해가며 값이 이상하면 에러 throw
+    만약 입력값이 이상하면 위의 정규식 처리가 제대로 되지 않아
+    정수가 되지 않거나 숫자가 될 수 없음 */
     for(let element of NUM){
+      if(isNaN(Number(element)) || !Number.isInteger(Number(element)) || Number(element) <= 0){          
+        throw new Error("[ERROR]");
+      }
       RESULT+=Number(element);
     }
 
