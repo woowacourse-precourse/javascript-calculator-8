@@ -1,7 +1,12 @@
-import StringCalculator from './StringCalculator';
+import { Console } from '@woowacourse/mission-utils';
+import StringCalculator from './StringCalculator.js';
 
 class App {
-  async run() {}
+  async run() {
+    const calculator = new StringCalculator();
+    const input = await calculator.inputString();
+    Console.print(input);
+  }
 }
 
 export default App;
