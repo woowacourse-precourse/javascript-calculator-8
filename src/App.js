@@ -1,3 +1,4 @@
+import { MissionUtils } from '@woowacourse/mission-utils';
 import Calculator from './Calculator.js';
 import Input from './Input.js';
 
@@ -9,7 +10,12 @@ class App {
 
   async run() {
     const input = await this.input.read();
-    console.log('input', input);
+    const result = this.calculator.add(input);
+    this.print(result);
+  }
+
+  print(result) {
+    MissionUtils.Console.print(`결과 : ${result}`);
   }
 }
 
