@@ -4,6 +4,9 @@ class App {
   async run() {
     let inputString = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
 
+    // 빈 문자열 처리하기
+    if (inputString === '') return Console.print(0);
+
     // 올바른 구분자가 아님
     if (!/^[0-9,:]+$/.test(inputString)) throw new Error('[Error] 올바른 구분자가 아닙니다.');
 
@@ -28,7 +31,7 @@ class App {
 
     // 합 구하기
     const sum = resultArr.reduce((acc, num) => parseInt(acc) + parseInt(num));
-    Console.print(sum);
+    return Console.print(sum);
   }
 }
 
