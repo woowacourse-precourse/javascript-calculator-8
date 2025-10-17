@@ -11,7 +11,8 @@ class App {
       result.delimiters,
       result.numberField,
     );
-    Console.print(numbers);
+    const sum = calculator.calculate(numbers);
+    Console.print(sum);
   }
 }
 

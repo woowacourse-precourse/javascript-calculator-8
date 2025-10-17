@@ -14,6 +14,15 @@ class StringCalculator {
     Console.print(`결과 : ${sum}`);
   }
 
+  // 3. 계산 기능
+  calculate(numbers) {
+    const sum = numbers.reduce((acc, value) => {
+      const number = Number(value);
+      return acc + number;
+    }, 0);
+    return sum;
+  }
+
   // 4. 숫자 영역 및 구분자 추출 기능
   parseInput(str) {
     let delimiters = /,|:/;
