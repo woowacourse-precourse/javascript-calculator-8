@@ -21,6 +21,9 @@ class App {
     for(let element of NUM){
       RESULT+=Number(element);
     }
+
+    /*출력하기 */
+    Console.print(`결과 : ${RESULT}`);
   }
 }
 
