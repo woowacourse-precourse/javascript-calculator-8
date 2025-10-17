@@ -17,10 +17,13 @@ class App {
         result.delimiters,
         result.numberField,
       );
+      calculator.isNumbersValid(numbers);
+
       const sum = calculator.calculate(numbers);
+
       calculator.printString(sum);
     } catch (error) {
-      throw new Error('[ERROR] 예외 발생');
+      Console.print(error);
     }
   }
 }
