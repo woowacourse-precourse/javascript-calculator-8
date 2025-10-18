@@ -9,6 +9,7 @@ import {
   validateDefaultDelimiter,
   validateCustomDelimiter,
   parseNumbers,
+  validatePositiveNumbers,
   outputResult,
 } from "../src/App.js";
 
@@ -123,6 +124,20 @@ describe("유효성 검사", () => {
   ])("유효하지 않은 커스텀 구분자(%s) 입력: %s", (input) => {
     expect(() => validateCustomDelimiter(input)).toThrow(
       "[ERROR] 유효하지 않은 문자가 포함되어 있습니다."
+    );
+  });
+
+  test("모든 숫자가 양수라면 에러를 던지지 않는다.", () => {
+    const numbers = [1, 2, 3, 10];
+
+    expect(() => validatePositiveNumbers(numbers)).not.toThrow();
+  });
+
+  test("0이 포함되어 있으면 에러를 던진다.", () => {
+    const numbers = [1, 0, 2];
+
+    expect(() => validatePositiveNumbers(numbers)).toThrow(
+      "[ERROR] 유효하지 않은 숫자가 포함되어 있습니다. 양수를 입력해주세요."
     );
   });
 });

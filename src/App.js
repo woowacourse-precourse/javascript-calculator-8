@@ -65,6 +65,19 @@ export const parseNumbers = (delimiter, input) => {
 };
 
 /**
+ * @function validatePositiveNumbers
+ * 계산할 피연산자의 유효성 검사를 진행합니다.
+ */
+export const validatePositiveNumbers = (numbers) => {
+  numbers.map((number) => {
+    if (number < 1)
+      throw new Error(
+        "[ERROR] 유효하지 않은 숫자가 포함되어 있습니다. 양수를 입력해주세요."
+      );
+  });
+};
+
+/**
  * @function validateCustomDelimiter
  * 커스텀 구분자가 사용에 대한 유효성 검사를 진행합니다.
  */
@@ -109,6 +122,9 @@ class App {
       const splitInput = trimmedInput.split(/\\n/);
       numbers = parseNumbers(customDelimiter, splitInput[1]);
     }
+
+    // 피연산자의 유효성 검사
+    validatePositiveNumbers(numbers);
   }
 }
 
