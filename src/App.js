@@ -18,6 +18,10 @@ class App {
       // 문자열에서 구분자를 토대로 파싱 후 numbers에 들어감
       const numbers = [];
 
+      // 입력 받은 문자열 중 구분자가 구분자 배열에 존재하면 ,으로 바꿈
+      for (const delimiter of delimiters)
+        input = input.replaceAll(delimiter, ",");
+
       console.log(input);
     } catch (error) {}
   }
