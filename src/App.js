@@ -19,7 +19,7 @@ class App {
     const customSeparatorPattern = /^\/\/(.+?)\\n/;
     const match = input.match(customSeparatorPattern);
 
-    this.separators.add(match[1]);
+    if (match) this.separators.add(match[1]);
 
     const cleanedInput = input.replace(customSeparatorPattern, '');
 
@@ -28,6 +28,10 @@ class App {
     );
 
     const splitInput = cleanedInput.split(regex).map(Number);
+    if (splitInput.some((v) => v < 0 || Number.isNaN(v))) {
+      throw new Error('[ERROR]');
+    }
+
     const sum = splitInput.reduce((acc, cur) => acc + cur, 0);
 
     MissionUtils.Console.print(`결과 : ${sum}`);
