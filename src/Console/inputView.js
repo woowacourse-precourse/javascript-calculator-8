@@ -1,10 +1,9 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { INPUT_MESSAGE } from "../constants/message.js";
 
-const readUserInput = async () => {
-  const input = await MissionUtils.Console.readLineAsync(INPUT_MESSAGE);
-
-  return input;
+const inputView = {
+  readUserInput: async () =>
+    await MissionUtils.Console.readLineAsync(INPUT_MESSAGE),
 };
 
-export default readUserInput;
+export default inputView;
