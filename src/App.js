@@ -44,7 +44,7 @@ class App {
       if (!Number.isInteger(n)) {
         throw new Error("[ERROR] 정수만 입력할 수 있습니다.");
       }
-      if (isNan(n)) {
+      if (isNaN(n)) {
         throw new Error("[ERROR] 숫자만 입력할 수 있습니다.");
       }
       if (n <= 0) {
@@ -56,7 +56,9 @@ class App {
   }
 
   // 양수인 모든 숫자의 합 return
-  sum() {}
+  sum(arr) {
+    return arr.reduce((acc, cur) => acc + cur, 0);
+  }
 }
 
 export default App;
