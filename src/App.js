@@ -1,5 +1,9 @@
+import { readInputString } from "./readInputString.js";
+
 class App {
-  async run() {}
+  async run() {
+    const inputString = await readInputString();
+  }
 }
 
 export default App;
