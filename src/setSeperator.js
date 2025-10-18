@@ -1,6 +1,6 @@
-import { VALIDATES } from "./constants/messages";
+import { VALIDATES } from "./constants/messages.js";
 
-async function setSeperator(input) {
+function setSeperator(input) {
   const default_seperator = [",", ":"];
   const custom_seperator = [];
 
@@ -9,6 +9,7 @@ async function setSeperator(input) {
 
     const [customs, _] = input.split("\\n");
     const arr = Array.isArray(customs) ? customs : [customs];
+    //구분자 중에 숫자인것이 있는지 확인
     if (arr.some((c) => !Number.isNaN(Number(c))))
       throw new Error(VALIDATES.NOT_NUMBER_SEPERATOR);
     if (customs.length > 1)

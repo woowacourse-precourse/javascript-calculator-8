@@ -5,9 +5,12 @@ import getResult from "./getResult.js";
 class App {
   async run() {
     try {
+      // 사용자 입력
       const input = await userInput();
-      const separator = await setSeperator(input);
-      const Number = await getResult(separator, input);
+      // 구분자 확정
+      const separator = setSeperator(input);
+      // 구분자로 문자열 나눔
+      const Number = getResult(separator, input);
       Console.print(`결과 : ${Number}`);
     } catch (error) {
       Console.print(error.message);
