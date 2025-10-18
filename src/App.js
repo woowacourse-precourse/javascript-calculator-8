@@ -8,10 +8,14 @@ class App {
       console.log(input);
     })
 
-    // delimiter : 구분자를 담는 배열
+    // delimiters : 구분자를 담는 배열
     // 기본 구분자 : , 와 :
     // 커스텀 구분자 : 파싱 후 구분자 배열에 추가
     const delimiters = [",",":"];
+
+    // numbers : 문자열의 숫자를 담는 배열
+    // 문자열에서 구분자를 토대로 파싱 후 numbers에 들어감
+    const numbers = [];
 
   }
 }
