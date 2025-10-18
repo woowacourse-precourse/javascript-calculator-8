@@ -1,4 +1,9 @@
 import sum from "../src/sum.js";
+import {
+  INVALID_ARRAY_ERROR,
+  EMPTY_ARRAY_ERROR,
+  NON_NUMERIC_ELEMENT_ERROR,
+} from "../src/constants/errorMessage.js";
 
 describe("sum", () => {
   describe("정상 테스트", () => {
@@ -13,7 +18,7 @@ describe("sum", () => {
 
   describe("예외 테스트", () => {
     test("빈 배열을 입력한 경우 에러를 발생시킨다.", () => {
-      expect(() => sum([])).toThrow("[ERROR] 빈 배열은 허용하지 않습니다.");
+      expect(() => sum([])).toThrow(EMPTY_ARRAY_ERROR);
     });
 
     describe("배열 형태가 아닌 경우", () => {
@@ -23,7 +28,7 @@ describe("sum", () => {
         ["숫자", 123],
         ["문자열", "1,2,3"],
       ])("배열이 아닌 %s을 입력한 경우 에러를 발생시킨다.", (_, input) => {
-        expect(() => sum(input)).toThrow("[ERROR] 배열의 형태가 아닙니다.");
+        expect(() => sum(input)).toThrow(INVALID_ARRAY_ERROR);
       });
     });
 
@@ -33,9 +38,7 @@ describe("sum", () => {
         ["null 포함된 배열", [1, null, 3]],
         ["undefined 포함 포함된", [1, 2, undefined]],
       ])("%s %p인 경우 에러를 발생시킨다.", (_, input) => {
-        expect(() => sum(input)).toThrow(
-          "[ERROR] 배열의 모든 요소는 숫자여야 합니다."
-        );
+        expect(() => sum(input)).toThrow(NON_NUMERIC_ELEMENT_ERROR);
       });
     });
   });
