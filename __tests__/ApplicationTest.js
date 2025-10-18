@@ -5,6 +5,7 @@ import {
   getUserInput,
   validateNotEmptyInput,
   isDefaultDelimiterCase,
+  getCustomDelimiter,
   outputResult,
 } from "../src/App.js";
 
@@ -92,5 +93,21 @@ describe("기본/커스텀 케이스 구분", () => {
   });
   test("커스텀 구분자를 사용했다면 false를 반환한다.", () => {
     expect(isDefaultDelimiterCase("//&\n1&2&3")).toBe(false);
+  });
+});
+
+describe("커스텀 구분자 추출", () => {
+  test("커스텀 구분자를 올바르게 추출한다", () => {
+    const input = "//;\\n1;2;3";
+    const result = getCustomDelimiter(input);
+
+    expect(result).toBe(";");
+  });
+
+  test("여러 글자로 된 구분자도 추출할 수 있다", () => {
+    const input = "//~~~\\n1~~~2~~~3";
+    const result = getCustomDelimiter(input);
+
+    expect(result).toBe("~~~");
   });
 });

@@ -35,6 +35,18 @@ export const isDefaultDelimiterCase = (input) => {
 };
 
 /**
+ * @function getCustomDelimiter
+ * 커스텀 구분자를 추출하여 반환합니다.
+ */
+export const getCustomDelimiter = (input) => {
+  const CUSTOM_DELIMITER_PATTERN = /^\/\/(.+)\\n+/;
+  const match = input.match(CUSTOM_DELIMITER_PATTERN);
+  if (!match) throw new Error("[ERROR] 구분자 사용 형식이 올바르지 않습니다.");
+  const customDelimiter = match[1];
+  return customDelimiter;
+};
+
+/**
  * @function outputResult
  * 결과를 출력합니다.
  */
@@ -48,6 +60,11 @@ class App {
     const trimmedInput = validateNotEmptyInput(input);
 
     const isDefaultCase = isDefaultDelimiterCase(trimmedInput);
+
+    let customDelimiter;
+    if (!isDefaultCase) {
+      customDelimiter = getCustomDelimiter(input);
+    }
   }
 }
 
