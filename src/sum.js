@@ -1,15 +1,18 @@
-const validateSumInput = (numbers) => {
-  if (!Array.isArray(numbers))
-    throw new Error("[ERROR] 배열의 형태가 아닙니다.");
+import {
+  INVALID_ARRAY_ERROR,
+  EMPTY_ARRAY_ERROR,
+  NON_NUMERIC_ELEMENT_ERROR,
+} from "./constants/errorMessage.js";
 
-  if (numbers.length === 0)
-    throw new Error("[ERROR] 빈 배열은 허용하지 않습니다.");
+const validateSumInput = (numbers) => {
+  if (!Array.isArray(numbers)) throw new Error(INVALID_ARRAY_ERROR);
+
+  if (numbers.length === 0) throw new Error(EMPTY_ARRAY_ERROR);
 
   const isNumbericElement = numbers.some(
     (number) => typeof number !== "number"
   );
-  if (isNumbericElement)
-    throw new Error("[ERROR] 배열의 모든 요소는 숫자여야 합니다.");
+  if (isNumbericElement) throw new Error(NON_NUMERIC_ELEMENT_ERROR);
 };
 
 const sum = (numbers) => {
