@@ -17,7 +17,7 @@ const validateNumbers = (parsedStringArray) => {
 };
 
 const extractNumber = (inputString) => {
-  // 구분자를 기준으로 분리된 문자열 배열 반환
+  // 구분자를 기준으로 분리된 문자열 배열
   const parsedStringArray = parseString(inputString);
   validateNumbers(parsedStringArray);
 
