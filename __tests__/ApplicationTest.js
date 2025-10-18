@@ -1,7 +1,11 @@
 import App from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { Console } from "@woowacourse/mission-utils";
-import { getUserInput, outputResult } from "../src/App.js";
+import {
+  getUserInput,
+  validateNotEmptyInput,
+  outputResult,
+} from "../src/App.js";
 
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
@@ -63,5 +67,20 @@ describe("입출력", () => {
     outputResult(result);
 
     expect(printSpy).toHaveBeenCalledWith("결과 : 100");
+  });
+});
+
+describe("유효성 검사", () => {
+  test("빈 문자열이 입력되면 에러가 발생한다", () => {
+    expect(() => validateNotEmptyInput("")).toThrow(
+      "[ERROR] 입력값이 비어 있습니다. 계산할 문자열을 입력해주세요."
+    );
+    expect(() => validateNotEmptyInput("   ")).toThrow(
+      "[ERROR] 입력값이 비어 있습니다. 계산할 문자열을 입력해주세요."
+    );
+  });
+
+  test("공백이 아닌 문자열이면 양 끝 공백이 제거된 값이 반환된다", () => {
+    expect(validateNotEmptyInput(" hello ")).toBe("hello");
   });
 });
