@@ -1,10 +1,13 @@
 import { Console } from '@woowacourse/mission-utils';
-import Parser from './Parser';
+import Parser from './Parser.js';
+import Validator from './Validator.js';
 
 class App {
   async run() {
     try {
-      const input = await Console.readLineAsync('프롬프트');
+      const input = await Console.readLineAsync(
+        '덧셈할 문자열을 입력해 주세요.\n'
+      );
 
       const parser = new Parser();
       const numbers = parser.parseAndSplit(input);
@@ -19,7 +22,7 @@ class App {
       }, 0);
       //더하기(최종 결과 도출)
 
-      Console.print(result);
+      Console.print(`결과 : ${result}`);
     } catch (error) {
       Console.print(error.message);
       throw error;
