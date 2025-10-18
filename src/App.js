@@ -23,9 +23,11 @@ class App {
 
       Console.print(`결과 : ${sum}`);
     } catch (err) {
-      const msg = err?.message ?? '[ERROR] 알 수 없는 오류가 발생했습니다.';
-      const output = msg.startsWith('[ERROR]') ? msg : `[ERROR] ${msg}`;
-      Console.print(output);
+      const known = err?.message ?? '';
+      const msg = known.startsWith('[ERROR]')
+        ? known
+        : `[ERROR] ${known || '알 수 없는 오류가 발생했습니다.'}`;
+      Console.print(msg);
     }
   }
 
