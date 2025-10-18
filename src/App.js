@@ -10,6 +10,7 @@ class App {
       OutputView.printResult(result);
     } catch (error) {
       OutputView.printError(error.message);
+      throw error;
     }
   }
 }
