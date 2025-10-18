@@ -2,7 +2,7 @@ import { MissionUtils } from '@woowacourse/mission-utils';
 
 class App {
   constructor() {
-    this.separator = new Set([',', ':']);
+    this.separators = new Set([',', ':']);
   }
 
   async run() {
@@ -15,10 +15,19 @@ class App {
       return;
     }
 
+    // 처음 등장하는 //[구분자]\\n 만 커스텀 구분자로 인식
+    const customSeparatorPattern = /^\/\/(.+?)\\n/;
+    const match = input.match(customSeparatorPattern);
+
+    this.separators.add(match[1]);
+
+    const cleanedInput = input.replace(customSeparatorPattern, '');
+
     const regex = new RegExp(
-      `[${[...this.separator].map((char) => `\\${char}`).join('')}]`
+      `[${[...this.separators].map((char) => `\\${char}`).join('')}]`
     );
-    const splitInput = input.split(regex).map(Number);
+
+    const splitInput = cleanedInput.split(regex).map(Number);
     const sum = splitInput.reduce((acc, cur) => acc + cur, 0);
 
     MissionUtils.Console.print(`결과 : ${sum}`);
