@@ -14,6 +14,11 @@ class App {
 
       const { delimiters, body } = this.parseInput(input);
 
+      const tokens = this.splitByDelimiters(body, delimiters);
+
+      const numbers = tokens.map(this.toNumberStrict);
+      this.validateNumbers(numbers);
+
       Console.print('결과 : 0');
     } catch (err) {
       const msg = err?.message ?? '[ERROR] 알 수 없는 오류가 발생했습니다.';
@@ -35,6 +40,36 @@ class App {
     }
 
     return { delimiters: [',', ':'], body: input };
+  }
+
+  splitByDelimiters(text, delims) {
+    const escaped = delims.map(this.escapeForRegex);
+    const pattern = new RegExp(escaped.join('|'), 'g');
+    const tokens = text.split(pattern);
+
+    if (tokens.length === 0 || tokens.some((t) => t === '')) {
+      throw new Error('[ERROR] 잘못된 구분자 사용입니다.');
+    }
+    return tokens;
+  }
+
+  escapeForRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  toNumberStrict(str) {
+    const trimmed = String(str).trim();
+    if (trimmed === '' || !/^-?\d+$/.test(trimmed)) {
+      throw new Error('[ERROR] 유효한 숫자가 아닙니다.');
+    }
+    return Number(trimmed);
+  }
+
+  validateNumbers(nums) {
+    for (const n of nums) {
+      if (Number.isNaN(n)) throw new Error('[ERROR] 유효한 숫자가 아닙니다.');
+      if (n < 0) throw new Error('[ERROR] 음수는 허용되지 않습니다.');
+    }
   }
 }
 
