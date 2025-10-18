@@ -9,9 +9,7 @@ class App {
     );
 
     const { delimiter, body, isCustom } = this.parseHeaderOrDefault(input);
-
-    const tokens = this.splitBody(body, delimiter, isCustom);
-
+    const tokens = this.splitBody(body, delimiter);
     const numbers = this.toValidatedNumbers(tokens);
 
     const sum = this.sum(numbers);
@@ -30,7 +28,9 @@ class App {
   }
 
   // 구분자 기준, 토큰 반환
-  splitBody() {}
+  splitBody(body, delimiter) {
+    return body.split(delimiter);
+  }
 
   //각 토큰 유효성 검증(양수가 아닌 값(0, 음수), 빈값, 문자 => ERROR)
   toValidatedNumbers() {}
