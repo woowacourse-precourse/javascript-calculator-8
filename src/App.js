@@ -26,6 +26,11 @@ class App {
       // numbers : 문자열의 숫자를 담는 배열
       // 문자열에서 구분자를 토대로 파싱 후 numbers에 들어감
       const numbers = input.split(",").map(Number);
+
+      // answer : 결과값
+      let answer = numbers.reduce((acc, cur) => acc + cur, 0);
+      console.log(answer);
+      return answer;
     } catch (error) {}
   }
 }
