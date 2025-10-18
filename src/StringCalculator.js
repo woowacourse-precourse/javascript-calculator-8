@@ -6,7 +6,7 @@ class StringCalculator {
 
         const normalized = string.replace(/\\n/g, '\n'); 
 
-        let delimiter = /[,;]/; 
+        let delimiter = /[,:]/;     
         let numberString = normalized;  
 
         if (normalized.startsWith('//')) {
@@ -19,12 +19,21 @@ class StringCalculator {
 
         const numberAsString = numberString.split(delimiter);
 
+        // 예외 처리
         for (const str of numberAsString) {
+
+            if (str === '') {
+                throw new Error("[ERROR] 구분자 사이에 값이 비어있습니다.");
+            }
 
             const number = parseInt(str, 10);
 
             if (isNaN(number)) {
                 throw new Error("[ERROR] 숫자가 아닌 값이 포함되어 있습니다.");
+            }
+
+            if (number < 0) {
+                throw new Error("[ERROR] 음수는 입력할 수 없습니다.");
             }
 
         }

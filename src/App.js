@@ -1,8 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import StringCalculator from "./StringCalculator.js";
 
-
-
 class App {
   async run() {
 
@@ -11,11 +9,11 @@ class App {
     try {
       const calculator = new StringCalculator();
       const result = calculator.add(userInput);
-
       Console.print(`결과 : ${result}`);
 
     } catch (error) {
       Console.print(error.message);
+      throw error;
     }
   
     }
