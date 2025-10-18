@@ -1,12 +1,20 @@
 import {Console} from '@woowacourse/mission-utils';
 
+import {defaultLexingRule, defaultNumberPolicy} from './rules.js';
+import {DefaultTokenizer} from './tokenizer.js';
+
 class App {
   async run() {
     const input = await Console.readLineAsync(
-      '덧셈할 문자열을 입력해 주세요.\n',
+        '덧셈할 문자열을 입력해 주세요.\n',
     );
-    Console.print(`결과 : ${input}`);
+
     try {
+      const tokenizer = new DefaultTokenizer();
+      const tokens =
+          tokenizer.tokenize(input, defaultLexingRule, defaultNumberPolicy);
+
+      Console.print('결과 : ' + JSON.stringify(tokens));
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       if (!msg.startsWith('[ERROR]')) {
