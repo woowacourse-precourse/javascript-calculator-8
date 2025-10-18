@@ -3,36 +3,26 @@ import { Console } from '@woowacourse/mission-utils';
 class App {
   async run() {
     try {
-      // 입력
-      const input = await Console.readLineAsync(
-        '덧셈할 문자열을 입력해 주세요.\n'
-      );
+      const input = await Console.readLineAsync('프롬프트');
 
-      // 계산 결과
-      const result = this.calculate(input);
+      const parser = new Parser();
+      const numbers = parser.parseAndSplit(input);
+      //파서 - 문자열 배열로 나누기
 
-      // 결과 출력
-      Console.print(`결과 : ${result}`);
+      const validator = new Validator();
+      const validNumbers = validator.validate(numbers);
+      //유효성 검증, validNumbers는 유효성 검증이 끝난 숫자들로 더하기만 하면 됨
+
+      const result = validNumbers.reduce((a, b) => {
+        return a + Number(b);
+      }, 0);
+      //더하기(최종 결과 도출)
+
+      Console.print(result);
     } catch (error) {
-      // 에러 처리
       Console.print(error.message);
       throw error;
     }
-  }
-
-  calculate(input) {
-    //빈 문자열
-    if (input === '') {
-      return 0;
-    }
-
-    //기본구분자 처리
-    const numbers = input.split(/[,:]/);
-    const sum = numbers.reduce((a, b) => {
-      return a + Number(b);
-    }, 0);
-
-    return sum;
   }
 }
 
