@@ -1,5 +1,6 @@
 import App from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
+import { getUserInput } from "../src/App.js";
 
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
@@ -39,5 +40,18 @@ describe("문자열 계산기", () => {
     const app = new App();
 
     await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+});
+
+describe("입출력", () => {
+  test("입력 테스트", async () => {
+    const spy = jest
+      .spyOn(MissionUtils.Console, "readLineAsync")
+      .mockResolvedValue("100");
+
+    const value = await getUserInput("값 입력: ");
+
+    expect(spy).toHaveBeenCalledWith("값 입력: ");
+    expect(value).toBe("100");
   });
 });
