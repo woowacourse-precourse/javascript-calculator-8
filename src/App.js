@@ -1,4 +1,5 @@
 import { Console } from '@woowacourse/mission-utils';
+import Parser from './Parser';
 
 class App {
   async run() {

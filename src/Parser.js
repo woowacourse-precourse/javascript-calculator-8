@@ -26,3 +26,5 @@ class Parser {
     return string.split(letter);
   }
 }
+
+export default Parser;
