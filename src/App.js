@@ -60,10 +60,36 @@ class App {
    */
   parseDelimiter(input) {
     if (input.startsWith(CUSTOM_DELIMITER_PREFIX)) {
-      // TODO: 커스텀 구분자 파싱 구현 예정
-      throw new Error("커스텀 구분자는 아직 지원하지 않습니다.");
+      return this.parseCustomDelimiter(input);
     }
     return { delimiter: DELIMITER_PATTERN, numbersString: input };
+  }
+
+  /**
+   * 커스텀 구분자를 파싱합니다
+   * @param {string} input - 입력 문자열
+   * @returns {Object} 구분자와 숫자 문자열
+   */
+  parseCustomDelimiter(input) {
+    const newlineIndex = input.indexOf("\n");
+    const escapedNewlineIndex = input.indexOf("\\n");
+
+    const delimiterEndIndex =
+      newlineIndex !== -1 ? newlineIndex : escapedNewlineIndex;
+    const numbersStartIndex =
+      newlineIndex !== -1 ? newlineIndex + 1 : escapedNewlineIndex + 2;
+
+    if (delimiterEndIndex === -1) {
+      throw new Error(ERROR_MESSAGES.INVALID_CUSTOM_DELIMITER);
+    }
+
+    const delimiter = input.substring(
+      CUSTOM_DELIMITER_PREFIX.length,
+      delimiterEndIndex
+    );
+    const numbersString = input.substring(numbersStartIndex);
+
+    return { delimiter, numbersString };
   }
 
   /**
