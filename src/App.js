@@ -19,7 +19,9 @@ class App {
       const numbers = tokens.map(this.toNumberStrict);
       this.validateNumbers(numbers);
 
-      Console.print('결과 : 0');
+      const sum = numbers.reduce((acc, n) => acc + n, 0);
+
+      Console.print(`결과 : ${sum}`);
     } catch (err) {
       const msg = err?.message ?? '[ERROR] 알 수 없는 오류가 발생했습니다.';
       const output = msg.startsWith('[ERROR]') ? msg : `[ERROR] ${msg}`;
