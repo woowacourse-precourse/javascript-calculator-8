@@ -88,7 +88,7 @@
 아래 체크리스트를 커밋 단위로 관리합니다. 커밋 메시지는 AngularJS 규칙을 참고합니다.
 
 - 입력/출력
-  - [ ] Console.readLineAsync로 입력 받기 (프로그램 시작 프롬프트 출력: “덧셈할 문자열을 입력해 주세요.”)
+  - [x] Console.readLineAsync로 입력 받기 (프로그램 시작 프롬프트 출력: “덧셈할 문자열을 입력해 주세요.”)
   - [ ] Console.print로 결과 출력 (“결과 : <number>”)
   - [ ] 에러 발생 시 “[ERROR] <메시지>” 출력 후 Error throw (process.exit 금지)
 
