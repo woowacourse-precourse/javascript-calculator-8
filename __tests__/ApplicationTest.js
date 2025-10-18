@@ -4,6 +4,7 @@ import { Console } from "@woowacourse/mission-utils";
 import {
   getUserInput,
   validateNotEmptyInput,
+  isDefaultDelimiterCase,
   outputResult,
 } from "../src/App.js";
 
@@ -82,5 +83,14 @@ describe("유효성 검사", () => {
 
   test("공백이 아닌 문자열이면 양 끝 공백이 제거된 값이 반환된다", () => {
     expect(validateNotEmptyInput(" hello ")).toBe("hello");
+  });
+});
+
+describe("기본/커스텀 케이스 구분", () => {
+  test("기본 구분자를 사용했다면 true를 반환한다.", () => {
+    expect(isDefaultDelimiterCase("1:2,3")).toBe(true);
+  });
+  test("커스텀 구분자를 사용했다면 false를 반환한다.", () => {
+    expect(isDefaultDelimiterCase("//&\n1&2&3")).toBe(false);
   });
 });

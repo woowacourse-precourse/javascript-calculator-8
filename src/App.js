@@ -22,6 +22,19 @@ export const validateNotEmptyInput = (input) => {
 };
 
 /**
+ * @function isDefaultDelimiterCase
+ * 기본 구분자 / 커스텀 구분자 케이스를 구분합니다.
+ * - 기본 구분자 case : true 반환
+ * - 커스텀 구분자 case : false 반환
+ */
+export const isDefaultDelimiterCase = (input) => {
+  const DEFAULT_DELIMITER_PATTERN = /^[0-9,:]+$/;
+
+  if (DEFAULT_DELIMITER_PATTERN.test(input)) return true;
+  return false;
+};
+
+/**
  * @function outputResult
  * 결과를 출력합니다.
  */
@@ -33,6 +46,8 @@ class App {
   async run() {
     const input = await getUserInput("덧셈할 문자열을 입력해 주세요.\n");
     const trimmedInput = validateNotEmptyInput(input);
+
+    const isDefaultCase = isDefaultDelimiterCase(trimmedInput);
   }
 }
 
