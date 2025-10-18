@@ -1,11 +1,13 @@
+import validateStringInput from "./validators/validateStringInput.js";
 import {
   CUSTOM_DELIMITER_REGEXP,
   CUSTOM_DELIMITER_DEFINITION_REPLACE_STRING,
 } from "./constants/delimiter.js";
 
 const extractCustomDelimiter = (inputString) => {
-  const execResult = CUSTOM_DELIMITER_REGEXP.exec(inputString);
+  validateStringInput(inputString);
 
+  const execResult = CUSTOM_DELIMITER_REGEXP.exec(inputString);
   if (!execResult) return false;
 
   const [customDelimiterDefinition, customDelimiter] = execResult;

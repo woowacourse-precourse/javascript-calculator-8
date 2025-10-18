@@ -1,4 +1,6 @@
 import parseString from "./parseString.js";
+import validateStringInput from "./validators/validateStringInput.js";
+import validateArray from "./validators/validateArray.js";
 import {
   NON_NUMERIC_ERROR,
   NEGATIVE_NUMBER_ERROR,
@@ -17,8 +19,11 @@ const validateParsedStringArray = (parsedStringArray) => {
 };
 
 const extractNumber = (inputString) => {
+  validateStringInput(inputString);
+
   // 구분자를 기준으로 분리된 문자열 배열
   const parsedStringArray = parseString(inputString);
+  validateArray(parsedStringArray);
   validateParsedStringArray(parsedStringArray);
 
   return parsedStringArray.map(Number);
