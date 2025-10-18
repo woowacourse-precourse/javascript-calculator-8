@@ -89,6 +89,14 @@ export const validateCustomDelimiter = (input) => {
 };
 
 /**
+ * @function sumNumbers
+ * 배열의 요소를 모두 더합니다.
+ */
+export const sumNumbers = (numbers) => {
+  return numbers.reduce((acc, cur) => acc + Number(cur), 0);
+};
+
+/**
  * @function outputResult
  * 결과를 출력합니다.
  */
@@ -125,6 +133,9 @@ class App {
 
     // 피연산자의 유효성 검사
     validatePositiveNumbers(numbers);
+
+    // 합 계산
+    const answer = sumNumbers(numbers);
   }
 }
 

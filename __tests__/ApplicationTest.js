@@ -10,6 +10,7 @@ import {
   validateCustomDelimiter,
   parseNumbers,
   validatePositiveNumbers,
+  sumNumbers,
   outputResult,
 } from "../src/App.js";
 
@@ -196,5 +197,28 @@ describe("계산할 숫자 배열 추출", () => {
     const result = parseNumbers(delimiter, input);
 
     expect(result).toEqual(["123"]);
+  });
+});
+
+describe("합 계산", () => {
+  test("숫자 배열의 합을 계산한다.", () => {
+    const numbers = [1, 2, 3, 4];
+    const result = sumNumbers(numbers);
+
+    expect(result).toBe(10);
+  });
+
+  test("문자열로 된 숫자 배열의 합을 계산한다.", () => {
+    const numbers = ["1", "2", "3"];
+    const result = sumNumbers(numbers);
+
+    expect(result).toBe(6);
+  });
+
+  test("숫자와 문자열이 섞인 배열의 합을 계산한다.", () => {
+    const numbers = [1, "2", 3];
+    const result = sumNumbers(numbers);
+
+    expect(result).toBe(6);
   });
 });
