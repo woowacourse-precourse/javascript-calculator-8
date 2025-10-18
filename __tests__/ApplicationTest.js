@@ -8,6 +8,7 @@ import {
   getCustomDelimiter,
   validateDefaultDelimiter,
   validateCustomDelimiter,
+  parseNumbers,
   outputResult,
 } from "../src/App.js";
 
@@ -154,5 +155,31 @@ describe("커스텀 구분자 추출", () => {
     const result = getCustomDelimiter(input);
 
     expect(result).toBe("~~~");
+  });
+});
+
+describe("계산할 숫자 배열 추출", () => {
+  test("구분자로 문자열을 나누어 배열로 반환", () => {
+    const delimiter = ",";
+    const input = "1,2,3";
+    const result = parseNumbers(delimiter, input);
+
+    expect(result).toEqual(["1", "2", "3"]);
+  });
+
+  test("여러 글자의 구분자로도 문자열을 나눌 수 있음", () => {
+    const delimiter = "***";
+    const input = "1***2***3";
+    const result = parseNumbers(delimiter, input);
+
+    expect(result).toEqual(["1", "2", "3"]);
+  });
+
+  test("구분자가 입력 문자열에 없으면 전체 문자열을 배열로 반환", () => {
+    const delimiter = ",";
+    const input = "123";
+    const result = parseNumbers(delimiter, input);
+
+    expect(result).toEqual(["123"]);
   });
 });

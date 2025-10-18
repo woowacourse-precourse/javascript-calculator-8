@@ -57,6 +57,14 @@ export const validateDefaultDelimiter = (input) => {
 };
 
 /**
+ * @function parseNumbers
+ * 계산할 피연산자를 배열로 추출합니다.
+ */
+export const parseNumbers = (delimiter, input) => {
+  return input.split(delimiter);
+};
+
+/**
  * @function validateCustomDelimiter
  * 커스텀 구분자가 사용에 대한 유효성 검사를 진행합니다.
  */
@@ -92,6 +100,15 @@ class App {
     // 구분자 사용 방법의 유효성 검사
     if (isDefaultCase) validateDefaultDelimiter(trimmedInput);
     else validateCustomDelimiter(trimmedInput);
+
+    // 계산할 피연산자 추출
+    let numbers = [];
+    if (isDefaultCase) {
+      numbers = parseNumbers(/[,:]/, trimmedInput);
+    } else {
+      const splitInput = trimmedInput.split(/\\n/);
+      numbers = parseNumbers(customDelimiter, splitInput[1]);
+    }
   }
 }
 
