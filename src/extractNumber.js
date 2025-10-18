@@ -1,14 +1,17 @@
 import parseString from "./parseString.js";
+import {
+  NON_NUMERIC_ERROR,
+  NEGATIVE_NUMBER_ERROR,
+} from "./constants/errorMessage.js";
 
 const validateNumbers = (parsedStringArray) => {
   const hasNonNumeric = parsedStringArray.some((char) =>
     Number.isNaN(Number(char))
   );
-  if (hasNonNumeric)
-    throw new Error("[ERROR] 숫자로 변환할 수 없는 문자가 있습니다.");
+  if (hasNonNumeric) throw new Error(NON_NUMERIC_ERROR);
 
   const isNegativeNumber = parsedStringArray.some((char) => Number(char) < 0);
-  if (isNegativeNumber) throw new Error("[ERROR] 음수는 허용하지 않습니다.");
+  if (isNegativeNumber) throw new Error(NEGATIVE_NUMBER_ERROR);
 };
 
 const extractNumber = (inputString) => {

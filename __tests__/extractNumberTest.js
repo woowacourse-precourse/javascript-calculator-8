@@ -1,4 +1,8 @@
-import extractNumber from "../src/extractNumber";
+import extractNumber from "../src/extractNumber.js";
+import {
+  NON_NUMERIC_ERROR,
+  NEGATIVE_NUMBER_ERROR,
+} from "../src/constants/errorMessage.js";
 
 describe("extractNumber", () => {
   describe("정상 테스트", () => {
@@ -36,9 +40,7 @@ describe("extractNumber", () => {
         "//1,2:3",
       ],
     ])("%s의 %s 문자열에서 숫자를 추출하면 예외를 발생시킨다.", (_, input) => {
-      expect(() => extractNumber(input)).toThrow(
-        "[ERROR] 숫자로 변환할 수 없는 문자가 있습니다."
-      );
+      expect(() => extractNumber(input)).toThrow(NON_NUMERIC_ERROR);
     });
   });
 
@@ -47,9 +49,7 @@ describe("extractNumber", () => {
       ["기본 구분자를 사용하며 음수가 포함된 경우", "1,2:-3"],
       ["커스텀 구분자를 사용하며 여러 음수가 포함된 경우", "//??\\n1??-5??-3"],
     ])("%s의 %s 문자열에서 숫자를 추출하면 예외를 발생시킨다.", (_, input) => {
-      expect(() => extractNumber(input)).toThrow(
-        "[ERROR] 음수는 허용하지 않습니다."
-      );
+      expect(() => extractNumber(input)).toThrow(NEGATIVE_NUMBER_ERROR);
     });
   });
 });
