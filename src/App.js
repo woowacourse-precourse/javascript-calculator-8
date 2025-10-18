@@ -136,6 +136,9 @@ class App {
 
     // 합 계산
     const answer = sumNumbers(numbers);
+
+    // 결과 출력
+    outputResult(answer);
   }
 }
 
