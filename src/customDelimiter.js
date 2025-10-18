@@ -8,11 +8,11 @@ const extractCustomDelimiter = (inputString) => {
 
   if (!execResult) return false;
 
-  const [delimiterDefinition, customDelimiter] = execResult;
+  const [customDelimiterDefinition, customDelimiter] = execResult;
 
   // 커스텀 구분자 정의 구문 제거 및 실제 계산을 할 문자열 추출
   const contentString = inputString.replace(
-    delimiterDefinition,
+    customDelimiterDefinition,
     CUSTOM_DELIMITER_DEFINITION_REPLACE_STRING
   );
 
