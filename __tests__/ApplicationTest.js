@@ -6,6 +6,8 @@ import {
   validateNotEmptyInput,
   isDefaultDelimiterCase,
   getCustomDelimiter,
+  validateDefaultDelimiter,
+  validateCustomDelimiter,
   outputResult,
 } from "../src/App.js";
 
@@ -85,11 +87,54 @@ describe("유효성 검사", () => {
   test("공백이 아닌 문자열이면 양 끝 공백이 제거된 값이 반환된다", () => {
     expect(validateNotEmptyInput(" hello ")).toBe("hello");
   });
+
+  test.each([
+    "1,2,3",
+    "1:2:3",
+    "1,2:3", // 섞여도 허용 (정규식 [,:])
+    "123", // 구분자 없이 숫자만
+  ])("유효한 기본 구분자 입력: %s", (input) => {
+    expect(() => validateDefaultDelimiter(input)).not.toThrow();
+  });
+
+  test.each([
+    "1;2,3", // 세미콜론 포함
+    "a1,2,3", // 문자 포함
+  ])("유효하지 않은 기본 구분자 입력: %s", (input) => {
+    expect(() => validateDefaultDelimiter(input)).toThrow(
+      "[ERROR] 유효하지 않은 문자가 포함되어 있습니다."
+    );
+  });
+
+  test.each(["//;\\n1;2;3", "//~~~\\n1~~~2~~~3"])(
+    "유효한 커스텀 구분자(%s) 입력을 통과한다",
+    (input) => {
+      expect(() => validateCustomDelimiter(input)).not.toThrow();
+    }
+  );
+
+  test.each([
+    "//;\\n1,2,3", // 다른 구분자 사용
+    "//***\\n1**2***3", // 패턴 불일치
+    "1;2;3", // 커스텀 선언 없음
+    "//;1;2;3", // "\\n" 누락
+    "//;\\n1;2;3;", // 끝에 구분자만 (숫자 아님)
+  ])("유효하지 않은 커스텀 구분자(%s) 입력: %s", (input) => {
+    expect(() => validateCustomDelimiter(input)).toThrow(
+      "[ERROR] 유효하지 않은 문자가 포함되어 있습니다."
+    );
+  });
 });
 
 describe("기본/커스텀 케이스 구분", () => {
-  test("기본 구분자를 사용했다면 true를 반환한다.", () => {
+  test("기본 구분자를 사용했다면 true를 반환 : 1:2,3", () => {
     expect(isDefaultDelimiterCase("1:2,3")).toBe(true);
+  });
+  test("기본 구분자를 사용했다면 true를 반환 : 1,2,3", () => {
+    expect(isDefaultDelimiterCase("1,2,3")).toBe(true);
+  });
+  test("기본 구분자를 사용했다면 true를 반환 : 1:2:3", () => {
+    expect(isDefaultDelimiterCase("1:2:3")).toBe(true);
   });
   test("커스텀 구분자를 사용했다면 false를 반환한다.", () => {
     expect(isDefaultDelimiterCase("//&\n1&2&3")).toBe(false);

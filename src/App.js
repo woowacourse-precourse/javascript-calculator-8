@@ -47,6 +47,27 @@ export const getCustomDelimiter = (input) => {
 };
 
 /**
+ * @function validateDefaultDelimiter
+ * 기본 구분자가 사용에 대한 유효성 검사를 진행합니다.
+ */
+export const validateDefaultDelimiter = (input) => {
+  const DEFAULT_DELIMITER_PATTERN = /^\d+([,:]\d+)*$/;
+  if (!DEFAULT_DELIMITER_PATTERN.test(input))
+    throw new Error("[ERROR] 유효하지 않은 문자가 포함되어 있습니다.");
+};
+
+/**
+ * @function validateCustomDelimiter
+ * 커스텀 구분자가 사용에 대한 유효성 검사를 진행합니다.
+ */
+export const validateCustomDelimiter = (input) => {
+  const CUSTOM_DELIMITER_PATTERN = "^\\/\\/(.+?)\\\\n\\d+(?:\\1\\d+)*$";
+  const CUSTOM_DELIMITER_REGEX = new RegExp(CUSTOM_DELIMITER_PATTERN);
+  if (!CUSTOM_DELIMITER_REGEX.test(input))
+    throw new Error("[ERROR] 유효하지 않은 문자가 포함되어 있습니다.");
+};
+
+/**
  * @function outputResult
  * 결과를 출력합니다.
  */
@@ -59,12 +80,18 @@ class App {
     const input = await getUserInput("덧셈할 문자열을 입력해 주세요.\n");
     const trimmedInput = validateNotEmptyInput(input);
 
+    // 기본/커스텀 케이스 구분
     const isDefaultCase = isDefaultDelimiterCase(trimmedInput);
 
+    // 커스텀 구분자 추출
     let customDelimiter;
     if (!isDefaultCase) {
       customDelimiter = getCustomDelimiter(input);
     }
+
+    // 구분자 사용 방법의 유효성 검사
+    if (isDefaultCase) validateDefaultDelimiter(trimmedInput);
+    else validateCustomDelimiter(trimmedInput);
   }
 }
 
