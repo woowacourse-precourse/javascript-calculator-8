@@ -16,15 +16,16 @@ class App {
 
       // 커스텀 구분자 하나를 구분자 배열에 추가
       const customDelimiter = input.match(/\/\/(.+)\\n/);
+      input = input.replaceAll(customDelimiter[0], "");
       delimiters.push(customDelimiter[1]);
-
-      // numbers : 문자열의 숫자를 담는 배열
-      // 문자열에서 구분자를 토대로 파싱 후 numbers에 들어감
-      const numbers = [];
 
       // 입력 받은 문자열 중 구분자가 구분자 배열에 존재하면 ,으로 바꿈
       for (const delimiter of delimiters)
         input = input.replaceAll(delimiter, ",");
+
+      // numbers : 문자열의 숫자를 담는 배열
+      // 문자열에서 구분자를 토대로 파싱 후 numbers에 들어감
+      const numbers = input.split(",").map(Number);
     } catch (error) {}
   }
 }
