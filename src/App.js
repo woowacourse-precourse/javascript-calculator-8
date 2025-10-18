@@ -1,34 +1,37 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
+import {
+  BASIC_SEPARATORS,
+  CUSTOM_SEPARATOR_PATTERN,
+  ERROR_MESSAGE,
+  INPUT_MESSAGE,
+  OUTPUT_MESSAGE,
+} from './constant';
 
 class App {
   constructor() {
-    this.separators = new Set([',', ':']);
+    this.separators = new Set(...BASIC_SEPARATORS);
   }
 
   async run() {
-    const input = await MissionUtils.Console.readLineAsync(
-      '덧셈할 문자열을 입력해 주세요.\n'
-    );
+    const input = await MissionUtils.Console.readLineAsync(INPUT_MESSAGE);
 
     if (!input.trim().length) {
-      MissionUtils.Console.print(`결과 : 0`);
+      MissionUtils.Console.print(`${OUTPUT_MESSAGE} 0`);
       return;
     }
 
-    // 처음 등장하는 //[구분자]\\n 만 커스텀 구분자로 인식
-    const customSeparatorPattern = /\/\/(.*?)\\n/;
-    const match = input.match(customSeparatorPattern);
+    const match = input.match(CUSTOM_SEPARATOR_PATTERN);
 
     if (match) {
       const separator = match[1];
-
+      // 커스텀 구분자가 문자열 앞에 할당되어있지 않는 경우
       if (match.index !== 0) {
-        throw new Error('[ERROR] 올바르지 않은 형식입니다.');
+        throw new Error(ERROR_MESSAGE.INVALID_SEPARATOR_POSITION);
       }
 
       // 커스텀 구분자가 비어있는 경우
       if (!separator.trim()) {
-        throw new Error('[ERROR] 커스텀 구분자는 비어있을 수 없습니다.');
+        throw new Error(ERROR_MESSAGE.EMPTY_SEPARATOR);
       }
 
       // 커스텀 구분자에 숫자가 포함된 경우
@@ -36,13 +39,13 @@ class App {
         .split('')
         .some((v) => !Number.isNaN(Number(v)));
       if (hasNumber) {
-        throw new Error('[ERROR] 커스텀 구분자에 숫자가 포함될 수 없습니다.');
+        throw new Error(ERROR_MESSAGE.NUMERIC_SEPARATOR);
       }
 
       this.separators.add(separator);
     }
 
-    const cleanedInput = input.replace(customSeparatorPattern, '');
+    const cleanedInput = input.replace(CUSTOM_SEPARATOR_PATTERN, '');
 
     const regex = new RegExp(
       `[${[...this.separators].map((char) => `\\${char}`).join('')}]`
@@ -52,12 +55,12 @@ class App {
 
     // 음수 또는 NaN 값이 있는 경우
     if (splitInput.some((v) => v < 0 || Number.isNaN(v))) {
-      throw new Error('[ERROR] 문자열은 양수만 입력 가능합니다.');
+      throw new Error(ERROR_MESSAGE.INVALID_NUMBER);
     }
 
     const sum = splitInput.reduce((acc, cur) => acc + cur, 0);
 
-    MissionUtils.Console.print(`결과 : ${sum}`);
+    MissionUtils.Console.print(`${OUTPUT_MESSAGE} ${sum}`);
   }
 }
 
