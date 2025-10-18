@@ -6,7 +6,7 @@ class Validator {
 
     numbers.forEach((num) => {
       this.checkEmpty(num);
-      this.checkNumber(num);
+      this.checkIsNumber(num);
       this.checkNegative(num);
     });
     return numbers;

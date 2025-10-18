@@ -4,9 +4,8 @@ class Parser {
       return [];
     }
 
-    const { letter, string } = this.parseAndSplit(input);
-
-    return this.parseAndSplit(string, letter);
+    const { letter, string } = this.parse(input);
+    return this.split(string, letter);
   }
 
   parse(input) {
