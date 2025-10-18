@@ -1,6 +1,7 @@
 import App from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { getUserInput } from "../src/App.js";
+import { Console } from "@woowacourse/mission-utils";
+import { getUserInput, outputResult } from "../src/App.js";
 
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
@@ -53,5 +54,14 @@ describe("입출력", () => {
 
     expect(spy).toHaveBeenCalledWith("값 입력: ");
     expect(value).toBe("100");
+  });
+
+  test("출력 테스트", async () => {
+    const printSpy = jest.spyOn(Console, "print").mockImplementation(() => {});
+    const result = 100;
+
+    outputResult(result);
+
+    expect(printSpy).toHaveBeenCalledWith("결과 : 100");
   });
 });
