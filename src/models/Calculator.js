@@ -1,6 +1,6 @@
-import DelimitersParser from './DelimitersParser.js';
-import DelimiterPrefixRemover from './DelimiterPrefixRemover.js';
-import NumbersParser from './NumbersParser.js';
+import DelimitersParser from './DelimitersParser';
+import DelimiterPrefixRemover from './DelimiterPrefixRemover';
+import NumbersParser from './NumbersParser';
 
 class Calculator {
   #delimitersParser;

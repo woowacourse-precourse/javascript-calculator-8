@@ -1,4 +1,4 @@
-import Delimiters from '../domains/Delimiters.js';
+import Delimiters from '../domains/Delimiters';
 import { CUSTOM_DELIMITER_PATTERN } from '../constants';
 
 class DelimitersParser {

@@ -1,4 +1,4 @@
-import { validatePositive } from '../utils/validators.js';
+import { validatePositive } from '../utils/validators';
 
 class Numbers {
   #numbers;

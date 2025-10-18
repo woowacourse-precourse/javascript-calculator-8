@@ -1,7 +1,7 @@
-import Calculator from '../models/Calculator.js';
-import InputView from '../views/InputView.js';
-import OutputView from '../views/OutputView.js';
-import { validateInputFormat } from '../utils/validators.js';
+import Calculator from '../models/Calculator';
+import InputView from '../views/InputView';
+import OutputView from '../views/OutputView';
+import { validateInputFormat } from '../utils/validators';
 
 class CalculatorController {
   #calculator;
