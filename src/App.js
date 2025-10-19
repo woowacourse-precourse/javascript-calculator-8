@@ -13,7 +13,11 @@ class App {
   }
 
   calculate(input) {
-    return 0;
+    const defaultDelimiters = /,|:/;
+    const stringNumbers = input.split(defaultDelimiters);
+    const parsedNumbers = stringNumbers.map(Number);
+
+    return parsedNumbers.reduce((sum, n) => sum + n, 0);
   }
 }
 
