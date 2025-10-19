@@ -6,7 +6,7 @@ class App {
       if (!validPattern.test(input)) {
         throw new Error('[ERROR] 잘못된 형식이거나 음수가 포함됐습니다.');
       }
-  };
+  }
 
   async run() {
     const input = await MissionUtils.Console.readLineAsync(
@@ -34,7 +34,6 @@ class App {
 
     const sum = numbers.reduce((acc, num) => acc + num, 0);
     MissionUtils.Console.print(`결과 : ${sum}`);
-    return;
   }
 }
 
