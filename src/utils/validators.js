@@ -2,13 +2,13 @@ import ERROR_MESSAGES from '../constants/errorMessages.js';
 
 export function validatePositive(number) {
   if (number <= 0) {
-    throw new Error(ERROR_MESSAGES.NEGATIVE_NOT_ALLOWED);
+    throw new Error(ERROR_MESSAGES.POSITIVE_ONLY);
   }
 }
 
 export function validateNumericValue(string) {
   if (isNaN(string)) {
-    throw new Error(ERROR_MESSAGES.NON_NUMERIC_NOT_ALLOWED);
+    throw new Error(ERROR_MESSAGES.NUMERIC_ONLY);
   }
 }
 
