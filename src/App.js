@@ -16,8 +16,21 @@ class App {
     if (input.trim() === '') {
       return 0;
     }
-    // 쉼표(,) 또는 콜론(:) 구분자 기준으로 분리
-    const tokens = input.split(/[,:]/).map((token) => {
+    // 커스텀 구분자 제외 문자열 저장 변수
+    let remainingInput = input;
+    // 기본 구분자 추가
+    const delimiters = [',', ':'];
+    // 커스텀 구분자 추가
+    const custom = input.match(/^\/\/(.)\\n/);
+    if (custom) {
+      delimiters.push(custom[1]); // 커스텀 구분자 추가
+      remainingInput = input.slice(custom[0].length); // //구분자\n 제거
+    }
+    // 구분자 배열을 join하여 정규식 생성
+    const splitter = new RegExp(`[${delimiters.join('')}]`);
+
+    // 기본 구분자, 커스텀 구분자 기준으로 분리
+    const tokens = remainingInput.split(splitter).map((token) => {
       const parsed = token.trim();
 
       // 토큰이 비거나 공백이라면 0으로 처리
