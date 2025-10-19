@@ -18,14 +18,39 @@ class App {
       numbersPart = stringNumbers.substring(newLineIndex + 1);
     }
 
-    const numbers = numbersPart.split(delimiter).map(Number);
+    const numberStrings = numbersPart.split(delimiter);
+    let sum = 0;
 
-    return numbers.reduce((sum, current) => sum + current, 0);
+    for (const s of numberStrings) {
+      const num = parseInt(s, 10);
+
+      if (isNaN(num)) {
+        throw new Error(
+          `[ERROR] 잘못된 값이 입력되었습니다. '${s}'는 숫자가 아닙니다.`
+        );
+      }
+
+      if (num < 0) {
+        throw new Error(`[ERROR] 음수는 허용되지 않습니다: ${num}`);
+      }
+
+      sum += num;
+    }
+    return sum;
   }
 
   async run() {
-    console.log("\n--- 3단계 실행 결과 ---");
-    console.log('입력: "//;\\n1;2;3"', "결과:", this.add("//;\n1;2;3")); // 6
+    console.log("\n--- 4단계 실행 결과 ---");
+    try {
+      this.add("1,-2,3");
+    } catch (e) {
+      console.error("음수 테스트:", e.message);
+    }
+    try {
+      this.add("1,a,3");
+    } catch (e) {
+      console.error("숫자 아닌 값 테스트:", e.message);
+    }
   }
 }
 
