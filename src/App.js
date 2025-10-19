@@ -1,11 +1,9 @@
-import { MissionUtils } from '@woowacourse/mission-utils';
 import {
   BASIC_SEPARATORS,
   CUSTOM_SEPARATOR_PATTERN,
   ERROR_MESSAGE,
-  INPUT_MESSAGE,
-  OUTPUT_MESSAGE,
 } from './constant';
+import IOManager from './IOManager';
 
 class App {
   constructor() {
@@ -13,12 +11,7 @@ class App {
   }
 
   async run() {
-    const input = await MissionUtils.Console.readLineAsync(INPUT_MESSAGE);
-
-    if (!input.trim().length) {
-      MissionUtils.Console.print(`${OUTPUT_MESSAGE} 0`);
-      return;
-    }
+    const input = await IOManager.input();
 
     const match = input.match(CUSTOM_SEPARATOR_PATTERN);
 
@@ -60,7 +53,7 @@ class App {
 
     const sum = splitInput.reduce((acc, cur) => acc + cur, 0);
 
-    MissionUtils.Console.print(`${OUTPUT_MESSAGE} ${sum}`);
+    IOManager.output(sum);
   }
 }
 
