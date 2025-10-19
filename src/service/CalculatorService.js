@@ -6,6 +6,28 @@ import {
 
 class CalculatorService {
   /**
+   * 사용자 입력 문자열을 숫자 배열로 변환한다.
+   *
+   * 동작 과정:
+   * 1. 커스텀 구분자 존재 여부에 따라 입력 문자열을 파싱한다.
+   * 2. 파싱된 결과 배열의 유효성을 검증한다.
+   * 3. 모든 원소를 숫자로 변환해 반환한다.
+   *
+   * @param {string} input - 사용자 입력 문자열
+   * @returns {number[]} 숫자로 변환된 배열
+   * @throws {Error} 입력값 검증에 실패한 경우
+   */
+  convertInputToNumbers(input) {
+    const parsedInput = this.hasCustomDelimiter(input)
+      ? this.parseCustom(input)
+      : this.parseDefault(input);
+
+    this.validateParsedInput(parsedInput);
+
+    return parsedInput.map((item) => Number(item));
+  }
+
+  /**
    * 입력이 커스텀 구분자 형식인지 확인한다.
    * 예: '//;\n1;2;3' → true
    *
