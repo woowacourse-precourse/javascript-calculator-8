@@ -18,6 +18,9 @@ class App {
     if (customMode) {
       // 커스텀 구분자
       const identifier = input.match(/^\/\/(.*?)\\n/)[1];
+      if (!identifier) {
+        throw new Error("[ERROR]: 커스텀 구분자 형식 오류")
+      }
       const numbersPart = input.split('\\n')[1];
       numbers = numbersPart.split(identifier).map(Number)
     } else {
@@ -25,16 +28,16 @@ class App {
       numbers = input.split(/:|,/).map(Number)
     }
 
-    // 예외처리
-    let gotError = numbers.some((elem) => isNaN(elem) || elem < 0);
-
-
-    if (gotError) {
-      throw new Error("[ERROR]")
-    } else {
-      sum = numbers.reduce((prev, curr) => prev + curr, 0);
-      Console.print("결과 : " + sum)
+    if (numbers.some((number) => isNaN(number))) {
+      throw new Error("[ERROR]: 숫자가 아닌 값 포함")
     }
+
+    if (numbers.some((number) => number < 0)) {
+      throw new Error("[ERROR]: 음수 값 포함")
+    }
+    sum = numbers.reduce((prev, curr) => prev + curr, 0);
+    Console.print("결과 : " + sum)
+
   }
 }
 
