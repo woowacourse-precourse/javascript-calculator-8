@@ -5,10 +5,11 @@ class App {
     try{
       const input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
       const caculator = new Caculator();
-      caculator.parse(input);
+      const sum = caculator.parse(input);
+      Console.print(`결과 : ${sum}`);
     } catch (error) {
-      Console.print(error.message);
-      
+  
+      throw error;
     }
   }
 }
