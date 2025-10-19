@@ -4,11 +4,11 @@ class StringCalculator {
   #extractNumbers;
   #calculate;
 
-  constructor(inputView, outputView, extractNumbers, calculate) {
+  constructor(inputView, outputView, extractNumbers, sum) {
     this.#inputView = inputView;
     this.#outputView = outputView;
     this.#extractNumbers = extractNumbers;
-    this.#calculate = calculate;
+    this.#calculate = sum;
   }
 
   async calculate() {
