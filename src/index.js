@@ -1,4 +1,9 @@
-import App from "./App.js";
+import App from './App.js';
 
 const app = new App();
-await app.run();
+
+try {
+  await app.run();
+} catch (error) {
+  // 아무 일도 안함
+}
