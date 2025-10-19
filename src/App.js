@@ -39,6 +39,11 @@ class App {
       }
       const num = Number(parsed);
 
+      // 구분자를 제외한 남은 문자가 양의 숫자가 아니면 에러 발생
+      if (!/^\d+$/.test(parsed)) {
+        throw new Error('[ERROR] 양의 숫자, 커스텀 구분자, 구분자 이외의 값');
+      }
+
       return num;
     });
 
