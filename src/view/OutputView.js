@@ -5,8 +5,8 @@ class OutputView {
     Console.print(`결과 : ${number}`);
   }
 
-  printErrorMessage(message) {
-    Console.print(`[ERROR] ${message}`);
+  printError(message) {
+    Console.print(`${message}`);
   }
 }
 
