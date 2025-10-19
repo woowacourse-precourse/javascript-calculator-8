@@ -1,4 +1,4 @@
-import extractNumber from "../src/extractNumber.js";
+import extractNumbers from "../src/extractNumber.js";
 import {
   NON_NUMERIC_ERROR,
   NEGATIVE_NUMBER_ERROR,
@@ -24,7 +24,7 @@ describe("extractNumber", () => {
     ])(
       "%s %s 문자열에서 구분자를 기준으로 숫자를 추출하면 %s를 반환한다.",
       (_, input, expected) => {
-        expect(extractNumber(input)).toEqual(expected);
+        expect(extractNumbers(input)).toEqual(expected);
       }
     );
   });
@@ -40,7 +40,7 @@ describe("extractNumber", () => {
         "//1,2:3",
       ],
     ])("%s의 %s 문자열에서 숫자를 추출하면 예외를 발생시킨다.", (_, input) => {
-      expect(() => extractNumber(input)).toThrow(NON_NUMERIC_ERROR);
+      expect(() => extractNumbers(input)).toThrow(NON_NUMERIC_ERROR);
     });
   });
 
@@ -49,7 +49,7 @@ describe("extractNumber", () => {
       ["기본 구분자를 사용하며 음수가 포함된 경우", "1,2:-3"],
       ["커스텀 구분자를 사용하며 여러 음수가 포함된 경우", "//??\\n1??-5??-3"],
     ])("%s의 %s 문자열에서 숫자를 추출하면 예외를 발생시킨다.", (_, input) => {
-      expect(() => extractNumber(input)).toThrow(NEGATIVE_NUMBER_ERROR);
+      expect(() => extractNumbers(input)).toThrow(NEGATIVE_NUMBER_ERROR);
     });
   });
 });

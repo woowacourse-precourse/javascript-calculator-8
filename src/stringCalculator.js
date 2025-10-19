@@ -1,20 +1,20 @@
 class StringCalculator {
   #inputView;
   #outputView;
-  #extractNumber;
+  #extractNumbers;
   #calculate;
 
-  constructor(inputView, outputView, extractNumber, calculate) {
+  constructor(inputView, outputView, extractNumbers, calculate) {
     this.#inputView = inputView;
     this.#outputView = outputView;
-    this.#extractNumber = extractNumber;
+    this.#extractNumbers = extractNumbers;
     this.#calculate = calculate;
   }
 
   async calculate() {
     const userInput = await this.#inputView.readUserInput();
     try {
-      const extractNumbers = this.#extractNumber(userInput);
+      const extractNumbers = this.#extractNumbers(userInput);
       const result = this.#calculate(extractNumbers);
 
       this.#outputView.printResult(result);

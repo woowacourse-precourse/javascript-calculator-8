@@ -18,7 +18,7 @@ const validateParsedStringArray = (parsedStringArray) => {
   if (isNegativeNumber) throw new Error(NEGATIVE_NUMBER_ERROR);
 };
 
-const extractNumber = (inputString) => {
+const extractNumbers = (inputString) => {
   validateStringInput(inputString);
 
   // 구분자를 기준으로 분리된 문자열 배열
@@ -29,4 +29,4 @@ const extractNumber = (inputString) => {
   return parsedStringArray.map(Number);
 };
 
-export default extractNumber;
+export default extractNumbers;
