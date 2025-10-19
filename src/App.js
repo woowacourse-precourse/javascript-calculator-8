@@ -6,9 +6,11 @@ class App {
     const expression = await Console.readLineAsync(
       "덧셈할 문자열을 입력해 주세요."
     );
-    console.log(expression);
 
-    Number(expression);
+    const numbers = expression.split(/,|:/).map((num) => Number(num));
+    // 여기서 정규식 써서 조건 처리만 다시 해보고 3번 커밋 하면 될 듯
+    const result = numbers.reduce((acc, cur) => acc + cur, 0);
+    Console.print(result);
   }
 }
 
