@@ -16,15 +16,24 @@ class App {
     );
   }
 
+  handleError(error) {
+    MissionUtils.Console.print(`[ERROR] ${error.message}`);
+  }
+
   displayResult(result) {
     MissionUtils.Console.print(`결과 : ${result}`);
   }
 
   async run() {
+    try {
       const input = await this.handleInput();
 
       const result = this.calculator.calculate(input);
       this.displayResult(result);
+    } catch (error) {
+      this.handleError(error);
+      throw new Error(`[ERROR] ${error.message}`);
+    }
   }
 }
 
