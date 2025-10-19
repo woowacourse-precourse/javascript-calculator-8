@@ -12,5 +12,5 @@ export function add(text) {
     sum += num;
   }
 
-  return num;
+  return sum;
 }
