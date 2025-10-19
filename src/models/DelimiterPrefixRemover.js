@@ -1,4 +1,4 @@
-import { CUSTOM_DELIMITER_PATTERN } from '../constants';
+import { CUSTOM_DELIMITER_PATTERN } from '../constants/index.js';
 
 class DelimiterPrefixRemover {
   removePrefix(string) {

@@ -1,4 +1,4 @@
-import CalculatorController from './controllers/CalculatorController';
+import CalculatorController from './controllers/CalculatorController.js';
 
 class App {
   async run() {

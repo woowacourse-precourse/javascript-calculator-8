@@ -1,5 +1,5 @@
-import Numbers from '../domains/Numbers';
-import { validateNumericValue } from '../utils/validators';
+import Numbers from '../domains/Numbers.js';
+import { validateNumericValue } from '../utils/validators.js';
 
 class NumbersParser {
   parse(string, delimiters) {
