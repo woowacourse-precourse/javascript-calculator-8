@@ -1,4 +1,3 @@
-// 🚨 for-in, for-of 자제할 것
 import { Console } from "@woowacourse/mission-utils";
 
 class App {
@@ -18,16 +17,20 @@ class App {
     if (customMode) {
       // 커스텀 구분자
       const identifier = input.match(/^\/\/(.*?)\\n/)[1];
+
+      // 예외처리
       if (!identifier) {
         throw new Error("[ERROR]: 커스텀 구분자 형식 오류")
       }
+
       const numbersPart = input.split('\\n')[1];
       numbers = numbersPart.split(identifier).map(Number)
     } else {
       // 기본 구분자
-      numbers = input.split(/:|,/).map(Number)
+      numbers = input.split(/: | ,/).map(Number)
     }
 
+    // 예외처리
     if (numbers.some((number) => isNaN(number))) {
       throw new Error("[ERROR]: 숫자가 아닌 값 포함")
     }
