@@ -1,7 +1,9 @@
 export function validateInput(inputString, separator) {
   // 음수 검사
-  if (separator !== '-' && /-(\d+)/.test(inputString))
-    throw new Error('[ERROR] 음수는 입력 불가입니다.');
+  const hasNegative =
+    (separator === '-' && /--\d+/.test(inputString)) ||
+    (separator !== '-' && /-\d+/.test(inputString));
+  if (hasNegative) throw new Error('[ERROR] 음수는 입력 불가입니다.');
 
   // 문자가 들어갔는지 검사
   if (/[a-zA-Zㄱ-ㅎ가-힣]/.test(inputString))
