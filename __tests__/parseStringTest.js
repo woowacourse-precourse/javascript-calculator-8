@@ -17,8 +17,8 @@ describe("parseString", () => {
       ["커스텀 구분자 지정 구문을 지키지 않은", "//41,A:3", ["//41", "A", "3"]],
     ])(
       "%s 문자열(%s)은 기본 구분자를 기준으로 문자를 분리하면 %s 이다.",
-      (_, input, delimiter) => {
-        expect(parseString(input)).toEqual(delimiter);
+      (_, input, expected) => {
+        expect(parseString(input)).toEqual(expected);
       }
     );
   });
@@ -45,14 +45,14 @@ describe("parseString", () => {
         ["1", "2", "3"],
       ],
       [
-        "커스텀 구분자를 지정했음에도 커스텀 구분자가 없는",
+        "커스텀 구분자를 지정했음에도 커스텀 구분자가 문자열 내에 존재하지 않은 경우",
         "//^^\\n1234",
         ["1234"],
       ],
     ])(
       "%s 문자열(%s)를 커스텀 구분자를 기준으로 문자를 분리하면 %s 이다.",
-      (_, input, delimiter) => {
-        expect(parseString(input)).toEqual(delimiter);
+      (_, input, expected) => {
+        expect(parseString(input)).toEqual(expected);
       }
     );
   });

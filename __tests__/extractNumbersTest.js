@@ -39,17 +39,23 @@ describe("extractNumber", () => {
         "커스텀 구분자 정의 포맷이 올바르지 않은 경우 (개행 문자 없음)",
         "//1,2:3",
       ],
-    ])("%s의 %s 문자열에서 숫자를 추출하면 예외를 발생시킨다.", (_, input) => {
-      expect(() => extractNumbers(input)).toThrow(NON_NUMERIC_ERROR);
-    });
+    ])(
+      "%s의 %s 문자열에서 숫자를 추출하면 NON_NUMERIC_ERROR 예외를 발생시킨다.",
+      (_, input) => {
+        expect(() => extractNumbers(input)).toThrow(NON_NUMERIC_ERROR);
+      }
+    );
   });
 
   describe("양수가 아닌 예외 테스트", () => {
     test.each([
       ["기본 구분자를 사용하며 음수가 포함된 경우", "1,2:-3"],
       ["커스텀 구분자를 사용하며 여러 음수가 포함된 경우", "//??\\n1??-5??-3"],
-    ])("%s의 %s 문자열에서 숫자를 추출하면 예외를 발생시킨다.", (_, input) => {
-      expect(() => extractNumbers(input)).toThrow(NEGATIVE_NUMBER_ERROR);
-    });
+    ])(
+      "%s의 %s 문자열에서 숫자를 추출하면 NEGATIVE_NUMBER_ERROR 예외를 발생시킨다.",
+      (_, input) => {
+        expect(() => extractNumbers(input)).toThrow(NEGATIVE_NUMBER_ERROR);
+      }
+    );
   });
 });
