@@ -1,3 +1,4 @@
+import ArrayUtils from '../utils/ArrayUtils.js';
 import {
   isNotEmpty,
   isNumeric,
@@ -6,25 +7,49 @@ import {
 
 class CalculatorService {
   /**
-   * 사용자 입력 문자열을 숫자 배열로 변환한다.
+   * 사용자 입력 문자열을 계산하여 최종 합계를 반환한다.
    *
    * 동작 과정:
-   * 1. 커스텀 구분자 존재 여부에 따라 입력 문자열을 파싱한다.
-   * 2. 파싱된 결과 배열의 유효성을 검증한다.
-   * 3. 모든 원소를 숫자로 변환해 반환한다.
+   * 1. 입력 문자열을 파싱하여 숫자 토큰 배열을 얻는다. (parse)
+   * 2. 파싱된 토큰 배열의 유효성을 검증한다. (validateParsedInput)
+   * 3. 유효한 토큰들을 숫자로 변환한다.
+   * 4. 숫자 배열의 모든 원소를 합산하여 반환한다.
    *
    * @param {string} input - 사용자 입력 문자열
-   * @returns {number[]} 숫자로 변환된 배열
-   * @throws {Error} 입력값 검증에 실패한 경우
+   * @returns {number} 입력값을 계산한 최종 합계
+   * @throws {Error} 입력값 검증에 실패하거나 파싱 중 오류가 발생한 경우
    */
-  convertInputToNumbers(input) {
-    const parsedInput = this.hasCustomDelimiter(input)
-      ? this.parseCustom(input)
-      : this.parseDefault(input);
+  calculate(input) {
+    // 1) 파싱
+    const parsedInput = this.parse(input);
 
+    // 2) 검증
     this.validateParsedInput(parsedInput);
 
-    return parsedInput.map((item) => Number(item));
+    // 3) 변환
+    const numbers = parsedInput.map((token) => Number(token));
+
+    // 4) 합계
+    return ArrayUtils.sum(numbers);
+  }
+
+  /**
+   * 사용자 입력 문자열을 파싱한다.
+   *
+   * 입력이 커스텀 구분자 형식인지 판별하여,
+   * 해당 형식에 맞는 파서(parseCustom 또는 parseDefault)로 위임한다.
+   *
+   * 예:
+   * - "//;\n1;2;3" → ["1", "2", "3"]
+   * - "1,2:3" → ["1", "2", "3"]
+   *
+   * @param {string} input - 사용자 입력 문자열
+   * @returns {string[]} 구분자 기준으로 분리된 문자열 배열
+   */
+  parse(input) {
+    return this.hasCustomDelimiter(input)
+      ? this.parseCustom(input)
+      : this.parseDefault(input);
   }
 
   /**
@@ -100,9 +125,9 @@ class CalculatorService {
    * @throws {Error} 입력이 배열이 아니거나, 유효하지 않은 값이 포함된 경우
    */
   validateParsedInput(tokens) {
-    if (!Array.isArray(tokens)) throw new Error('배열이 아닙니다.');
+    if (!Array.isArray(tokens)) throw new Error('[ERROR] 배열이 아닙니다.');
     const hasInvalid = tokens.some((token) => !this.isValidToken(token));
-    if (hasInvalid) throw new Error('입력값이 유효하지 않습니다.');
+    if (hasInvalid) throw new Error('[ERROR] 입력값이 유효하지 않습니다.');
   }
 
   /**
