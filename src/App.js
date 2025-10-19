@@ -10,15 +10,6 @@ class App {
     // 빈 문자열 처리하기
     if (inputString === '') return Console.print(0);
 
-    // 음수 검사
-    if (/-(\d+)/.test(inputString)) throw new Error('[ERROR] 음수는 입력 불가입니다.');
-
-    // 문자가 들어갔는지 검사
-    if (/[a-zA-Zㄱ-ㅎ가-힣]/.test(inputString)) throw new Error('[ERROR] 문자는 입력 불가입니다.') 
-
-    // 올바른 구분자가 아님 (,나 :가 아닌 다른 기호가 있는 지 확인)
-    if (!/^[0-9,:]+$/.test(inputString)) throw new Error('[ERROR] 올바른 구분자가 아닙니다.');
-
     // 커스텀 구분자가 있는지 확인
     const customPattern = /^\/\/(.+)\\n(.*)$/;
     const isCustomString = inputString.match(customPattern);
@@ -29,6 +20,15 @@ class App {
       separator = isCustomString[1];
       inputString = isCustomString[2];
     }
+
+    // 음수 검사
+    if (/-(\d+)/.test(inputString)) throw new Error('[ERROR] 음수는 입력 불가입니다.');
+
+    // 문자가 들어갔는지 검사
+    if (/[a-zA-Zㄱ-ㅎ가-힣]/.test(inputString)) throw new Error('[ERROR] 문자는 입력 불가입니다.') 
+
+    // 올바른 구분자가 아님 (,나 :가 아닌 다른 기호가 있는 지 확인)
+    if (!new RegExp(`^[${separator},:0-9]+$`).test(inputString)) throw new Error('[ERROR] 올바른 구분자가 아닙니다.');
 
     // 구분자와 양수로 구성된 문자열이 아닐 경우
     if (!/[0-9]/.test(inputString)) throw new Error('[ERROR] 숫자가 있어야 합니다.');
