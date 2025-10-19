@@ -11,31 +11,22 @@ class App {
 
     if (input.startsWith('//')) {
       customMode = true
-    } else {
-      defaultMode = true
     }
 
+    let sum = 0
+    let numbers = []
     if (customMode) {
-      let med = input.split('\\n')
-      let chunks = med[0].split('//')
-      let identifier = chunks[1]
+      const identifier = input.match(/^\/\/(.*?)\\n/)[1];
 
-      let numbers = input.substr(5).split(identifier).map(Number)
-      let sum = numbers.reduce((prev, curr) => prev + curr)
-      Console.print("결과: " + sum)
+      const numbersPart = input.split('\\n')[1];
+
+      numbers = numbersPart.split(identifier).map(Number)
+
+    } else {
+      numbers = input.split(/:|,/).map(Number)
     }
-
-    if (defaultMode) {
-      let numbers = input.split(/:|,/).map(Number)
-      let sum = numbers.reduce((prev, curr) => prev + curr)
-
-      Console.print("결과 : " + sum)
-    }
-
-
-
-    // 구분자 확인
-
+    sum = numbers.reduce((prev, curr) => prev + curr);
+    Console.print("결과 : " + sum)
   }
 }
 
