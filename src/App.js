@@ -1,4 +1,6 @@
 import {Console} from '@woowacourse/mission-utils';
+
+import {Evaluator} from './evaluator.js';
 import {defaultGrammar} from './grammar.js';
 import {DefaultParser} from './parser.js';
 import {defaultLexingRule, defaultNumberPolicy} from './rules.js';
@@ -21,7 +23,10 @@ class App {
       const analyzer = new SemanticAnalyzer();
       analyzer.analyze(program);
 
-      Console.print('결과 : ' + JSON.stringify(program));
+      const evaluator = new Evaluator();
+      const result = evaluator.evaluate(program);
+
+      Console.print('결과 : ' + formatNumber(result));
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       if (!msg.startsWith('[ERROR]')) {
@@ -31,6 +36,11 @@ class App {
       }
     }
   }
+}
+
+function formatNumber(n) {
+  const rounded = Number.isFinite(n) ? Number(n) : n;
+  return String(rounded);
 }
 
 export default App;
