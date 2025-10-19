@@ -10,6 +10,25 @@ class CalculatorService {
     const pattern = /^\/\/.*\\n/;
     return pattern.test(input);
   }
+
+  /**
+   * 커스텀 구분자 형식의 입력에서 구분자와 숫자 문자열을 추출한다.
+   * 예: "//;\n1;2;3" → { delimiter: ";", numbers: "1;2;3" }
+   *
+   * @param {string} input - 사용자 입력 문자열
+   * @returns {{ delimiter: string, numbers: string }} 추출된 구분자와 숫자 문자열
+   */
+  extractDelimiterAndNumbers(input) {
+    const pattern = /^\/\/(?<delimiter>.*)\\n(?<numbers>[\s\S]*)$/;
+    const match = input.match(pattern);
+
+    if (!match || !match.groups) return null;
+
+    return {
+      delimiter: match.groups.delimiter,
+      numbers: match.groups.numbers,
+    };
+  }
 }
 
 export default CalculatorService;
