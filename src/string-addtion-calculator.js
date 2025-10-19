@@ -23,14 +23,21 @@ class StringAdditionCalculator {
             return 0;
         }
 
-        // 기본 구분자
-        const defaultSeparator = /,|:/;
+        let separator = /,|:/;
+        let numberString = text;
+
+        // 커스텀 구분자 처리
+        const customSeparator = text.match(/^\/\/(.)\n(.*)$/);
+
+        if (customSeparator) {
+            const customSP = customSeparator[1];        // 커스텀 구분자 추출
+            numberString = customSeparator[2];          // 숫자 부분 추출
+            separator = new RegExp(`[${customSP}]`);    //구분자용 정규식 생성
+        }
 
         // 숫자 추출 후 정수 배열로 변환
-        const numbers = text
-            .split(defaultSeparator)
-
-            // .trim()으로 공백을 제거
+        const numbers = numberString
+            .split(separator)
             .map(number => parseInt(number.trim(), 10));
 
         // 예외 처리 호출
