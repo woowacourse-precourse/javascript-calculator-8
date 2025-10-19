@@ -1,5 +1,9 @@
+import { MissionUtils } from "@woowacourse/mission-utils";
+
 class App {
-  async run() {}
+  async run() {
+    const input = await MissionUtils.Console.readLineAsync("문자열을 입력하세요: ") 
+  }
 }
 
 export default App;
