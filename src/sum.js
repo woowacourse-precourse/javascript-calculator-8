@@ -2,10 +2,10 @@ import validateArray from "./validators/validateArray.js";
 import { NON_NUMERIC_ELEMENT_ERROR } from "./constants/errorMessage.js";
 
 const validateNumbers = (numbers) => {
-  const isNumbericElement = numbers.some(
+  const hasNumbericElement = numbers.some(
     (number) => typeof number !== "number"
   );
-  if (isNumbericElement) throw new Error(NON_NUMERIC_ELEMENT_ERROR);
+  if (hasNumbericElement) throw new Error(NON_NUMERIC_ELEMENT_ERROR);
 };
 
 const sum = (numbers) => {
