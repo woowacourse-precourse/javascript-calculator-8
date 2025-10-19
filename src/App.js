@@ -45,8 +45,8 @@ class App {
 
       // 숫자에 음수 제외하기
       for (const number of numbers) {
-        if (number < 0)
-          throw new Error("[ERROR] 숫자에 음수가 포함되어 있습니다.");
+        if (number < 0 || isNaN(number))
+          throw new Error("[ERROR] 숫자에 잘못된 값이 포함되어 있습니다.");
       }
 
       // 결과값
