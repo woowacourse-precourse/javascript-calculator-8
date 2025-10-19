@@ -20,5 +20,10 @@ export function validateInputFormat(string) {
 
   if (!new RegExp(PATTERN).test(string)) {
     throw new Error(ERROR_MESSAGES.INVALID_INPUT_FORMAT);
+  } else if (
+    CUSTOM_DELIMITER.test(string) &&
+    string.replace(CUSTOM_DELIMITER, '') === ''
+  ) {
+    throw new Error(ERROR_MESSAGES.INVALID_INPUT_FORMAT);
   }
 }
