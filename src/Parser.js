@@ -5,7 +5,7 @@ class Parser {
     }
 
     const { letter, string } = this.parse(input);
-    return this.split(string, letter);
+    return string.split(letter);
   }
 
   parse(input) {
@@ -20,10 +20,6 @@ class Parser {
     }
     //기본 구분자
     return { letter: /[,:]/, string: input };
-  }
-
-  split(string, letter) {
-    return string.split(letter);
   }
 }
 
