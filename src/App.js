@@ -2,20 +2,38 @@ import { Console } from '@woowacourse/mission-utils';
 
 class App {
   /**
-   * 쉼표 또는 콜론을 구분자로 가지는 문자열을 받아 각 숫자의 합을 반환하는 함수
+   * 문자열을 받아 구분자를 기준으로 숫자를 분리하여 합산하는 함수
+   * - 기본 구분지: 쉼표(,) 또는 콜론(:)
+   * - 커스텀 구분자: "//"와 "\n" 사이의 문자 (예: "//;\n1;2;3" => 세미콜론(;))
    *
-   * @param {string} string - 쉼표 또는 콜론으로 구분된 문자열
+   * @param {string} string - 구분자로 구분된 문자열
    * @returns {number} - 숫자들의 합
    */
   #calculateSum(string) {
     // 1. 입력이 비어있으면 0을 반환
     if (!string) return 0;
 
-    // 2. 콜론을 쉼표로 치환
-    const normalizedString = string.replace(/:/g, ',');
-    // 3. 쉼표를 기준으로 문자열을 분리한 배열 생성
-    const numberStrings = normalizedString.split(',');
-    // 4. 배열의 각 항목을 숫자로 변환하여 합산
+    // 2. 기본값 설정
+    let numberString = string;
+    let delimiterRegex = /[,:]/g; // 기본 구분자
+
+    // 3. 커스텀 구분자 확인 및 설정
+    if (string.startsWith('//') && string.includes('\\n')) {
+      const newlineIndex = string.indexOf('\\n');
+
+      // 커스텀 구분자 추출
+      const customDelimiter = string.substring(2, newlineIndex);
+      // 커스텀 구분자를 사용하도록 정규식 변경
+      const escapedDelimiter = customDelimiter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      delimiterRegex = new RegExp(escapedDelimiter, 'g');
+      // 실제 계산할 문자열("\n" 뒷부분)
+      numberString = string.substring(newlineIndex + 2);
+    }
+
+    // 4. 설정된 구분자(delimiterRegex)를 기준으로 문자열 분리
+    const numberStrings = numberString.split(delimiterRegex);
+
+    // 5. 배열의 각 항목을 숫자로 변환하여 합산
     const sum = numberStrings.reduce((acc, cur) => acc + Number(cur), 0);
 
     return sum;
