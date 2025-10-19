@@ -42,6 +42,37 @@ describe("문자열 계산기", () => {
   });
 });
 
+describe("정상 예외 처리 테스트", () => {
+  test("입력이 없는 경우", async () => {
+    const inputs = [""];
+    mockQuestions(inputs);
+
+    const logSpy = getLogSpy();
+    const outputs = ["결과 : 0"];
+
+    const app = new App();
+    await app.run();
+
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
+  test("커스텀 구분자가 문자열로 지정된 경우", async () => {
+    const inputs = ["//?*\\n1?*2?*3"];
+    mockQuestions(inputs);
+
+    const logSpy = getLogSpy();
+    const outputs = ["결과 : 6"];
+
+    const app = new App();
+    await app.run();
+
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
+});
+
 describe("추가 예외 처리 테스트", () => {
   test("구분자로 자른 숫자 값에 공백이 포함된 경우", async () => {
     const inputs = ["1, 2,3"];
