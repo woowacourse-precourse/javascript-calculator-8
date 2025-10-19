@@ -22,11 +22,15 @@ class App {
         validateInput(value, delimiter);
         numbers = value.split(delimiter).map(Number);
       } else if (input === "") {
-        const value = 0;
+        MissionUtils.Console.print("결과 : 0");
+        return;
       } else {
         validateInput(input, /,|:/);
         numbers = input.split(/,|:/).map(Number);
       }
+      const sum = numbers.reduce((acc, num) => acc + num, 0);
+      MissionUtils.Console.print(`결과 : ${sum}`);
+      return;
     } catch (error) {
       console.log(error.message);
       return;
