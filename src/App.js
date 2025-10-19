@@ -2,10 +2,10 @@ import { MissionUtils } from '@woowacourse/mission-utils';
 
 class App {
   validateInput(input, delimiter) {
-      const validPattern = new RegExp(`^[0-9${delimiter}]+$`);
-      if (!validPattern.test(input)) {
-        throw new Error('[ERROR] 잘못된 형식이거나 음수가 포함됐습니다.');
-      }
+    const validPattern = new RegExp(`^[0-9${delimiter}]+$`);
+    if (!validPattern.test(input)) {
+      throw new Error('[ERROR] 잘못된 형식이거나 음수가 포함됐습니다.');
+    }
   }
 
   async run() {
@@ -13,21 +13,19 @@ class App {
       '덧셈할 문자열을 입력해 주세요.\n'
     );
 
-    let numbers = [];
-
-    if (input === "") {
+    if (input === '') {
       MissionUtils.Console.print('결과 : 0');
       return;
-    } 
+    }
 
-    else if (input.startsWith('//')) {
+    let numbers = [];
+
+    if (input.startsWith('//')) {
       const delimiter = input[2];
       const value = input.substring(5);
       this.validateInput(value, delimiter);
       numbers = value.split(delimiter).map(Number);
-    } 
-
-    else {
+    } else {
       this.validateInput(input, /,|:/);
       numbers = input.split(/,|:/).map(Number);
     }
