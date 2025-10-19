@@ -2,20 +2,35 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 
 class App {
   async run() {
-    const input = await MissionUtils.Console.readLineAsync("문자열을 입력하세요: ") 
-    let numbers = []
-    if (input.startsWith('//')) {
-      const delimiter = input[2];
-      
-      const value = input.substring(5);
+    const validateInput = (input, delimiter) => {
+      const validPattern = new RegExp(`^[0-9${delimiter}]+$`);
+      if (!validPattern.test(input)) {
+        throw new Error("[ERROR] 잘못된 형식이거나 음수가 포함됐습니다.");
+      }
+    };
 
-      numbers = value.split(delimiter).map(Number);
+    const input = await MissionUtils.Console.readLineAsync(
+      "문자열을 입력하세요: "
+    );
+
+    let numbers = [];
+
+    try {
+      if (input.startsWith("//")) {
+        const delimiter = input[2];
+        const value = input.substring(5);
+        validateInput(value, delimiter);
+        numbers = value.split(delimiter).map(Number);
+      } else if (input === "") {
+        const value = 0;
+      } else {
+        validateInput(input, /,|:/);
+        numbers = input.split(/,|:/).map(Number);
+      }
+    } catch (error) {
+      console.log(error.message);
+      return;
     }
-    else {
-      const value = input === '' ? 0 : input;
-
-      numbers = value.split(/,|:/).map(Number)
-    } 
   }
 }
 
