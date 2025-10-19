@@ -1,4 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
+import { validateInput } from "./utils/validator.js";
+import { parseNumbers, sumNumbers } from "./utils/calculator.js";
 
 class App {
   async run() {
@@ -21,26 +23,16 @@ class App {
       inputString = isCustomString[2];
     }
 
-    // 음수 검사
-    if (/-(\d+)/.test(inputString)) throw new Error('[ERROR] 음수는 입력 불가입니다.');
+    // 입력값 검증
+    validateInput(inputString, separator);
 
-    // 문자가 들어갔는지 검사
-    if (/[a-zA-Zㄱ-ㅎ가-힣]/.test(inputString)) throw new Error('[ERROR] 문자는 입력 불가입니다.') 
+    // Number형으로 바뀐 배열 생성
+    const numbers = parseNumbers(inputString, separator);
 
-    // 올바른 구분자가 아님 (,나 :가 아닌 다른 기호가 있는 지 확인)
-    if (!new RegExp(`^[${separator},:0-9]+$`).test(inputString)) throw new Error('[ERROR] 올바른 구분자가 아닙니다.');
+    // 합 계산
+    const sum = sumNumbers(numbers);
 
-    // 구분자와 양수로 구성된 문자열이 아닐 경우
-    if (!/[0-9]/.test(inputString)) throw new Error('[ERROR] 숫자가 있어야 합니다.');
-
-    // 커스텀 구분자와 기본 구분자를 합친 최종 구분자로 문자열 자르기
-    const resultArr = inputString.split(new RegExp(`[${separator},:]`));
-
-    // 연속된 구분자
-    if (resultArr.includes('')) throw new Error('[ERROR] 올바른 구분자가 아닙니다.');
-
-    // 합 구하기
-    const sum = resultArr.reduce((acc, num) => parseInt(acc) + parseInt(num));
+    // 결과 출력
     return Console.print(`결과 : ${sum}`);
   }
 }
