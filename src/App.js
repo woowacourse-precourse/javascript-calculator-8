@@ -2,6 +2,7 @@ import {Console} from '@woowacourse/mission-utils';
 import {defaultGrammar} from './grammar.js';
 import {DefaultParser} from './parser.js';
 import {defaultLexingRule, defaultNumberPolicy} from './rules.js';
+import {SemanticAnalyzer} from './semantic.js';
 import {DefaultTokenizer} from './tokenizer.js';
 
 class App {
@@ -15,9 +16,12 @@ class App {
           tokenizer.tokenize(input, defaultLexingRule, defaultNumberPolicy);
 
       const parser = new DefaultParser();
-      const astProgram = parser.parse(tokens, defaultGrammar);
+      const program = parser.parse(tokens, defaultGrammar);
 
-      Console.print('결과 : ' + JSON.stringify(astProgram));
+      const analyzer = new SemanticAnalyzer();
+      analyzer.analyze(program);
+
+      Console.print('결과 : ' + JSON.stringify(program));
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       if (!msg.startsWith('[ERROR]')) {
