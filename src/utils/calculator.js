@@ -79,6 +79,18 @@ export class Calculator {
     return num;
   }
 
+  /**
+   * 숫자 배열의 합을 계산합니다.
+   * @param {number[]} numbers 숫자 배열
+   * @returns {number}
+   */
+  sum(numbers) {
+    if (numbers.length === 0) {
+      return 0;
+    }
+
+    return numbers.reduce((acc, num) => acc + num, 0);
+  }
 
   /**
    * 입력값을 검증합니다.
@@ -112,5 +124,7 @@ export class Calculator {
     const numbers = this.splitBySeparator(numberInput, separator).map((num) =>
       this.toPositiveNumber(num)
     );
+
+    return this.sum(numbers);
   }
 }

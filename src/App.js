@@ -15,10 +15,16 @@ class App {
       "덧셈할 문자열을 입력해 주세요.\n"
     );
   }
-  async run() {
-    const input = await this.handleInput();
 
-    return input;
+  displayResult(result) {
+    MissionUtils.Console.print(`결과 : ${result}`);
+  }
+
+  async run() {
+      const input = await this.handleInput();
+
+      const result = this.calculator.calculate(input);
+      this.displayResult(result);
   }
 }
 
