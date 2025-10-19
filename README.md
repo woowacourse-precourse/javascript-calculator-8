@@ -116,8 +116,8 @@
   - [x] 숫자 범위/소수 처리 정책 반영
 
 - Calculator API
-  - [ ] `calculate(input: string): number` 구현 (순수 함수)
-  - [ ] 에러 메시지 표준화 모듈
+  - [x] `calculate(input: string): number` 구현 (순수 함수)
+  - [x] 에러 메시지 표준화 모듈
 
 - App 연결
   - [ ] `App.run()`에서 입력 → 계산 → 출력 연결
