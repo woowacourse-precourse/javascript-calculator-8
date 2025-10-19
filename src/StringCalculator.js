@@ -38,12 +38,12 @@ class StringCalculator {
         );
         numberField = parts[2];
 
-        this.isDelimiterValid(delimiters, numberField, parts[1]);
+        this.validateCustomDelimiter(delimiters, numberField, parts[1]);
         return { delimiters, numberField };
       }
     }
 
-    this.isDefaultInputValid(str);
+    this.validateDefaultInput(str);
     return { delimiters, numberField };
   }
 
@@ -54,15 +54,15 @@ class StringCalculator {
   }
 
   // 6. 에외 처리 기능
-  isNumbersValid(numbers) {
-    numbers.map((number) => {
+  validateNumbers(numberString) {
+    numberString.map((number) => {
       if (number.trim() === '' || number.includes(' ') || isNaN(number))
         throw new Error(ERROR_MESSAGES.CHAR_AND_SPACE_NOT_ALLOWED_IN_NUMBER);
       const num = Number(number);
       if (num < 0) throw new Error(ERROR_MESSAGES.NEGATIVE_NUMBER_NOT_ALLOWED);
     });
   }
-  isDelimiterValid(delimiters, numberField, part) {
+  validateCustomDelimiter(delimiters, numberField, delimiterString) {
     const defaultDelimiters = /,|:/;
     if (
       /\d/.test(delimiters) ||
@@ -71,12 +71,12 @@ class StringCalculator {
     ) {
       throw new Error(ERROR_MESSAGES.INVALID_CUSTOM_DELIMITER);
     }
-    if (/[^0-9]/.test(numberField) && !numberField.includes(part))
+    if (/[^0-9]/.test(numberField) && !numberField.includes(delimiterString))
       throw new Error(ERROR_MESSAGES.CUSTOM_DELIMITER_NOT_USED);
   }
-  isDefaultInputValid(str) {
+  validateDefaultInput(str) {
     if (/[^0-9,:]/.test(str)) {
-      throw new Error(ERROR_MESSAGES.INVALID_CHARACTERS);
+      throw new Error(ERROR_MESSAGES.INVALID_INPUT);
     }
   }
 }

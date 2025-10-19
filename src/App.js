@@ -13,13 +13,13 @@ class App {
       }
 
       const result = calculator.parseInput(input);
-      const numbers = calculator.splitNumbers(
+      const numberString = calculator.splitNumbers(
         result.delimiters,
         result.numberField,
       );
-      calculator.isNumbersValid(numbers);
+      calculator.validateNumbers(numberString);
 
-      const sum = calculator.calculate(numbers);
+      const sum = calculator.calculate(numberString);
 
       calculator.printString(sum);
     } catch (error) {
