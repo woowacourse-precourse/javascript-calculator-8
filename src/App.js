@@ -2,6 +2,10 @@ import { Console } from "@woowacourse/mission-utils";
 
 class App {
   async run() {
+    let inputString = "";
+    let result = 0;
+    let numberArr = [];
+
     // 숫자 유효성 검사 함수
     const validateNumber = (numStr) => {
       // 빈 문자열 또는 NaN 체크
@@ -23,9 +27,6 @@ class App {
       return num;
     };
     try {
-      let inputString = "";
-      let result = 0;
-      let numberArr = [];
       const input = await Console.readLineAsync(
         "덧셈할 문자열을 입력해 주세요.\n"
       );
