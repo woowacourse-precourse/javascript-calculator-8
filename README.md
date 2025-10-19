@@ -5,7 +5,7 @@
 ### 과제 진행 요구 사항
 
 - [x] 저장소 포크하고 클론
-- [ ] README.md에 구현할 기능 목록 정리
+- [x] README.md에 구현할 기능 목록 정리
 - [ ] Git 커밋 단위 기능 목록단위로 추가하고, 커밋 메시지 작성
 
 <br>
@@ -163,3 +163,21 @@ class Validator {
 위의 로직을 다이어그램으로 정리하면 다음과 같다.
 
 ![다이어그램](https://raw.githubusercontent.com/lucykim05/image/main/Untitled%20diagram-2025-10-15-152650.png)
+
+<br>
+
+## 리팩토링
+
+테스트를 해보며 발견한 문제들은 다음과 같다.
+
+#### 커스텀 구분자 사용 시 빈 문자열 발생
+
+#### split된 결과가 문자열 배열로 return 됨
+
+Parser에서 return할 때 map을 이용하여 Number로 return하려 하였으나 책임 분리 측면에서 맞지 않는 것 같아 Validator에서 검증 시 Number로 변환하는 방법을 사용하였다.
+
+#### test코드에서 '\\n'사용됨
+
+콘솔에 '\n' 사용하기 위해서는 '\\n'을 사용해야 '\n'으로 출력됨. 그러므로 Parser에서 '\\n'을 '\n'으로 바꿔주는 작업을 해야함
+<br>
+이 부분은 정규표현식을 사용 -> `replace(/\\n/g, '\n')`으로 처리해줌

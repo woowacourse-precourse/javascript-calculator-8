@@ -10,9 +10,10 @@ class Parser {
 
   parse(input) {
     if (input.startsWith('//')) {
-      const endIndex = input.indexOf('\n');
-      const letter = input.substring(2, endIndex);
-      const string = input.substring(endIndex + 1);
+      const replacedInput = input.replace(/\\n/g, '\n');
+      const endIndex = replacedInput.indexOf('\n');
+      const letter = replacedInput.substring(2, endIndex).trim();
+      const string = replacedInput.substring(endIndex + 1).trim();
 
       //커스텀 구분자
       return { letter, string };
