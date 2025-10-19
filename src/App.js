@@ -31,7 +31,9 @@ class App {
       let answer = numbers.reduce((acc, cur) => acc + cur, 0);
       console.log(answer);
       return answer;
-    } catch (error) {}
+    } catch (error) {
+      throw new Error(`[ERROR] ${error.message}`);
+    }
   }
 }
 
