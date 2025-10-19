@@ -43,6 +43,12 @@ class App {
       // 문자열에서 구분자를 토대로 파싱 후 numbers에 들어감
       const numbers = input.split(",").map(Number);
 
+      // 숫자에 음수 제외하기
+      for (const number of numbers) {
+        if (number < 0)
+          throw new Error("[ERROR] 숫자에 음수가 포함되어 있습니다.");
+      }
+
       // 결과값
       let answer = numbers.reduce((acc, cur) => acc + cur, 0);
 
