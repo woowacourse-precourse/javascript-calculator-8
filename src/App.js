@@ -33,17 +33,32 @@ class App {
     // 4. 설정된 구분자(delimiterRegex)를 기준으로 문자열 분리
     const numberStrings = numberString.split(delimiterRegex);
 
-    // 5. 배열의 각 항목을 숫자로 변환하여 합산
+    // 5. 문자열 배열 유효성 검사
+    const numbers = numberStrings.map(Number);
+    // 숫자가 아니거나(NaN) 0보다 작은지(음수) 확인
+    const invalidInput = numbers.some((n) => isNaN(n) || n < 0);
+    // 잘못된 값이 있다면 Error
+    if (invalidInput) {
+      throw new Error('[ERROR] 입력은 구분자와 양수로 구성된 문자열이어야 합니다.');
+    }
+
+    // 6. 배열의 각 항목을 숫자로 변환하여 합산
     const sum = numberStrings.reduce((acc, cur) => acc + Number(cur), 0);
 
     return sum;
   }
 
   async run() {
-    const input = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
+    try {
+      const input = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
 
-    const result = this.#calculateSum(input);
-    Console.print(`결과 : ${result}`);
+      const result = this.#calculateSum(input);
+      Console.print(`결과 : ${result}`);
+    } catch (err) {
+      Console.print(err.message);
+      // 에러 발생 시 종료
+      throw err;
+    }
   }
 }
 
