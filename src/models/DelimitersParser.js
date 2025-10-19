@@ -1,5 +1,5 @@
 import Delimiters from '../domains/Delimiters.js';
-import { CUSTOM_DELIMITER_PATTERN } from '../constants/index.js';
+import CUSTOM_DELIMITER_PATTERN from "../constants/customDelimiterPattern.js";
 
 class DelimitersParser {
   parse(string) {

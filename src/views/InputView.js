@@ -1,5 +1,5 @@
 import { Console } from '@woowacourse/mission-utils';
-import { PROMPT_MESSAGES } from '../constants/index.js';
+import PROMPT_MESSAGES from "../constants/promptMessages.js";
 
 class InputView {
   async readString() {

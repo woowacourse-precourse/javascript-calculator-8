@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES } from '../constants/index.js';
+import ERROR_MESSAGES from "../constants/errorMessages.js";
 
 export function validatePositive(number) {
   if (number < 0) {
