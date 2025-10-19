@@ -1,0 +1,73 @@
+export class Calculator {
+  constructor(defaultSeparator, customSeparatorConfig) {
+    this.defaultSeparator = defaultSeparator;
+    this.customSeparatorConfig = customSeparatorConfig;
+  }
+
+  /**
+   * 입력받은 문자열에서 구분자와 숫자 문자열을 추출합니다.
+   * @param {string} input
+   * @returns { { separator: string[], numberInput: string } }
+   */
+  parseInput(input) {
+    if (this.hasCustomSeparator(input)) {
+      const separator = this.extractCustomSeparator(input);
+      const numberInput = input.substring(
+        input.indexOf(this.customSeparatorConfig.END) +
+          this.customSeparatorConfig.END.length
+      );
+      return { separator, numberInput };
+    }
+    return { separator: this.defaultSeparator, numberInput: input };
+  }
+
+  /**
+   * 커스텀 구분자가 존재하는지 검사합니다.
+   * @param {string} input 입력 문자열
+   * @returns {boolean}
+   */
+  hasCustomSeparator(input) {
+    return (
+      input.startsWith(this.customSeparatorConfig.START) &&
+      input.includes(this.customSeparatorConfig.END)
+    );
+  }
+
+  /**
+   * 커스텀 구분자를 추출합니다.
+   * @param {string} input 입력 문자열
+   * @returns {string}
+   */
+  extractCustomSeparator(input) {
+    return input.substring(
+      this.customSeparatorConfig.START.length,
+      input.indexOf(this.customSeparatorConfig.END)
+    );
+  }
+
+  /**
+   * 입력값을 검증합니다.
+   * @param {string} input 입력 문자열
+   * @throws {Error} 유효하지 않은 입력값인 경우
+   */
+  validateInput(input) {
+    if (typeof input !== "string") {
+      throw new Error("입력값은 문자열이어야 합니다.");
+    }
+
+    if (input.trim().length === 0) {
+      throw new Error("입력값이 비어있습니다.");
+    }
+  }
+
+  /**
+   * 문자열을 파싱하고 합계를 계산합니다
+   * @param {string} input 입력 문자열
+   * @returns {number} 계산 결과
+   */
+  calculate(input) {
+    this.validateInput(input);
+
+    const { separator, numberInput } = this.parseInput(input.trim());
+  }
+}
