@@ -46,6 +46,41 @@ export class Calculator {
   }
 
   /**
+   * 숫자 문자열을 구분자로 분리합니다.
+   * @param {string} numberInput 숫자 문자열
+   * @param {string[] | string} separator 구분자 배열
+   * @returns {string[]}
+   */
+  splitBySeparator(numberInput, separator) {
+    const escapedSeparators = Array.isArray(separator)
+      ? separator
+          .map((sep) => sep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+          .join("|")
+      : separator.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const regex = new RegExp(escapedSeparators);
+    return numberInput.split(regex);
+  }
+
+  /**
+   * 입력값을 양수로 변환합니다.
+   * @param {string} number
+   * @returns {number}
+   */
+  toPositiveNumber(number) {
+    const num = Number(number);
+    if (isNaN(num)) {
+      throw new Error(`숫자가 아닌 값이 있어요: ${number}`);
+    }
+    if (num < 0) {
+      throw new Error(`양수가 아닌 값이 있어요: ${number}`);
+    }
+
+    return num;
+  }
+
+
+  /**
    * 입력값을 검증합니다.
    * @param {string} input 입력 문자열
    * @throws {Error} 유효하지 않은 입력값인 경우
@@ -69,5 +104,13 @@ export class Calculator {
     this.validateInput(input);
 
     const { separator, numberInput } = this.parseInput(input.trim());
+
+    if (numberInput.trim().length === 0) {
+      return 0;
+    }
+
+    const numbers = this.splitBySeparator(numberInput, separator).map((num) =>
+      this.toPositiveNumber(num)
+    );
   }
 }
