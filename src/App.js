@@ -4,16 +4,14 @@ class App {
       return 0;
     }
 
-    const numbers = stringNumbers.split(",").map(Number);
+    const numbers = stringNumbers.split(/[,:\n]/).map(Number);
 
     return numbers.reduce((sum, current) => sum + current, 0);
   }
 
   async run() {
-    console.log("--- 1단계 실행 결과 ---");
-    console.log('입력: ""', "결과:", this.add(""));
-    console.log('입력: "1"', "결과:", this.add("1"));
-    console.log('입력: "1,2"', "결과:", this.add("1,2"));
+    console.log("\n--- 2단계 실행 결과 ---");
+    console.log('입력: "1,2:3\\n4"', "결과:", this.add("1,2:3\n4")); // 10
   }
 }
 
