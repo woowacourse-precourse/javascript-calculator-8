@@ -16,14 +16,14 @@ class App {
     let numbers = [];
 
     try {
-      if (input.startsWith("//")) {
+      if (input === "") {
+        MissionUtils.Console.print("결과 : 0");
+        return;
+      } else if (input.startsWith("//")) {
         const delimiter = input[2];
         const value = input.substring(5);
         validateInput(value, delimiter);
         numbers = value.split(delimiter).map(Number);
-      } else if (input === "") {
-        MissionUtils.Console.print("결과 : 0");
-        return;
       } else {
         validateInput(input, /,|:/);
         numbers = input.split(/,|:/).map(Number);
