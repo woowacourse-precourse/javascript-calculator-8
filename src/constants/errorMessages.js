@@ -8,6 +8,6 @@ export const ERROR_MESSAGES = {
   CUSTOM_DELIMITER_NOT_USED:
     '[ERROR] 커스텀 구분자를 지정했지만, 숫자 영역에서 사용되지 않았습니다.',
 
-  INVALID_CHARACTERS:
+  INVALID_INPUT:
     '[ERROR] 커스텀 구분자 지정 없이 기본 구분자 외의 문자는 사용할 수 없습니다.',
 };
