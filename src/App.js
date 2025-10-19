@@ -15,26 +15,21 @@ class App {
 
     let numbers = [];
 
-    try {
-      if (input === "") {
-        MissionUtils.Console.print("결과 : 0");
-        return;
-      } else if (input.startsWith("//")) {
-        const delimiter = input[2];
-        const value = input.substring(5);
-        validateInput(value, delimiter);
-        numbers = value.split(delimiter).map(Number);
-      } else {
-        validateInput(input, /,|:/);
-        numbers = input.split(/,|:/).map(Number);
-      }
-      const sum = numbers.reduce((acc, num) => acc + num, 0);
-      MissionUtils.Console.print(`결과 : ${sum}`);
+    if (input === "") {
+      MissionUtils.Console.print("결과 : 0");
       return;
-    } catch (error) {
-      console.log(error.message);
-      return;
+    } else if (input.startsWith("//")) {
+      const delimiter = input[2];
+      const value = input.substring(5);
+      validateInput(value, delimiter);
+      numbers = value.split(delimiter).map(Number);
+    } else {
+      validateInput(input, /,|:/);
+      numbers = input.split(/,|:/).map(Number);
     }
+    const sum = numbers.reduce((acc, num) => acc + num, 0);
+    MissionUtils.Console.print(`결과 : ${sum}`);
+    return;
   }
 }
 
