@@ -5,3 +5,6 @@ export const extractMatchValues = (string, pattern) => {
 
   return { separator: match[1], matchIndex: match.index };
 };
+
+export const removeCustomSeparator = (string, pattern) =>
+  string.replace(pattern, '');

@@ -4,45 +4,12 @@ import {
   ERROR_MESSAGE,
 } from './constant';
 import IOManager from './IOManager';
-import { extractMatchValues } from './utils/string';
-import { hasNumber } from './utils/validate';
+import { extractMatchValues, removeCustomSeparator } from './utils/string';
+import { hasNumber, hasInvalidNumber } from './utils/validate';
 
 class App {
   constructor() {
     this.separators = new Set(...BASIC_SEPARATORS);
-  }
-
-  async run() {
-    const input = await IOManager.input();
-
-    this.handleCustomSeparator(input);
-
-    const cleanedInput = input.replace(CUSTOM_SEPARATOR_PATTERN, '');
-
-    const regex = new RegExp(
-      `[${[...this.separators].map((char) => `\\${char}`).join('')}]`
-    );
-
-    const splitInput = cleanedInput.split(regex).map(Number);
-
-    // 음수 또는 NaN 값이 있는 경우
-    if (splitInput.some((v) => v < 0 || Number.isNaN(v))) {
-      throw new Error(ERROR_MESSAGE.INVALID_NUMBER);
-    }
-
-    const sum = splitInput.reduce((acc, cur) => acc + cur, 0);
-
-    IOManager.output(sum);
-  }
-
-  handleCustomSeparator(input) {
-    const match = extractMatchValues(input, CUSTOM_SEPARATOR_PATTERN);
-    if (!match) return;
-
-    const { separator, matchIndex } = match;
-
-    App.#validateNewSeparator(separator, matchIndex);
-    this.addSeparator(separator);
   }
 
   static #validateNewSeparator(separator, index) {
@@ -54,8 +21,44 @@ class App {
     if (hasNumber(separator)) throw new Error(ERROR_MESSAGE.NUMERIC_SEPARATOR);
   }
 
-  addSeparator(separator) {
+  static #validateNumbers(numbers) {
+    // 음수 또는 NaN 값이 있는 경우
+    if (hasInvalidNumber(numbers))
+      throw new Error(ERROR_MESSAGE.INVALID_NUMBER);
+  }
+
+  async run() {
+    const input = await IOManager.input();
+
+    this.handleCustomSeparator(input);
+
+    const numbers = this.createNumbers(input);
+    const sum = numbers.reduce((acc, cur) => acc + cur, 0);
+
+    IOManager.output(sum);
+  }
+
+  handleCustomSeparator(input) {
+    const match = extractMatchValues(input, CUSTOM_SEPARATOR_PATTERN);
+    if (!match) return;
+
+    const { separator, matchIndex } = match;
+
+    App.#validateNewSeparator(separator, matchIndex);
     this.separators.add(separator);
+  }
+
+  createNumbers(input) {
+    const regex = new RegExp(
+      `[${[...this.separators].map((char) => `\\${char}`).join('')}]`
+    );
+    const numbers = removeCustomSeparator(input, CUSTOM_SEPARATOR_PATTERN)
+      .split(regex)
+      .map(Number);
+
+    App.#validateNumbers(numbers);
+
+    return numbers;
   }
 }
 
