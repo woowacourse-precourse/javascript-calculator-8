@@ -2,45 +2,41 @@ import { Console } from '@woowacourse/mission-utils';
 
 class App {
   async run() {
-    try {
-      const input = await Console.readLineAsync(
-        '덧셈할 문자열을 입력해 주세요.\n',
-      );
+    const input = await Console.readLineAsync(
+      '덧셈할 문자열을 입력해 주세요.\n',
+    );
 
-      if (input === null || input === undefined || input === '') {
-        Console.print('결과 : 0');
-        return;
-      }
-
-      const { delimiters, body } = this.parseInput(input);
-
-      const tokens = this.splitByDelimiters(body, delimiters);
-
-      const numbers = tokens.map(this.toNumberStrict);
-      this.validateNumbers(numbers);
-
-      const sum = numbers.reduce((acc, n) => acc + n, 0);
-
-      Console.print(`결과 : ${sum}`);
-    } catch (err) {
-      const known = err?.message ?? '';
-      const msg = known.startsWith('[ERROR]')
-        ? known
-        : `[ERROR] ${known || '알 수 없는 오류가 발생했습니다.'}`;
-      Console.print(msg);
+    if (input === null || input === undefined || input === '') {
+      Console.print('결과 : 0');
+      return;
     }
+
+    const { delimiters, body } = this.parseInput(input);
+    const tokens = this.splitByDelimiters(body, delimiters);
+
+    const numbers = tokens.map((t) => this.toNumberStrict(t));
+    this.validateNumbers(numbers);
+
+    const sum = numbers.reduce((acc, n) => acc + n, 0);
+    Console.print(`결과 : ${sum}`);
   }
 
   parseInput(input) {
-    const match = input.match(/^\/\/(.+)\n([\s\S]*)$/);
+    const match = input.match(/^\/\/(.+)(?:\\n|\n)([\s\S]*)$/);
     if (match) {
-      const delimiterSpec = match[1];
+      const spec = match[1];
       const body = match[2];
 
-      if (!delimiterSpec) {
-        throw new Error('[ERROR] 커스텀 구분자가 비어 있습니다.');
+      const bracketed = [...spec.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
+      let customDelims;
+      if (bracketed.length > 0) {
+        customDelims = bracketed;
+      } else {
+        if (!spec) throw new Error('[ERROR] 커스텀 구분자가 비어 있습니다.');
+        customDelims = [spec];
       }
-      return { delimiters: [delimiterSpec], body };
+      const delimiters = [...new Set([...customDelims, ',', ':'])];
+      return { delimiters, body };
     }
 
     return { delimiters: [',', ':'], body: input };
