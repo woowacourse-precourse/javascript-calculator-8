@@ -22,3 +22,9 @@
 
 - 정규식을 이용한 방법
 - 입력 받은 문자열에 구분자 배열의 구분자가 있다면 하나로 통일 시킨 후 split
+
+## 참고 자료
+
+- [정규표현식 - MDN](https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Regular_expressions)
+
+- [reduce method - MDN](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)
