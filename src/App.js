@@ -16,8 +16,21 @@ class App {
     if (input.trim() === '') {
       return 0;
     }
+    // 쉼표(,) 또는 콜론(:) 구분자 기준으로 분리
+    const tokens = input.split(/[,:]/).map((token) => {
+      const parsed = token.trim();
 
-    return Number(input);
+      // 토큰이 비거나 공백이라면 0으로 처리
+      if (parsed === '') {
+        return 0;
+      }
+      const num = Number(parsed);
+
+      return num;
+    });
+
+    // 모든 숫자를 합산
+    return tokens.reduce((sum, num) => sum + num, 0);
   }
 }
 
