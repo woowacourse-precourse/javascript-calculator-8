@@ -1,11 +1,11 @@
 import { Console } from "@woowacourse/mission-utils";
-import Calculator from "./Calculator.js";
+import Caculator from "./Caculator.js";
 class App {
   async run() {
     try{
       const input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
-      const calculator = new Calculator();
-      calculator.add(input);
+      const caculator = new Caculator();
+      caculator.parse(input);
     } catch (error) {
       Console.print(error.message);
       
