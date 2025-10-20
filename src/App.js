@@ -8,7 +8,11 @@ class App {
       const sum = calculateSum(input);
       printResult(sum);
     } catch (err) {
-      printError(err);
+      const message = `[ERROR] ${(
+        err?.message ?? "알 수 없는 오류가 발생했습니다."
+      ).replace(/^\[ERROR\]\s*/, "")}`;
+      printError(message);
+      throw new Error(message);
     }
   }
 }
