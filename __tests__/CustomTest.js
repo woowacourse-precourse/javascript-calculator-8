@@ -78,4 +78,12 @@ describe('문자열 계산기', () => {
       expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
     });
   });
+
+  test('구분자가 아닌 문자가 들어간 경우 error을 throw 한다: ["1,a"]', async () => {
+    const inputs = ["1,a"];
+    mockQuestions(inputs);
+    const app = new App();
+
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
 });
