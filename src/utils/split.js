@@ -34,7 +34,7 @@ export function splitBySeparatrors(input, separators = [",", ":"]) {
 
   const regex = new RegExp(`[${separators.join("")}]`);
 
-  const tokens = input.split(regex);
+  const tokens = input.split(regex).filter((token) => token !== "");
   const hasWhitespace = tokens.some((token) => /\s/.test(token));
   if (hasWhitespace) {
     throw new Error("[ERROR] 공백은 허용되지 않습니다");

@@ -54,4 +54,20 @@ describe("splitBySeparatrors with custom separators", () => {
       "5",
     ]);
   });
+
+  test("기본 구분자와 중복된 커스텀 구분자 혼합 사용(숫자 존재)", () => {
+    expect(splitBySeparatrors("3,2:3:435", [",", ":", "3", "4"])).toEqual([
+      "2",
+      "5",
+    ]);
+  });
+
+  test("기본 구분자와 중복된 커스텀 구분자 혼합 사용(공백 존재)", () => {
+    expect(splitBySeparatrors("3,2:3:4   5", [",", ":", " ", "4"])).toEqual([
+      "3",
+      "2",
+      "3",
+      "5",
+    ]);
+  });
 });
