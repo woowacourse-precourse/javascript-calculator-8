@@ -20,6 +20,8 @@ class CalculatorService {
    * @throws {Error} 입력값 검증에 실패하거나 파싱 중 오류가 발생한 경우
    */
   calculate(input) {
+    if (input.trim() === '') return 0;
+
     // 1) 파싱
     const parsedInput = this.parse(input);
 
