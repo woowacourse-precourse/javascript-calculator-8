@@ -2,7 +2,7 @@ import addNumbers from "./addNumbers.js";
 import displayResult from "./displayResult.js";
 import { readInputString } from "./readInputString.js";
 import splitStringByType from "./splitStringByType.js";
-import validateCustomDelimiter from "./validateCustomDelimiter.js";
+import validateDelimiters from "./validateDelimiters.js";
 
 class App {
   async run() {
@@ -10,7 +10,7 @@ class App {
 
     const inputString = await readInputString();
     const [numbers, chars] = splitStringByType(inputString);
-    const isValidCustomDelimiter = validateCustomDelimiter(chars);
+    const isValidCustomDelimiter = validateDelimiters(chars);
 
     if (numbers.some((num) => Number(num) < 0)) {
       throw new Error("[ERROR] 입력값을 확인해주세요");

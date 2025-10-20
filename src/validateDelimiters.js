@@ -1,6 +1,6 @@
-function validateCustomDelimiter(chars) {
+function validateDelimiters(chars) {
   const validDelimiters = [",", ":"];
-  let isValidCustomDelimiter = true;
+  let isValidDelimiter = true;
 
   for (const char of chars) {
     if (validDelimiters.includes(char)) continue;
@@ -10,10 +10,10 @@ function validateCustomDelimiter(chars) {
       continue;
     }
 
-    isValidCustomDelimiter = false;
+    isValidDelimiter = false;
   }
 
-  return isValidCustomDelimiter;
+  return isValidDelimiter;
 }
 
-export default validateCustomDelimiter;
+export default validateDelimiters;
