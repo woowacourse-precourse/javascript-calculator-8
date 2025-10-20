@@ -20,6 +20,14 @@ class Calculator {
 
     const numbers = numbersString.split(delimiter).map(Number);
 
+    const hasInvalidNumber = numbers.some(
+      (num) => isNaN(num) || num < 0
+    );
+
+    if (hasInvalidNumber) {
+      throw new Error("[ERROR] 입력값은 0 이상의 숫자여야 합니다.");
+    }
+
     return numbers.reduce((acc, current) => acc + current, 0);
   }
 }
