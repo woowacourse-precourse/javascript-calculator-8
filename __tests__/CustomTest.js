@@ -79,6 +79,18 @@ describe('문자열 계산기', () => {
     });
   });
 
+  test('연속 숫자인 경우 합쳐서 숫자로 처리한다: ["11,2"]', async () => {
+    const inputs = ["11,2"];
+    mockQuestions(inputs);
+    const logSpy = getLogSpy();
+    const outputs = ["결과 : 13"];
+    const app = new App();
+    await app.run();
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
+
   test('구분자가 아닌 문자가 들어간 경우 error을 throw 한다: ["1,a"]', async () => {
     const inputs = ["1,a"];
     mockQuestions(inputs);
