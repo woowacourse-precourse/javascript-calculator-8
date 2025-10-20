@@ -10,6 +10,10 @@ class App {
         /* 숫자 분리 */
         let number = input.split(/,|:/);
         number = number.map((num) => +num);
+
+        /* 계산 및 결과 반환 */
+        let answer = number.reduce((sum, num) => (sum += num));
+        Console.print(`결과 : ${answer}`);
     }
 }
 
