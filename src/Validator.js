@@ -29,8 +29,8 @@ class Validator {
 
   //음수인가
   checkNegative(num) {
-    if (Number(num) < 0) {
-      throw new Error('[ERROR] 음수 입력');
+    if (Number(num) <= 0) {
+      throw new Error('[ERROR] 음수 혹은 0 입력');
     }
   }
 }
