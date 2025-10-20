@@ -1,5 +1,4 @@
 import { Console } from "@woowacourse/mission-utils";
-
 class Calculator {
   constructor() {
     this.basicSeparators = ",:";
@@ -59,17 +58,6 @@ class Calculator {
       : input.split(splitRegex);
   }
 
-  splitBySeparators(input) {
-    if (input === "") {
-      return [];
-    }
-
-    const splitRegex = new RegExp(`[${this.basicSeparators}]`);
-    return this.customSeparator
-      ? input.split(this.customSeparator)
-      : input.split(splitRegex);
-  }
-
   validateArray(arr) {
     if (arr.length === 0) {
       return;
@@ -90,6 +78,22 @@ class Calculator {
   sum(numberArr) {
     return numberArr.reduce((acc, num) => Number(acc) + Number(num), 0);
   }
+
+  calculate(userInput) {
+    try {
+      const normalized = (userInput ?? "").replace(/[^\S\n]+/g, "");
+      const headerlessInput = this.validateHeader(normalized);
+
+      const validatedInput = this.validateInput(headerlessInput);
+
+      const splitedStrArray = this.splitBySeparators(validatedInput);
+      this.validateArray(splitedStrArray);
+
+      return this.sum(splitedStrArray);
+    } catch (err) {
+      throw new Error(err.message);
+    }
+  }
 }
 
 class App {
@@ -101,14 +105,8 @@ class App {
       const userInput = await Console.readLineAsync(
         "덧셈할 문자열을 입력해 주세요. \n"
       );
-
-      const validatedInput = this.calculator.validateHeader(userInput);
-      const result = this.calculator.validateInput(validatedInput);
-      const splitedStrArray = this.calculator.splitBySeparators(result);
-      this.calculator.validateArray(splitedStrArray);
-      const numberArray = splitedStrArray.map(Number);
-      const sum = this.calculator.sum(numberArray);
-      Console.print(`결과 : ${sum}`);
+      const result = this.calculator.calculate(userInput);
+      Console.print(`결과 : ${result}`);
     } catch (err) {
       const errorMessage = `[ERROR] ${err.message}`;
       throw new Error(errorMessage);
