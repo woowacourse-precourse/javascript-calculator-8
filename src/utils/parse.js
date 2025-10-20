@@ -4,13 +4,13 @@ export function parse(input) {
     let nums = [];
 
     if (!input) return [0];
-    let seperator = new Set(",", ":");
+    let seperator = new Set([",",":"]);
     let targetInput = input;
-
+    
     if (input.startsWith("//")) {
-        const [_, customSeperator, mainInput] = input.match(/^\/\/(.+)\\n(.*)$/) || [];
+        const [_, customSeperator, mainInput] = input.match(/^\/\/(.+)\n(.*)$/) || [];
         
-        if (!customSeperator) throw new Error("[ERROR]");
+        if (!customSeperator) throw new Error("[ERROR] 커스텀 구분자 등록 형식에 맞지 않습니다.");
         
         seperator.add(customSeperator);
         targetInput = mainInput;
@@ -31,7 +31,7 @@ export function parse(input) {
                     sbNums += c;
                     isSeperatorSection = false;
                 } else {
-                    throw new Error("[ERROR]");
+                    throw new Error("[ERROR] 사용할 수 없는 구분자가 존재합니다.");
                 }
             }
         }
@@ -51,7 +51,7 @@ export function parse(input) {
 
     if (isSeperatorSection) {
         if (!seperator.has(sbSeperator))
-            throw new Error("[ERROR]");
+            throw new Error("[ERROR] 사용할 수 없는 구분자가 존재합니다.");
     } else {
         if (sbNums) nums.push(Number(sbNums));
     }
