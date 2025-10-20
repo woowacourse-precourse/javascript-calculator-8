@@ -62,7 +62,7 @@ class CalculatorService {
    * @returns {boolean} 커스텀 구분자 형식이면 true, 아니면 false
    */
   hasCustomDelimiter(input) {
-    const pattern = /^\/\/.*\\n/;
+    const pattern = /^\/\/[\D]*\\n/;
     return pattern.test(input);
   }
 
