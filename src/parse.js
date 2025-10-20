@@ -1,11 +1,12 @@
 const DEFAULT_DELIMS_STR = ',:';
 
-export function chooseDelimiter(raw) {
-  let s = String(raw ?? '').trim();
+// 입력 문자열에서 구분자를 선택하는 함수
+export function chooseDelimiter(input) {
+  const s = String(input ?? '').trim();
 
   // 빈 문자열
   if (s === '') {
-    return { empty: true, delimiter: '' };
+    return { empty: true, delimiter: '', numbersPart: '' };
   }
 
   // 커스텀 구분자
@@ -21,9 +22,26 @@ export function chooseDelimiter(raw) {
       throw new Error('[ERROR] 커스텀 구분자가 비어 있습니다.');
     }
 
-    return { empty: false, delimiter };
+    const numbersPart = after.slice(nl + 2);
+    return { empty: false, delimiter, numbersPart };
   }
 
   // 기본 구분자
-  return { empty: false, delimiter: DEFAULT_DELIMS_STR };
+  return { empty: false, delimiter: DEFAULT_DELIMS_STR, numbersPart: s };
+}
+
+// 문자열에서 숫자 추출
+export function extractNumbers(input) {
+  const { empty, delimiter, numbersPart } = chooseDelimiter(input);
+
+  // 빈 문자열
+  if (empty || numbersPart === '') return [];
+
+  // 기본 구분자
+  if (delimiter === DEFAULT_DELIMS_STR) {
+    return numbersPart.split(/[,:]/);
+  }
+
+  // 커스텀 구분자
+  return numbersPart.split(delimiter);
 }
