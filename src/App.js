@@ -39,7 +39,7 @@ class App {
         }
 
         // 예외처리 - 지정된 구분자 외에 다른 문자가 포함된 경우
-        let pattern = new RegExp(`\\d,|:${custom}`);
+        let pattern = new RegExp(`^[0-9,|:${custom}]+$`);
         if (!pattern.test(input)) {
             throw new Error(
                 "[ERROR] 지정된 구분자 외에 다른 문자가 포함되어 있습니다."
