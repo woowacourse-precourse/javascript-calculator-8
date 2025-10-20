@@ -1,8 +1,14 @@
 import { Console } from "@woowacourse/mission-utils";
+import { splitBySeparatrors } from "./utils/split.js";
 class App {
   async run() {
-    const input = await this.getInput();
-    Console.print(`결과 : ${input}`);
+    try {
+      const input = await this.getInput();
+      const tokenized = splitBySeparatrors(input);
+      Console.print(`결과 : ${tokenized}`);
+    } catch (error) {
+      Console.print(error.message);
+    }
   }
 
   async getInput() {
