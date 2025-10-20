@@ -23,6 +23,7 @@ class App {
     }
 
     const { separators, numbers } = this.#parse(text);
+    this.#validateSeparators(numbers, separators);
     const tokens = this.#split(numbers, separators);
     const validNumbers = this.#validateNumbers(tokens);
     const sum = this.#calculateSum(validNumbers);
@@ -54,7 +55,15 @@ class App {
       throw new Error('[ERROR] 커스텀 구분자는 단일 문자만 가능합니다.');
     }
 
+    if (customSeparator === '.') {
+      throw new Error('[ERROR] 소수점은 구분자로 사용할 수 없습니다.');
+    }
+
     const numbers = text.substring(lineBreakIndex + 1);
+
+    if (numbers.includes('\n')) {
+      throw new Error('[ERROR] 본문에 개행이 포함되어 있습니다.');
+    }
 
     return {
       separators: [',', ':', customSeparator],
@@ -73,6 +82,49 @@ class App {
     const pattern = new RegExp(`[${escapedSeparators.join('')}]`);
 
     return text.split(pattern).filter((token) => token !== '');
+  }
+
+  #validateSeparators(text, separators) {
+    this.#checkConsecutiveSeparators(text, separators);
+    this.#checkEdgeSeparators(text, separators);
+    this.#checkUndeclaredSeparators(text, separators);
+  }
+
+  #checkConsecutiveSeparators(text, separators) {
+    const separatorPattern = this.#createSeparatorPattern(separators);
+    const consecutivePattern = new RegExp(`(${separatorPattern}){2,}`);
+
+    if (consecutivePattern.test(text)) {
+      throw new Error('[ERROR] 연속된 구분자를 사용할 수 없습니다.');
+    }
+  }
+
+  #checkEdgeSeparators(text, separators) {
+    const separatorPattern = this.#createSeparatorPattern(separators);
+    const edgePattern = new RegExp(`^(${separatorPattern})|(${separatorPattern})$`);
+
+    if (edgePattern.test(text)) {
+      throw new Error('[ERROR] 문자열의 시작이나 끝에 구분자가 있습니다.');
+    }
+  }
+
+  #checkUndeclaredSeparators(text, separators) {
+    const allowedChars = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', ...separators];
+    const allowedPattern = new RegExp(`^[${this.#escapeForRegex(allowedChars.join(''))}]+$`);
+
+    if (!allowedPattern.test(text)) {
+      throw new Error('[ERROR] 선언되지 않은 구분자가 포함되어 있습니다.');
+    }
+  }
+
+  #createSeparatorPattern(separators) {
+    return separators
+        .map((separator) => this.#escapeForRegex(separator))
+        .join('|');
+  }
+
+  #escapeForRegex(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
   #validateNumbers(tokens) {
