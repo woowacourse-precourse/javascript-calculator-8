@@ -8,3 +8,7 @@ export async function readInput() {
 export function printResult(result) {
   Console.print(`결과 : <${result}>`);
 }
+export function printError(err) {
+  const m = err?.message ?? "알 수 없는 오류가 발생했습니다.";
+  Console.print(`[ERROR] ${m}`);
+}
