@@ -86,6 +86,10 @@ class Calculator {
       }
     }
   }
+
+  sum(numberArr) {
+    return numberArr.reduce((acc, num) => Number(acc) + Number(num), 0);
+  }
 }
 
 class App {
@@ -100,7 +104,11 @@ class App {
 
       const validatedInput = this.calculator.validateHeader(userInput);
       const result = this.calculator.validateInput(validatedInput);
-      Console.print(`검증 결과: ${result}`);
+      const splitedStrArray = this.calculator.splitBySeparators(result);
+      this.calculator.validateArray(splitedStrArray);
+      const numberArray = splitedStrArray.map(Number);
+      const sum = this.calculator.sum(numberArray);
+      Console.print(`결과 : ${sum}`);
     } catch (err) {
       const errorMessage = `[ERROR] ${err.message}`;
       throw new Error(errorMessage);
