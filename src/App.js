@@ -50,10 +50,10 @@ export const validateCustomDelimiter = (input) => {
  * 피연산자에 대한 유효성 검사를 진행합니다.
  */
 const validateNumbers = (numbers) => {
-  numbers.map((number) => {
+  for (const number of numbers) {
     if (isNaN(number) || number < 0)
       throw new Error(ERROR_MESSAGES.INVALID_NUMBER);
-  });
+  }
 };
 
 /**
