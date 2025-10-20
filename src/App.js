@@ -1,3 +1,4 @@
+
 import { Console } from "@woowacourse/mission-utils";
 class App {
   async run() {
@@ -10,6 +11,8 @@ class App {
     }catch(error){
       //예외 발생시 에러 메시지 출력
       Console.print(error.message);
+      // 에러 메시지 출력 후, 에러를 알리기 위해 에러를 다시 던짐
+      throw error;
     }
   }
   calculate(input){
