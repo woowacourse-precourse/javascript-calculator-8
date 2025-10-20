@@ -1,5 +1,9 @@
+import { calculator } from "./page/index.js";
+
 class App {
-  async run() {}
+  async run() {
+    await calculator();
+  }
 }
 
 export default App;
