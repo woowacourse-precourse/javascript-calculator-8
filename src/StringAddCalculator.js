@@ -8,7 +8,7 @@ class StringAddCalculator {
         // 2번, 3번 기능
         const numbers = text.split(/[,:]/); // 쉼표(,) 또는 콜론(:)을 기준으로 구분
         let calculationText = text;
-       // 5번 기능 구현 시작
+       // 5번, 6번 기능 구현 시작
         const customMatch = calculationText.match(CUSTOM_DELIMITER_REGEX);
         
         if (customMatch) {
@@ -18,16 +18,20 @@ class StringAddCalculator {
         }
         
         // 2, 3번 기능: 쉼표(,), 콜론(:), 그리고 커스텀 구분자를 포함하여 분리
-        // 6번 기능까지 자연스럽게 연결됩니다.
         const numbers = calculationText.split(new RegExp(delimiters));
         let sum = 0;
         for (const numberString of numbers) {
-            const number = parseInt(numberString.trim(), 10);
-            // 8번 기능(숫자가 아닌 값 예외 처리)에서 처리해야 한다.
-            // 일단은 단순 덧셈
-            if (!isNaN(number)) {
-                sum += number;
+            const trimmedString = numberString.trim();
+            if (trimmedString === "") continue;
+
+            const number = parseInt(trimmedString, 10);
+            // 8번 기능(숫자가 아닌 값 예외 처리)아직 미구현
+            if (isNaN(number)) continue;
+            //7번 기능(에러)
+            if (number < 0) {
+                throw new Error("[ERROR] 음수는 입력할 수 없습니다.");
             }
+            sum += number;
         }
 
         return sum;
