@@ -12,9 +12,15 @@ class App {
     const [numbers, chars] = splitStringByType(inputString);
     const isValidCustomDelimiter = validateCustomDelimiter(chars);
 
+    if (numbers.some((num) => Number(num) < 0)) {
+      throw new Error("[ERROR] 입력값을 확인해주세요");
+    }
+
     if (isValidCustomDelimiter) {
       result = addNumbers(numbers);
       displayResult(result);
+    } else {
+      throw new Error("[ERROR] 구분자를 확인해주세요");
     }
   }
 }
