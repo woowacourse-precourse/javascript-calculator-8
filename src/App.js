@@ -19,7 +19,17 @@ class App {
 
     if (input === "") return 0;
 
-    return input;
+    const DEFAULT_DEVIDER = /,|:/;
+
+    const numbers = input.split(DEFAULT_DEVIDER);
+
+    const sum = numbers.reduce((acc,cur)=>{
+      const num = Number(cur);
+      
+      return acc + num;
+    }, 0);
+
+    return sum;
   }
 
 }
