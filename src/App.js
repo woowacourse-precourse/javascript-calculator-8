@@ -33,6 +33,8 @@ class App {
         throw new Error("[ERROR] 0 또는 음수는 입력할 수 없습니다.");
       }
     }
+
+    const numbers = tokens.map(Number);
   }
 }
 
