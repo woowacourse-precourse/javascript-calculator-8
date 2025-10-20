@@ -19,9 +19,10 @@ class App {
       if (!isNaN(v)) {
         prev = Number(v) + prev * 10;
         if (index === inputs.length - 1) result += prev;
-      } else {
-        throw new Error('[ERROR]');
+        return;
       }
+
+      throw new Error('[ERROR]');
     });
 
 
