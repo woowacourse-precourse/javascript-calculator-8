@@ -9,8 +9,7 @@ class App {
 
         // 예외처리 - 빈 문자열을 입력한 경우
         if (input === "") {
-            Console.print("결과 : 0");
-            return;
+            return Console.print("결과 : 0");
         }
 
         /* 커스텀 구분자 추가 */
@@ -40,7 +39,6 @@ class App {
         }
 
         // 예외처리 - 지정된 구분자 외에 다른 문자가 포함된 경우
-        let delimiter = new RegExp(`,|:${custom}`);
         let pattern = new RegExp(`\\d,|:${custom}`);
         if (!pattern.test(input)) {
             throw new Error(
@@ -49,16 +47,16 @@ class App {
         }
 
         /* 숫자 분리 */
+        let delimiter = new RegExp(`,|:${custom}`);
         let number = input.split(delimiter);
 
         // 예외처리 - 숫자에 0을 입력한 경우
         if (number.includes("0")) {
             throw new Error("[ERROR] 양수만 입력할 수 있습니다.");
         }
-        number = number.map((num) => +num);
 
         /* 계산 및 결과 반환 */
-        let answer = number.reduce((sum, num) => (sum += +num));
+        let answer = number.reduce((sum, num) => (sum += +num), 0);
         Console.print(`결과 : ${answer}`);
     }
 }
