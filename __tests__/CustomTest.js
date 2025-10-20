@@ -113,4 +113,16 @@ describe('문자열 계산기', () => {
       expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
     });
   });
+
+  test('커스텀 구분자 사용: ["//;\\n1//a\\n2"]', async () => {
+    const inputs = ["//;\\n1//;\\n2"];
+    mockQuestions(inputs);
+    const logSpy = getLogSpy();
+    const outputs = ["결과 : 3"];
+    const app = new App();
+    await app.run();
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
 });
