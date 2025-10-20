@@ -4,15 +4,11 @@ import { sumTokens } from "./utils/sum.js";
 import { extractDelimiters } from "./utils/extract.js";
 class App {
   async run() {
-    try {
-      const input = await this.getInput();
-      const { delimiters, body } = extractDelimiters(input);
-      const tokenized = splitBySeparatrors(body, [",", ":", ...delimiters]);
-      const sum = sumTokens(tokenized);
-      Console.print(`결과 : ${sum}`);
-    } catch (error) {
-      Console.print(error.message);
-    }
+    const input = await this.getInput();
+    const { delimiters, body } = extractDelimiters(input);
+    const tokenized = splitBySeparatrors(body, [",", ":", ...delimiters]);
+    const sum = sumTokens(tokenized);
+    Console.print(`결과 : ${sum}`);
   }
 
   async getInput() {
