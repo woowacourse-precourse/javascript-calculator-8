@@ -6,6 +6,8 @@ class App {
     const input = await Console.readLineAsync();
 
     const result = add(input);
+
+    Console.print(`결과 : ${result}`);
   }
 }
 
