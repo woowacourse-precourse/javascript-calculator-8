@@ -4,6 +4,7 @@ class App {
   async run() {
     const input = await readInput();
     const sum = calculateSum(input);
+    printResult(sum);
   }
 }
 

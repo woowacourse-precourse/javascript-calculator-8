@@ -5,3 +5,6 @@ export async function readInput() {
   const input = await Console.readLineAsync("");
   return input;
 }
+export function printResult(result) {
+  Console.print(`결과 : <${result}>`);
+}
