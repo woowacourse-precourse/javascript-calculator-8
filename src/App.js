@@ -7,7 +7,10 @@ class App {
       const result = this.calculate(input);
       Console.print(`결과 : ${result}`);
     } catch (error) {
-      Console.print(error.message);
+      const msg = error instanceof Error ? error.message : String(error ?? '');
+      const out = msg.startsWith('[ERROR]') ? msg : `[ERROR] ${msg}`;
+      Console.print(out);
+      throw new Error(out); 
     }
   }
 
@@ -35,7 +38,6 @@ class App {
       if (num < 0) throw new Error('[ERROR] 음수는 허용되지 않습니다.');
       return num;
     });
-
     return nums.reduce((sum, num) => sum + num, 0);
   }
 }
