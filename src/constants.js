@@ -7,6 +7,6 @@ export const ERROR_MESSAGE = {
 };
 
 export const CALCULATOR_MESSAGE = {
-  CALCULATOR_START: "덧셈할 문자열을 입력해 주세요.",
+  CALCULATOR_START: "덧셈할 문자열을 입력해 주세요.\n",
   CALCULATOR_RESULT: "결과 : ",
 };

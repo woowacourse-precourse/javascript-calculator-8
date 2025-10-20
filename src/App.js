@@ -9,6 +9,7 @@ import {
 class App {
   async run() {
     await this.enterInput();
+
     try {
       this.calculateResult();
       this.printResult();
@@ -17,8 +18,18 @@ class App {
     }
   }
   async enterInput() {
-    Console.print(CALCULATOR_MESSAGE.CALCULATOR_START);
-    this.input = await Console.readLineAsync("");
+    this.input = await Console.readLineAsync(
+      CALCULATOR_MESSAGE.CALCULATOR_START
+    );
+  }
+
+  calculateResult() {
+    const numbers = this.splitInput().map((number) =>
+      number === "" ? 0 : number
+    );
+
+    this.checkInput(numbers);
+    this.sum = numbers.reduce((acc, cur) => acc + Number(cur), 0);
   }
 
   splitInput() {
@@ -26,18 +37,11 @@ class App {
       const [customDelimiter, separatedInput] = this.input
         .slice(2)
         .split("\\n");
+
       return separatedInput.split(customDelimiter);
     }
 
     return this.input.split(/,|:/);
-  }
-
-  calculateResult() {
-    const numbers = this.splitInput().map((number) =>
-      number === "" ? 0 : number
-    );
-    this.checkInput(numbers);
-    this.sum = numbers.reduce((acc, cur) => acc + Number(cur), 0);
   }
 
   printResult() {
