@@ -7,9 +7,9 @@ class App {
     let result = 0;
 
     [...inputs].forEach((v) => {
-      const delimeter = ',';
-      
-      if (v === delimeter) return;
+      const delimeter = ',:';
+
+      if (delimeter.includes(v)) return;
 
       if (!isNaN(v)) {
         result += Number(v)
