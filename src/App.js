@@ -13,6 +13,8 @@ class App {
 
       if (!isNaN(v)) {
         result += Number(v)
+      } else {
+        throw new Error('[ERROR]');
       }
     });
 
