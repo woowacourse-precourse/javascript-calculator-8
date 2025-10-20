@@ -1,12 +1,10 @@
 import { Console } from "@woowacourse/mission-utils";
-import { add } from "./StringCalculator";
+import { add } from "./StringCalculator.js";
 class App {
   async run() {
     Console.print("덧셈할 문자열을 입력해 주세요.");
-
-    // 예외 처리
     try {
-      const input = await Console.readLineAsync();
+      const input = await Console.readLineAsync("");
       const result = add(input);
       Console.print(`결과 : ${result}`);
     } catch (error) {
