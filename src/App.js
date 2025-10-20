@@ -31,6 +31,22 @@ class Calculator {
     }
     return userInput;
   }
+
+  validateInput(input) {
+    if (input === "") {
+      return "";
+    }
+
+    const separator = this.customSeparator
+      ? this.customSeparator
+      : this.basicSeparators;
+    const allowedRegex = new RegExp(`^[0-9${separator}]+$`);
+
+    if (!allowedRegex.test(input)) {
+      throw new Error("잘못된 입력 형식입니다. - 구분자 외 다른 문자가 존재");
+    }
+    return input;
+  }
 }
 
 class App {
@@ -43,7 +59,8 @@ class App {
         "덧셈할 문자열을 입력해 주세요. \n"
       );
 
-      const result = this.calculator.validateHeader(userInput);
+      const validatedInput = this.calculator.validateHeader(userInput);
+      const result = this.calculator.validateInput(validatedInput);
       Console.print(`검증 결과: ${result}`);
     } catch (err) {
       const errorMessage = `[ERROR] ${err.message}`;
