@@ -1,6 +1,7 @@
 import { Console } from "@woowacourse/mission-utils";
 import { getNumberFromString } from "./getNumberFromString.js";
 import { catchError } from "./catchError.js";
+import { calculationSum } from "./calculationSum.js";
 
 class App {
   async run() {
@@ -9,7 +10,8 @@ class App {
 
     const numbers = getNumberFromString(input);
     catchError(numbers);
-    Console.print(`결과 : ${numbers}`);
+
+    Console.print(`결과 : ${calculationSum(numbers)}`);
   }
 }
 
