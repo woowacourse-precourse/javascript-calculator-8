@@ -3,7 +3,22 @@
 ## 🧮 문자열 덧셈 계산기 프로젝트 개요
 
 문자열 형태로 입력된 숫자를 더하는  
-**문자열 덧셈 계산기** 프로젝트입니다.  
+**문자열 덧셈 계산기** 프로젝트입니다.
+
+```bash
+# 입출력 예시1
+덧셈할 문자열을 입력해 주세요.
+1,2:3
+결과 : 6
+```
+
+```bash
+# 입출력 예시2
+덧셈할 문자열을 입력해 주세요.
+//;\n1;2;3
+결과 : 6
+```
+
 입력값을 파싱하고, 검증한 뒤 결과를 출력하는 전 과정을  
 **MVC 패턴** 기반으로 구현했습니다.  
 테스트 코드를 먼저 분석하고,  
@@ -12,6 +27,57 @@
 <br><br><br>
 
 ---
+
+## 🧠 프로그램 실행 흐름도
+
+![diagram](./img/diagram.png)
+
+---
+
+<br><br><br>
+
+---
+
+## ⚙️ MVC 구조 설명
+
+| 역할           | 파일                            | 설명                                   |
+| -------------- | ------------------------------- | -------------------------------------- |
+| **Model**      | `CalculatorService.js`          | 입력값 파싱, 검증, 합계 계산 로직 담당 |
+| **View**       | `InputView.js`, `OutputView.js` | 사용자 입력과 결과 출력 담당           |
+| **Controller** | `CalculatorController.js`       | 전체 흐름 제어, Model-View 연결        |
+| **App**        | `App.js`                        | 프로그램 실행 진입점                   |
+
+<br><br><br>
+
+---
+
+## 🧩 프로젝트 구조
+
+```
+📦 javascript-calculator
+ ┣ 📂__tests__
+ ┣ 📂src
+ ┃ ┣ 📂controller
+ ┃ ┃ ┗ CalculatorController.js
+ ┃ ┣ 📂error
+ ┃ ┣ 📂service
+ ┃ ┃ ┗ CalculatorService.js
+ ┃ ┣ 📂utils
+ ┃ ┃ ┣ 📂validator
+ ┃ ┃ ┃ ┗ predicates.js
+ ┃ ┃ ┗ ArrayUtils.js
+ ┃ ┣ 📂view
+ ┃ ┃ ┣ InputView.js
+ ┃ ┃ ┗ OutputView.js
+ ┃ ┣ App.js
+ ┃ ┗ index.js
+ ┣ .gitignore
+ ┣ package.json
+ ┣ package-lock.json
+ ┗ README.md
+```
+
+<br><br><br>
 
 ## 📋 구현할 기능 목록
 
@@ -79,57 +145,6 @@
 
 - [x] 배열의 모든 원소가 특정조건을 만족하는지 테스트 한다.
       → `all(array: T[], callback): boolean`
-
-<br><br><br>
-
----
-
-## 🧠 프로그램 실행 흐름도
-
-![diagram](./img/diagram.png)
-
-<br><br><br>
-
----
-
-## 🧩 프로젝트 구조
-
-```
-📦 javascript-calculator
- ┣ 📂__tests__
- ┣ 📂src
- ┃ ┣ 📂controller
- ┃ ┃ ┗ CalculatorController.js
- ┃ ┣ 📂error
- ┃ ┣ 📂service
- ┃ ┃ ┗ CalculatorService.js
- ┃ ┣ 📂utils
- ┃ ┃ ┣ 📂validator
- ┃ ┃ ┃ ┗ predicates.js
- ┃ ┃ ┗ ArrayUtils.js
- ┃ ┣ 📂view
- ┃ ┃ ┣ InputView.js
- ┃ ┃ ┗ OutputView.js
- ┃ ┣ App.js
- ┃ ┗ index.js
- ┣ .gitignore
- ┣ package.json
- ┣ package-lock.json
- ┗ README.md
-```
-
-<br><br><br>
-
----
-
-## ⚙️ MVC 구조 설명
-
-| 역할           | 파일                            | 설명                                   |
-| -------------- | ------------------------------- | -------------------------------------- |
-| **Model**      | `CalculatorService.js`          | 입력값 파싱, 검증, 합계 계산 로직 담당 |
-| **View**       | `InputView.js`, `OutputView.js` | 사용자 입력과 결과 출력 담당           |
-| **Controller** | `CalculatorController.js`       | 전체 흐름 제어, Model-View 연결        |
-| **App**        | `App.js`                        | 프로그램 실행 진입점                   |
 
 <br><br><br>
 
@@ -217,16 +232,14 @@ try {
 > 만약에 `구현할 기능 목록` 없이 프로젝트를 진행하였다면  
 > 여긴 누구?! 나는 어디?! 하면서 방향을 잃을 수도 있었을 것 같습니다.
 
-<br>
-
 ### 느낀 점 2
 
 > 자바스크립트 기본 문법에 익숙해 졌습니다.  
 > 처음에는 class 만들고 export 하는 것도 쉽지 않았었는데  
 > 프로젝트를 진행하면서 어느샌가  
 > 정규표현식을 사용해서 문자열을 파싱하는 단계에 이르렀습니다.  
-> 다만, 아직 자유자재로 코딩을 할 수 있을 정도는 아니라서  
-> 백준이나 프로그래머스 문제를 좀 풀면서 조금 더 익숙해져야겠다고 느꼈습니다.
+> 다만, 아직 자바스크립트로 자유자재로 코딩을 할 수 있을 정도는 아니라서  
+> `백준`이나 `프로그래머스` 문제를 좀 풀면서 조금 더 익숙해져야겠다고 느꼈습니다.
 
 ### 느낀 점 3
 
