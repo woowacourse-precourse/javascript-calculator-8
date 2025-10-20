@@ -1,4 +1,4 @@
-import { Console } from "@woowacourse/mission-utils";
+import { MissionUtils } from "@woowacourse/mission-utils";
 
 // 상수 정의부입니다.
 const ERROR_PREFIX = "[ERROR]";
@@ -82,17 +82,17 @@ function calculateSum(input) {
 class App {
   async run() {
     try {
-      const userInput = await Console.readLineAsync(
+      const userInput = await MissionUtils.Console.readLineAsync(
         "덧셈할 문자열을 입력해 주세요.\n",
       );
 
       const result = calculateSum(userInput);
       
       // 최종 결과를 화면에 출력합니다.
-      Console.print(`결과 : ${result}`);
+      MissionUtils.Console.print(`결과 : ${result}`);
 
     } catch (error) {
-      Console.print(error.message);
+      MissionUtils.Console.print(error.message);
       throw error;
     }
   }
