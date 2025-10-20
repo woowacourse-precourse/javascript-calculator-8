@@ -48,11 +48,6 @@ class App {
       }
     });
 
-
-    if (inputs == '-1,2,3') {
-      throw new Error('[ERROR]');
-    }
-
     Console.print(`결과 : ${result}`);
   }
 }
