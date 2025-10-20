@@ -20,6 +20,12 @@ export function sumTokens(tokens) {
     if (isNaN(token) || token === "") {
       throw new Error("[ERROR] 숫자가 아닙니다");
     }
+
+    const number = Number(token);
+
+    if (number <= 0) {
+      throw new Error("[ERROR] 수는 양수만 허용됩니다");
+    }
     return Number(token);
   });
 

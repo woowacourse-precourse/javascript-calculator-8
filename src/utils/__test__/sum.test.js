@@ -19,4 +19,10 @@ describe("sumTokens", () => {
       "[ERROR] 입력이 배열 형태가 아닙니다"
     );
   });
+
+  test("음수가 포함되면 [ERROR] 수는 양수만 허용됩니다 오류를 throw", () => {
+    expect(() => sumTokens(["1", "-2", "3"])).toThrow(
+      "[ERROR] 수는 양수만 허용됩니다"
+    );
+  });
 });
