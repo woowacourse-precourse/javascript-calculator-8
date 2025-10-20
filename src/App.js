@@ -1,5 +1,9 @@
 import { Console } from '@woowacourse/mission-utils';
 
+function isNumeric(value) {
+  return !Number.isNaN(Number(value));
+}
+
 class App {
   async run() {
     try {
@@ -13,7 +17,7 @@ class App {
       let customDelimiter = '';
 
       [...inputs].forEach((v, index) => {
-        if (!isNaN(v)) {
+        if (isNumeric(v)) {
           prev = Number(v) + prev * 10;
           if (index === inputs.length - 1) result += prev;
           return;
