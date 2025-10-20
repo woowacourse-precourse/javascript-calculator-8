@@ -8,7 +8,7 @@ dotenv.config();
 export const config = {
   // 애플리케이션 설정
   app: {
-    name: process.env.APP_NAME || 'javascript-calculator',
+    name: process.env.APP_NAME || '문자열 계산기',
     version: process.env.APP_VERSION || '1.0.0',
     env: process.env.NODE_ENV || 'development',
   },
@@ -56,26 +56,18 @@ export const validateConfig = () => {
   const errors = [];
   
   if (config.calculator.maxNumber < 0) {
-    errors.push('MAX_NUMBER must be positive');
+    errors.push('MAX_NUMBER는 0 이상이어야 합니다.');
   }
   
   if (!['info', 'debug', 'warn', 'error'].includes(config.logging.level)) {
-    errors.push('LOG_LEVEL must be one of: info, debug, warn, error');
+    errors.push('LOG_LEVEL은 info, debug, warn, error 중 하나여야 합니다.');
   }
   
   if (errors.length > 0) {
-    throw new Error(`Configuration errors: ${errors.join(', ')}`);
+    throw new Error(`[ERROR] 설정 오류: ${errors.join(', ')}`);
   }
 };
 
-// 설정 정보 출력 (개발 모드에서만)
+// 설정 정보 출력 제거
 export const printConfig = () => {
-  if (isDevelopment() && config.development.debug) {
-    console.log('🔧 Configuration loaded:');
-    console.log(`  App: ${config.app.name} v${config.app.version}`);
-    console.log(`  Environment: ${config.app.env}`);
-    console.log(`  Log Level: ${config.logging.level}`);
-    console.log(`  Max Number: ${config.calculator.maxNumber}`);
-    console.log(`  Allow Negative: ${config.calculator.allowNegative}`);
-  }
 };
