@@ -12,22 +12,6 @@ class ArrayUtils {
     }
     return numbers.reduce((a, c) => a + c, 0);
   }
-
-  /**
-   * 배열의 모든 원소가 주어진 조건을 만족하는지 검사한다.
-   *
-   * @template T
-   * @param {T[]} array - 검사할 배열
-   * @param {(element: T) => boolean} callback - 각 원소를 테스트할 콜백 함수
-   * @returns {boolean} 모든 원소가 조건을 만족하면 true, 아니면 false
-   */
-  static all(array, callback) {
-    if (!Array.isArray(array) || typeof callback !== 'function') {
-      return false;
-    }
-
-    return array.every(callback);
-  }
 }
 
 export default ArrayUtils;
