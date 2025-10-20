@@ -1,11 +1,13 @@
 import { Console } from "@woowacourse/mission-utils";
 import { splitBySeparatrors } from "./utils/split.js";
+import { sumTokens } from "./utils/sum.js";
 class App {
   async run() {
     try {
       const input = await this.getInput();
       const tokenized = splitBySeparatrors(input);
-      Console.print(`결과 : ${tokenized}`);
+      const sum = sumTokens(tokenized);
+      Console.print(`결과 : ${sum}`);
     } catch (error) {
       Console.print(error.message);
     }
