@@ -1,4 +1,5 @@
 import { Console } from "@woowacourse/mission-utils";
+import { validateTokens } from './lib/validator.js';
 
 class ParseError extends Error {
   constructor(message) {
@@ -7,10 +8,7 @@ class ParseError extends Error {
   }
 }
 
-const sum = (input) => {
-  if (input.length === 0) return 0
-}
-
+const escape = (v) => v.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
 
 const parse = ( input ) => {
 
@@ -18,33 +16,33 @@ const parse = ( input ) => {
     throw new ParseError('입력은 문자열이어야 합니다');
   }
 
-  if (input === '') {
-    return { delimiter: /[,:]/, body: 0, tokens: [], numbers: [] };
+  const normalized = input.replace(/\r/g, '');
+
+
+  if (normalized === '') {
+    return { delimiter: /[,:]/, body: '', tokens: [], numbers: [] };
   }
 
   let delimiter;
-  let body = input;
+  let body = normalized;
   
-  if (input.startsWith('//')){
+  if (normalized.startsWith('//')){
 
-    const startedNumberIdx = input.indexOf(`\n`);
+    const startedNumberIdx = normalized.indexOf(`\n`);
     if(startedNumberIdx === -1) { throw new ParseError('커스텀 구분자 형식이 올바르지 않습니다')}
 
-    const custom = input.slice(2, nlIdx);
+    const custom = normalized.slice(2, startedNumberIdx);
     if (custom.length !== 1) throw new ParseError('커스텀 구분자는 한 글자여야 합니다.');
 
-    delimiter = new RegExp((input.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')));
-    body = normalized.slice(nlIdx + 1);
+    delimiter = new RegExp(`[${escape(custom)}]`);
+    body = normalized.slice(startedNumberIdx + 1);  
 
-    body = input.slice(nlIdx + 1);
-  
-
-  }  else {
-  delimiter = /[,:]/;
+  } else {
+    delimiter = /[,:]/;
   }
 
   const tokens = body.split(delimiter).map((t) => t.trim());
-  const numbers = tokens.filter((t) => t.length > 0).map((t) => Number(t));
+  const numbers = tokens.filter((t) => t.length > 0).map(Number);
 
   return { delimiter, body, tokens, numbers };
 }
@@ -55,9 +53,11 @@ class App {
 
     const input = await Console.readLineAsync()
 
-    const result = parse(input.body)
+    const { tokens, numbers } = parse(input[0]);
+    const validatedData = validateTokens(tokens)
 
-    Console.print(`입력값 확인 : ${result}`)
+
+    Console.print(`입력값 확인 : ${validatedData}`)
     
 
   }
