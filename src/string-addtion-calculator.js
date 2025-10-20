@@ -11,7 +11,6 @@ class StringAdditionCalculator {
 
     // NaN(Not a Number) 확인
     static #validateFormat(numbers) {
-
         const isInvalid = numbers.some(num => isNaN(num));
         if (isInvalid) {
             throw new Error("[ERROR] 구분자와 양수로 구성된 문자열이 아닙니다");
@@ -19,32 +18,29 @@ class StringAdditionCalculator {
     }
 
     static add(text) {
-        if (!text || text === "") {
-            return 0;
-        }
+        if (!text || text === "") return 0;
 
         let separator = /,|:/;
         let numberString = text;
 
-        // 커스텀 구분자 처리
-        const customSeparator = text.match(/^\/\/(.)\n(.*)$/);
+        // 커스텀 구분자 처리: \n 또는 \\n 모두 허용
+        const customSeparator =
+            text.match(/^\/\/(.)\n(.*)$/) ||     // i) 실제 줄바꿈 문자(\n)가 문자열에 포함된 경우
+            text.match(/^\/\/(.)\\n(.*)$/);      // ii) 문자열 안에 글자 그대로 (\n)이 포함된 경우
 
         if (customSeparator) {
-            const customSP = customSeparator[1];        // 커스텀 구분자 추출
-            numberString = customSeparator[2];          // 숫자 부분 추출
-            separator = new RegExp(`[${customSP}]`);    //구분자용 정규식 생성
+            const customSP = customSeparator[1];
+            numberString = customSeparator[2];
+            separator = new RegExp(`[${customSP}]`);
         }
 
-        // 숫자 추출 후 정수 배열로 변환
         const numbers = numberString
             .split(separator)
-            .map(number => parseInt(number.trim(), 10));
+            .map(num => Number(num.trim()));
 
-        // 예외 처리 호출
         this.#validateFormat(numbers);
         this.#validateNumbers(numbers);
 
-        // 총합
         return numbers.reduce((sum, number) => sum + number, 0);
     }
 }
