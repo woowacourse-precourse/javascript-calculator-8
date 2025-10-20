@@ -1,6 +1,7 @@
 import { Console } from "@woowacourse/mission-utils";
 
-import IsInputValidate from "./Validate.js";
+import parseInput from "./inputParser.js";
+import IsInputValidate from "./validate.js";
 import { calculateSumOfNumbers } from "./calculator.js";
 
 class App {
