@@ -4,14 +4,11 @@ import { Console } from "@woowacourse/mission-utils";
 import {
   getUserInput,
   validateNotEmptyInput,
-  isDefaultDelimiterCase,
-  getCustomDelimiter,
   validateDefaultDelimiter,
   validateCustomDelimiter,
-  parseNumbers,
-  validatePositiveNumbers,
   sumNumbers,
   outputResult,
+  extractDelimiterAndNumbers,
 } from "../src/App.js";
 
 const mockQuestions = (inputs) => {
@@ -77,7 +74,7 @@ describe("입출력", () => {
   });
 });
 
-describe("유효성 검사", () => {
+describe("validateNotEmptyInput", () => {
   test("빈 문자열이 입력되면 에러가 발생한다", () => {
     expect(() => validateNotEmptyInput("")).toThrow(
       "[ERROR] 입력값이 비어 있습니다. 계산할 문자열을 입력해주세요."
@@ -90,113 +87,96 @@ describe("유효성 검사", () => {
   test("공백이 아닌 문자열이면 양 끝 공백이 제거된 값이 반환된다", () => {
     expect(validateNotEmptyInput(" hello ")).toBe("hello");
   });
+});
 
-  test.each([
-    "1,2,3",
-    "1:2:3",
-    "1,2:3", // 섞여도 허용 (정규식 [,:])
-    "123", // 구분자 없이 숫자만
-  ])("유효한 기본 구분자 입력: %s", (input) => {
-    expect(() => validateDefaultDelimiter(input)).not.toThrow();
+describe("validateDefaultDelimiter", () => {
+  test("숫자, -, :, , , 공백만 포함된 문자열은 통과한다", () => {
+    expect(() => validateDefaultDelimiter("1,2:3")).not.toThrow();
+    expect(() => validateDefaultDelimiter("1 - 2 , 3 : 4")).not.toThrow();
+    expect(() => validateDefaultDelimiter("123")).not.toThrow();
   });
 
-  test.each([
-    "1;2,3", // 세미콜론 포함
-    "a1,2,3", // 문자 포함
-  ])("유효하지 않은 기본 구분자 입력: %s", (input) => {
-    expect(() => validateDefaultDelimiter(input)).toThrow(
-      "[ERROR] 유효하지 않은 문자가 포함되어 있습니다."
+  test("허용되지 않은 문자가 포함되어 있으면 에러를 던진다", () => {
+    expect(() => validateDefaultDelimiter("1a,2:3")).toThrow(
+      "[ERROR] 잘못된 구분자 형식입니다."
     );
-  });
-
-  test.each(["//;\\n1;2;3", "//~~~\\n1~~~2~~~3"])(
-    "유효한 커스텀 구분자(%s) 입력을 통과한다",
-    (input) => {
-      expect(() => validateCustomDelimiter(input)).not.toThrow();
-    }
-  );
-
-  test.each([
-    "//;\\n1,2,3", // 다른 구분자 사용
-    "//***\\n1**2***3", // 패턴 불일치
-    "1;2;3", // 커스텀 선언 없음
-    "//;1;2;3", // "\\n" 누락
-    "//;\\n1;2;3;", // 끝에 구분자만 (숫자 아님)
-  ])("유효하지 않은 커스텀 구분자(%s) 입력: %s", (input) => {
-    expect(() => validateCustomDelimiter(input)).toThrow(
-      "[ERROR] 유효하지 않은 문자가 포함되어 있습니다."
+    expect(() => validateDefaultDelimiter("1@2#3")).toThrow(
+      "[ERROR] 잘못된 구분자 형식입니다."
     );
-  });
-
-  test("모든 숫자가 양수라면 에러를 던지지 않는다.", () => {
-    const numbers = [1, 2, 3, 10];
-
-    expect(() => validatePositiveNumbers(numbers)).not.toThrow();
-  });
-
-  test("0이 포함되어 있으면 에러를 던진다.", () => {
-    const numbers = [1, 0, 2];
-
-    expect(() => validatePositiveNumbers(numbers)).toThrow(
-      "[ERROR] 유효하지 않은 숫자가 포함되어 있습니다. 양수를 입력해주세요."
+    expect(() => validateDefaultDelimiter("1/2")).toThrow(
+      "[ERROR] 잘못된 구분자 형식입니다."
     );
   });
 });
 
-describe("기본/커스텀 케이스 구분", () => {
-  test("기본 구분자를 사용했다면 true를 반환 : 1:2,3", () => {
-    expect(isDefaultDelimiterCase("1:2,3")).toBe(true);
-  });
-  test("기본 구분자를 사용했다면 true를 반환 : 1,2,3", () => {
-    expect(isDefaultDelimiterCase("1,2,3")).toBe(true);
-  });
-  test("기본 구분자를 사용했다면 true를 반환 : 1:2:3", () => {
-    expect(isDefaultDelimiterCase("1:2:3")).toBe(true);
-  });
-  test("커스텀 구분자를 사용했다면 false를 반환한다.", () => {
-    expect(isDefaultDelimiterCase("//&\n1&2&3")).toBe(false);
-  });
-});
-
-describe("커스텀 구분자 추출", () => {
-  test("커스텀 구분자를 올바르게 추출한다", () => {
+describe("validateCustomDelimiter", () => {
+  test("정상적인 커스텀 구분자 형식은 통과한다 (한 글자)", () => {
     const input = "//;\\n1;2;3";
-    const result = getCustomDelimiter(input);
+    expect(() => validateCustomDelimiter(input)).not.toThrow();
+  });
 
-    expect(result).toBe(";");
+  test("정상적인 커스텀 구분자 형식은 통과한다 (여러 글자)", () => {
+    const input = "//~~~\\n1~~~2~~~3";
+    expect(() => validateCustomDelimiter(input)).not.toThrow();
+  });
+
+  test("숫자 하나만 있어도 통과한다", () => {
+    const input = "//;\\n1";
+    expect(() => validateCustomDelimiter(input)).not.toThrow();
+  });
+
+  test("구분자 이후에 \\n(백슬래시+n) 이 없으면 에러 발생", () => {
+    const input = "//;1;2;3"; // \n 누락
+    expect(() => validateCustomDelimiter(input)).toThrow(
+      "[ERROR] 잘못된 커스텀 구분자 형식입니다."
+    );
+  });
+
+  test("구분자가 포함되지 않은 경우 에러 발생", () => {
+    const input = "//\\n1,2,3"; // delimiter 없음
+    expect(() => validateCustomDelimiter(input)).toThrow(
+      "[ERROR] 잘못된 커스텀 구분자 형식입니다."
+    );
+  });
+
+  test("숫자 외의 문자가 포함되면 에러 발생", () => {
+    const input = "//;\\n1;a;3";
+    expect(() => validateCustomDelimiter(input)).toThrow(
+      "[ERROR] 잘못된 커스텀 구분자 형식입니다."
+    );
+  });
+
+  test("숫자 사이에 구분자가 다르면 에러 발생", () => {
+    const input = "//;\\n1;2,3"; // , 혼용됨
+    expect(() => validateCustomDelimiter(input)).toThrow(
+      "[ERROR] 잘못된 커스텀 구분자 형식입니다."
+    );
+  });
+});
+
+describe("extractDelimiterAndNumbers", () => {
+  test("기본 구분자일 경우 , 와 : 를 반환한다", () => {
+    const input = "1,2:3";
+    const result = extractDelimiterAndNumbers(input);
+
+    expect(result.delimiters).toEqual([":", ","]);
+    expect(result.numbers).toBe("1,2:3");
+  });
+
+  test("커스텀 구분자를 한 글자로 추출할 수 있다", () => {
+    const input = "//;\\n1;2;3";
+    const result = extractDelimiterAndNumbers(input);
+
+    expect(result.delimiters).toEqual([";"]);
+    expect(result.numbers).toBe("1;2;3");
   });
 
   test("여러 글자로 된 구분자도 추출할 수 있다", () => {
     const input = "//~~~\\n1~~~2~~~3";
-    const result = getCustomDelimiter(input);
+    const result = extractDelimiterAndNumbers(input);
 
-    expect(result).toBe("~~~");
-  });
-});
-
-describe("계산할 숫자 배열 추출", () => {
-  test("구분자로 문자열을 나누어 배열로 반환", () => {
-    const delimiter = ",";
-    const input = "1,2,3";
-    const result = parseNumbers(delimiter, input);
-
-    expect(result).toEqual(["1", "2", "3"]);
-  });
-
-  test("여러 글자의 구분자로도 문자열을 나눌 수 있음", () => {
-    const delimiter = "***";
-    const input = "1***2***3";
-    const result = parseNumbers(delimiter, input);
-
-    expect(result).toEqual(["1", "2", "3"]);
-  });
-
-  test("구분자가 입력 문자열에 없으면 전체 문자열을 배열로 반환", () => {
-    const delimiter = ",";
-    const input = "123";
-    const result = parseNumbers(delimiter, input);
-
-    expect(result).toEqual(["123"]);
+    expect(result.delimiters).toEqual(["~~~"]);
+    expect(result.numbers).toBe("1~~~2~~~3");
   });
 });
 
