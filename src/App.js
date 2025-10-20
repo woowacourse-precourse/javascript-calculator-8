@@ -1,15 +1,22 @@
 
 import { Console } from "@woowacourse/mission-utils";
 
+import Calculator from "./Calculator.js";
+import OutputView from "./OutputView.js";
+
 class App {
+  constructor() {
+    this.calculator = new Calculator();
+  }
+
   async run() {
-    
     const inputString = await Console.readLineAsync(
       "덧셈할 문자열을 입력해 주세요.\n"
     );
+
+    const result = this.calculator.add(inputString);
     
-    // @ test
-    Console.print(`입력값: ${inputString}`);
+    OutputView.printResult(result);
   }
 }
 
