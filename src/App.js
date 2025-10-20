@@ -11,7 +11,7 @@ class App {
 
   async run() {
     const inputString = await Console.readLineAsync(
-      "µ¡¼ÀÇÒ ¹®ÀÚ¿­À» ÀÔ·ÂÇØ ÁÖ¼¼¿ä.\n"
+      "ë§ì…ˆí•  ë¬¸ìì—´ì„ ì…ë ¥í•´ ì£¼ì„¸ìš”.\n"
     );
 
     const result = this.calculator.add(inputString);
@@ -25,3 +25,4 @@ const app = new App();
 app.run();
 
 export default App;
+

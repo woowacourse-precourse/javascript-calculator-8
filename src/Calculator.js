@@ -25,7 +25,7 @@ class Calculator {
     );
 
     if (hasInvalidNumber) {
-      throw new Error("[ERROR] ÀÔ·Â°ªÀº 0 ÀÌ»óÀÇ ¼ýÀÚ¿©¾ß ÇÕ´Ï´Ù.");
+      throw new Error("[ERROR] ìž…ë ¥ê°’ì€ 0 ì´ìƒì˜ ìˆ«ìžì—¬ì•¼ í•©ë‹ˆë‹¤.");
     }
 
     return numbers.reduce((acc, current) => acc + current, 0);
