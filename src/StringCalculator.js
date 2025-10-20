@@ -60,4 +60,9 @@ export function add(input) {
   const tokens = splitTokens(body, delims);
 
   const numbers = toPositiveIntegers(tokens);
+
+  // 합산
+  return numbers.reduce((acc, n) => acc + n, 0);
+
+  r;
 }
