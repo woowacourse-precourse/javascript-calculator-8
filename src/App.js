@@ -4,7 +4,7 @@ class App {
   async run() {
     await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
 
-    let result = '';
+    let result = 1;
 
     Console.print(`결과 : ${result}`);
   }
