@@ -1,5 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import Calculator from "./Calculator.js";
+import { ERR } from "./constants/errors.js";
 
 class App {
   async run() {
@@ -13,7 +14,12 @@ class App {
       // 결과 출력
       Console.print(`결과 : ${RESULT}`);
     } catch (err) {
-      Console.print(err?.message ?? "[ERROR] 알 수 없는 오류가 발생했습니다.");
+      const msg =
+        err && typeof err.message === "string"
+          ? err.message
+          : `[ERROR] ${ERR.UNKNOWN}`;
+      Console.print(msg);
+      throw err;
     }
   }
 }
