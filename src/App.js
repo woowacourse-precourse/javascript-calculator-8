@@ -23,6 +23,7 @@ class App {
     const ERROR_INVALID_INPUT = "양의 정수만 입력할 수 있습니다.";
     const ERROR_INVALID_DEVIDER = "문자열에 공백이나 잘못된 구분자가 포함되었습니다.";
     const ERROR_DEVIDER_SYNTAX = "커스텀 구분자 형식이 올바르지 않습니다.";
+    const ERROR_DEVIDER_LENGTH = "커스텀 구분자는 공백이 아닌 한 글자여야 합니다.";
 
     // 입력이 '0'인 경우
     if (input === "") return 0;
@@ -36,7 +37,7 @@ class App {
       if (endIndex === -1) throw new Error(ERROR_DEVIDER_SYNTAX);
 
       customDevider = input.slice(2,endIndex);
-      if (customDevider.length === 0) throw new Error(ERROR_DEVIDER_SYNTAX);
+      if (customDevider.length !== 1) throw new Error(ERROR_DEVIDER_LENGTH);
       rest = input.slice(endIndex + 2);
     }
 
