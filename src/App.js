@@ -14,7 +14,11 @@ class App {
     Console.print(`[ERROR] ${error.message}`);
   }
 
+  // 문자열 덧셈 계산기
   calculator(input) {
+
+    if (input === "") return 0;
+
     return input;
   }
 
