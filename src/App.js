@@ -14,8 +14,9 @@ class App {
   }
   calculate(input){
     //3.숫자 추출
+    input = input.trim();
     //3.1 input의 값이 없거나 null이라면 0을 반환
-    if(input == "" || input.length === 0){
+    if(!input || input.trim().length === 0){
       return 0;
     }
     //2.구분자 설정
