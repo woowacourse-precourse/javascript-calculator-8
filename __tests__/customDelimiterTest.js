@@ -1,4 +1,5 @@
 import extractCustomDelimiter from "../src/customDelimiter.js";
+import { NOT_STRING_ERROR } from "../src/constants/errorMessage.js";
 
 describe("커스텀 구별자 식별 extractCustomDelimiter", () => {
   describe("정상 동작", () => {
@@ -38,6 +39,21 @@ describe("커스텀 구별자 식별 extractCustomDelimiter", () => {
       "%s 문자열(%s)은 커스텀 구분자가 아니므로 false를 반환한다.",
       (_, input) => {
         expect(extractCustomDelimiter(input)).toEqual(false);
+      }
+    );
+  });
+
+  describe("잘못된 입력 처리", () => {
+    test.each([
+      ["숫자", 123],
+      ["배열", [1, 2, 3]],
+      ["true", true],
+      ["false", false],
+      ["객체", { name: "HareuBang" }],
+    ])(
+      "문자열이 아닌 %s가 주어지면 NOT_STRING_ERROR 예외를 발생시킨다.",
+      (_, input) => {
+        expect(() => extractCustomDelimiter(input)).toThrow(NOT_STRING_ERROR);
       }
     );
   });

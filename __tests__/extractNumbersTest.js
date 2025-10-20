@@ -1,7 +1,8 @@
-import extractNumbers from "../src/extractNumber.js";
+import extractNumbers from "../src/extractNumbers.js";
 import {
   NON_NUMERIC_ERROR,
   NEGATIVE_NUMBER_ERROR,
+  NOT_STRING_ERROR,
 } from "../src/constants/errorMessage.js";
 
 describe("extractNumber", () => {
@@ -55,6 +56,21 @@ describe("extractNumber", () => {
       "%s의 %s 문자열에서 숫자를 추출하면 NEGATIVE_NUMBER_ERROR 예외를 발생시킨다.",
       (_, input) => {
         expect(() => extractNumbers(input)).toThrow(NEGATIVE_NUMBER_ERROR);
+      }
+    );
+  });
+
+  describe("잘못된 입력 처리", () => {
+    test.each([
+      ["숫자", 123],
+      ["배열", [1, 2, 3]],
+      ["true", true],
+      ["false", false],
+      ["객체", { name: "HareuBang" }],
+    ])(
+      "문자열이 아닌 %s가 주어지면 NOT_STRING_ERROR 예외를 발생시킨다.",
+      (_, input) => {
+        expect(() => extractNumbers(input)).toThrow(NOT_STRING_ERROR);
       }
     );
   });

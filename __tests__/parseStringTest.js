@@ -1,4 +1,5 @@
 import parseString from "../src/parseString.js";
+import { NOT_STRING_ERROR } from "../src/constants/errorMessage.js";
 
 describe("parseString", () => {
   describe("기본 구분자를 기준으로 문자 분리하는 경우", () => {
@@ -53,6 +54,21 @@ describe("parseString", () => {
       "%s 문자열(%s)를 커스텀 구분자를 기준으로 문자를 분리하면 %s 이다.",
       (_, input, expected) => {
         expect(parseString(input)).toEqual(expected);
+      }
+    );
+  });
+
+  describe("잘못된 입력 처리", () => {
+    test.each([
+      ["숫자", 123],
+      ["배열", [1, 2, 3]],
+      ["true", true],
+      ["false", false],
+      ["객체", { name: "HareuBang" }],
+    ])(
+      "문자열이 아닌 %s가 주어지면 NOT_STRING_ERROR 예외를 발생시킨다.",
+      (_, input) => {
+        expect(() => parseString(input)).toThrow(NOT_STRING_ERROR);
       }
     );
   });
