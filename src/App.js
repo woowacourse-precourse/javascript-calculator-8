@@ -14,7 +14,7 @@ class App {
     [...inputs].forEach((v, index) => {
       const delimeter = ',:';
 
-      if (delimeter.includes(v)) {
+      if (delimeter.includes(v) || customDelimiter === v) {
         result += prev;
         prev = 0;
         return;
