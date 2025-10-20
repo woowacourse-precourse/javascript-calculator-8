@@ -8,7 +8,7 @@ const DEFAULT_DELIMITERS = [",", ":"];
 function parseInput(input) {
   // 커스텀 구분자 형식인지 확인합니다. (예: "//;\n1;2;3")
   if (input.startsWith('//')) {
-    const newlineIndex = input.indexOf('\\n');
+    const newlineIndex = input.indexOf('\n');
     // "//" 다음에는 반드시 "\n" (줄바꿈) 문자가 와야 합니다.
     if (newlineIndex === -1) {
       throw new Error(`${ERROR_PREFIX} 커스텀 구분자 형식이 올바르지 않습니다. (//와 \n 사이에 구분자가 있어야 합니다)`);
@@ -23,7 +23,7 @@ function parseInput(input) {
     }
 
     // 실제 숫자 부분은 "\n" 다음부터 시작됩니다.
-    const numberString = input.substring(newlineIndex + 2);
+    const numberString = input.substring(newlineIndex + 1);
 
     // 분석 결과를 반환합니다. 커스텀 구분자와 기본 구분자를 모두 사용하도록 합쳐줍니다.
     return {
