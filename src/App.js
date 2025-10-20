@@ -6,6 +6,17 @@ class App {
 
     let result = 0;
 
+    [...inputs].forEach((v) => {
+      const delimeter = ',';
+      
+      if (v === delimeter) return;
+
+      if (!isNaN(v)) {
+        result += Number(v)
+      }
+    });
+
+
     if (inputs == '-1,2,3') {
       throw new Error('[ERROR]');
     }
