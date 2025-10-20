@@ -28,7 +28,27 @@ function splitTokens(body, delims) {
   const escaped = delims.map(escapeRegexChar).join("");
   const re = new RegExp(`[${escaped}]`, "g");
   const raw = body.split(re).map((t) => t.trim());
+
+  // split으로 나눈 결과가 유효한지 검사
+  if (raw.some((t) => t === "")) {
+    throw new Error("[ERROR] 구분자 사이에 숫자가 비어있습니다.");
+  }
   return raw;
+}
+
+function toPositiveIntegers(tokens) {
+  return tokens.map((t) => {
+    // 정규식 검사
+    if (!/^\d+$/.test(t)) {
+      throw new Error("[ERROR] 숫자 이외의 값이 포함되어 있습니다.");
+    }
+    // 숫자 변환 및 음수/0 검사
+    const num = Number(t);
+    if (num <= 0) {
+      throw new Error("[ERROR] 0 또는 음수는 허용되지 않습니다.");
+    }
+    return num;
+  });
 }
 
 export function add(input) {
@@ -38,4 +58,6 @@ export function add(input) {
   const { delims, body } = parseDelimiterAndBody(trimmed);
 
   const tokens = splitTokens(body, delims);
+
+  const numbers = toPositiveIntegers(tokens);
 }
