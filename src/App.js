@@ -13,6 +13,7 @@ class App {
       Console.print(`결과 : ${result}`);
     } catch (error) {
       Console.print(`[ERROR] ${error.message}`);
+      throw error;
     }
   }
 
@@ -37,7 +38,7 @@ class App {
       if (endIndex === -1) throw new Error(ERROR_DEVIDER_SYNTAX);
 
       customDevider = input.slice(2,endIndex);
-      if (customDevider.length !== 1) throw new Error(ERROR_DEVIDER_LENGTH);
+      if (customDevider.length !== 1) throw new Error(`[ERROR] ${ERROR_DEVIDER_LENGTH}`);
       rest = input.slice(endIndex + 2);
     }
 
@@ -48,17 +49,17 @@ class App {
     
     // 구분자 외 문자 발견시 에러 발생
     if (rest.replace(/[0-9,:]/g, "") !== "") {
-      throw new Error(ERROR_INVALID_DEVIDER);
+      throw new Error(`[ERROR] ${ERROR_INVALID_DEVIDER}`);
     }
 
     // 문자열 처리
-    const numbers = rest.split(DEFAULT_DEVIDER);
+    const numbers = rest.split(`[ERROR] ${DEFAULT_DEVIDER}`);
 
     const sum = numbers.reduce((acc,cur)=>{
       const num = Number(cur);
 
       if (Number.isNaN(num) || num <= 0 || !Number.isInteger(num) ) {
-        throw new Error (ERROR_INVALID_INPUT);
+        throw new Error (`[ERROR] ${ERROR_INVALID_INPUT}`);
       }
       
       return acc + num;
