@@ -12,17 +12,17 @@ class App {
     let customDelimiter = '';
 
     [...inputs].forEach((v, index) => {
+      if (!isNaN(v)) {
+        prev = Number(v) + prev * 10;
+        if (index === inputs.length - 1) result += prev;
+        return;
+      }
+
       const delimeter = ',:';
 
       if (delimeter.includes(v) || customDelimiter === v) {
         result += prev;
         prev = 0;
-        return;
-      }
-
-      if (!isNaN(v)) {
-        prev = Number(v) + prev * 10;
-        if (index === inputs.length - 1) result += prev;
         return;
       }
 
