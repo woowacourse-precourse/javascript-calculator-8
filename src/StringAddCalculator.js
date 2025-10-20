@@ -25,8 +25,10 @@ class StringAddCalculator {
             if (trimmedString === "") continue;
 
             const number = parseInt(trimmedString, 10);
-            // 8번 기능(숫자가 아닌 값 예외 처리)아직 미구현
-            if (isNaN(number)) continue;
+            // 8번 기능(에러)
+            if (isNaN(number)) {
+                throw new Error("[ERROR] 숫자만 입력할 수 있습니다.");
+            }
             //7번 기능(에러)
             if (number < 0) {
                 throw new Error("[ERROR] 음수는 입력할 수 없습니다.");
