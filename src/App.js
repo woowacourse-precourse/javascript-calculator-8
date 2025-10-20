@@ -16,12 +16,12 @@ class App {
         /* 커스텀 구분자 추가 */
         let custom = "";
         if (input.slice(0, 2) === "//" && input.slice(3, 5) === "\\n") {
-            custom = input[2];
+            custom = `|${input[2]}`;
             input = input.slice(5);
         }
 
         /* 숫자 분리 */
-        let delimiter = new RegExp(`,|:|${custom}`);
+        let delimiter = new RegExp(`,|:${custom}`);
         let number = input.split(delimiter);
         number = number.map((num) => +num);
 
