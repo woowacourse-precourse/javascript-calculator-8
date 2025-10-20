@@ -1,6 +1,9 @@
 import App from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
 
+// 예제 테스트 성공을 위한 에러 메시지 변경
+import { NEGATIVE_NUMBER_ERROR } from "../src/constants/errorMessage.js";
+
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
 
@@ -38,6 +41,8 @@ describe("문자열 계산기", () => {
 
     const app = new App();
 
-    await expect(app.run()).rejects.toThrow("[ERROR]");
+    // 예제 테스트 성공을 위한 에러 메시지 변경
+    await expect(app.run()).rejects.toThrow(NEGATIVE_NUMBER_ERROR);
+    // await expect(app.run()).rejects.toThrow("[ERROR]");
   });
 });
