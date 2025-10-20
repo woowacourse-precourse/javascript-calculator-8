@@ -126,6 +126,15 @@ describe('문자열 계산기', () => {
     });
   });
 
+  test('커스텀 구분자 사용: ["//;\\n1,a"]', async () => {
+    const inputs = ["//;\\n1,a"];
+    mockQuestions(inputs);
+    const logSpy = getLogSpy();
+    const outputs = ["결과 : 1"];
+    const app = new App();
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+
   test('예외 테스트: ["-1,2,3"]', async () => {
     const inputs = ["-1,2,3"];
     mockQuestions(inputs);
