@@ -1,14 +1,23 @@
 import { Console } from "@woowacourse/mission-utils";
-import { ERROR_MESSAGES, DEFAULT_SEPARATOR, CUSTOM_PREFIX, NEWLINE } from "./constants.js";
+import {
+  ERROR_MESSAGES,
+  DEFAULT_SEPARATOR,
+  CUSTOM_PREFIX,
+  NEWLINE,
+} from "./constants.js";
 import { validAllNumbers, validAllPositive } from "./validation.js";
 
 class App {
   async run() {
     try {
-      // 1) 입력 받기
-      const input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
+      let input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
 
-      // 2) 빈 입력이면 0
+      // 콘솔 수동 테스트에서 "\\n"을 실제 개행으로 치환
+      if (input.startsWith(CUSTOM_PREFIX) && !input.includes("\n") && input.includes("\\n")) {
+        input = input.replace("\\n", "\n");
+      }
+
+      // 빈 문자열 처리
       if (input === "") {
         Console.print("결과 : 0");
         return;
@@ -16,37 +25,45 @@ class App {
 
       let tokens = [];
 
-      // 3) 커스텀 구분자 모드: 입력이 // 으로 시작하는가?
+      // ✅ 커스텀 구분자 모드
       if (input.startsWith(CUSTOM_PREFIX)) {
         const nlIdx = input.indexOf(NEWLINE);
-        // "\n"이 없다면 형식 오류
-        if (nlIdx === -1) {
-          throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
-        }
-        const sep = input.slice(2, nlIdx);       // 예: ";"
-        const body = input.slice(nlIdx + 1);     // 예: "1;2;3"
+        if (nlIdx === -1) throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
 
-        // (선택 안전장치) 구분자가 빈 문자열이면 형식 오류로 처리
-        if (sep.length === 0) {
-          throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
+        const sep = input.slice(2, nlIdx);   // 커스텀 구분자
+        const body = input.slice(nlIdx + 1); // 본문
+        if (sep.length === 0) throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
+
+        // ✅ 혼용 금지 정책
+        const isSepComma = sep === ",";
+        const isSepColon = sep === ":";
+        const hasComma = body.includes(",");
+        const hasColon = body.includes(":");
+
+        if (isSepComma && hasColon) {
+          throw new Error(ERROR_MESSAGES.INVALID_MIXED_DELIMITER);
+        }
+        if (isSepColon && hasComma) {
+          throw new Error(ERROR_MESSAGES.INVALID_MIXED_DELIMITER);
+        }
+        if (!isSepComma && !isSepColon && (hasComma || hasColon)) {
+          throw new Error(ERROR_MESSAGES.INVALID_MIXED_DELIMITER);
         }
 
         tokens = body.split(sep).map((s) => s.trim());
-      } else {
-        // 4) 기본 구분자 모드(쉼표/콜론)
+      }
+
+      // ✅ 기본 구분자 모드
+      else {
         tokens = input.split(DEFAULT_SEPARATOR).map((s) => s.trim());
       }
 
-      // 5) 숫자 아님 검증 + 숫자 배열로 변환
+      // ✅ 숫자/양수 검증
       const numbers = validAllNumbers(tokens);
-
-      // 6) 양수 검증
       validAllPositive(numbers);
 
-      // 7) 합계 계산
+      // ✅ 합산
       const total = numbers.reduce((acc, n) => acc + n, 0);
-
-      // 8) 결과 출력
       Console.print(`결과 : ${total}`);
     } catch (e) {
       const message = e?.message ?? "";
