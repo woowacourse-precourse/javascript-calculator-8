@@ -29,6 +29,8 @@ class App {
 		// 빈 문자열에 대한 처리
 
 		const sum = numList.reduce((acc, cur) => {
+			// 빈 문자열은 0으로 처리
+			if (cur === '') return acc;
 			const num = Number(cur);
 			// 숫자가 아니거나 음수인 경우 에러 처리
 			if (isNaN(num)) {
