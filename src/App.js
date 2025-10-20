@@ -1,75 +1,36 @@
 import { Console } from "@woowacourse/mission-utils";
-import {
-  ERROR_MESSAGES,
-  DEFAULT_SEPARATOR,
-  CUSTOM_PREFIX,
-  NEWLINE,
-} from "./constants.js";
+import { ERROR_MESSAGES } from "./constants.js";
+import { parseTokens } from "./parser.js";
 import { validAllNumbers, validAllPositive } from "./validation.js";
 
 class App {
   async run() {
     try {
-      let input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
+      const input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
 
-      // 콘솔 수동 테스트에서 "\\n"을 실제 개행으로 치환
-      if (input.startsWith(CUSTOM_PREFIX) && !input.includes("\n") && input.includes("\\n")) {
-        input = input.replace("\\n", "\n");
-      }
-
-      // 빈 문자열 처리
+      // 빈 입력이면 합계 0
       if (input === "") {
         Console.print("결과 : 0");
         return;
       }
 
-      let tokens = [];
+      // 1) 토큰화 (기본/커스텀 분기 + 혼용 정책 포함)
+      const tokens = parseTokens(input);
 
-      // ✅ 커스텀 구분자 모드
-      if (input.startsWith(CUSTOM_PREFIX)) {
-        const nlIdx = input.indexOf(NEWLINE);
-        if (nlIdx === -1) throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
-
-        const sep = input.slice(2, nlIdx);   // 커스텀 구분자
-        const body = input.slice(nlIdx + 1); // 본문
-        if (sep.length === 0) throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
-
-        // ✅ 혼용 금지 정책
-        const isSepComma = sep === ",";
-        const isSepColon = sep === ":";
-        const hasComma = body.includes(",");
-        const hasColon = body.includes(":");
-
-        if (isSepComma && hasColon) {
-          throw new Error(ERROR_MESSAGES.INVALID_MIXED_DELIMITER);
-        }
-        if (isSepColon && hasComma) {
-          throw new Error(ERROR_MESSAGES.INVALID_MIXED_DELIMITER);
-        }
-        if (!isSepComma && !isSepColon && (hasComma || hasColon)) {
-          throw new Error(ERROR_MESSAGES.INVALID_MIXED_DELIMITER);
-        }
-
-        tokens = body.split(sep).map((s) => s.trim());
-      }
-
-      // ✅ 기본 구분자 모드
-      else {
-        tokens = input.split(DEFAULT_SEPARATOR).map((s) => s.trim());
-      }
-
-      // ✅ 숫자/양수 검증
+      // 2) 숫자 변환/검증 → 3) 양수 검증
       const numbers = validAllNumbers(tokens);
       validAllPositive(numbers);
 
-      // ✅ 합산
+      // 4) 합계 계산
       const total = numbers.reduce((acc, n) => acc + n, 0);
+
+      // 5) 결과 출력 (정확한 포맷)
       Console.print(`결과 : ${total}`);
     } catch (e) {
       const message = e?.message ?? "";
       if (message.startsWith("[ERROR]")) {
         Console.print(message);
-        return;
+        return; // 재던지기 금지
       }
       Console.print(ERROR_MESSAGES.UNKNOWN);
     }
