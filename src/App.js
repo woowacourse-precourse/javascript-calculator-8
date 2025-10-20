@@ -4,6 +4,14 @@ function isNumeric(value) {
   return !Number.isNaN(Number(value));
 }
 
+function isDelimeter(v, customDelimiter = '') {
+  const delimeter = ',:';
+
+  if (delimeter.includes(v) || customDelimiter === v) return true;
+
+  return false;
+}
+
 class App {
   async run() {
     try {
@@ -23,9 +31,7 @@ class App {
           return;
         }
 
-        const delimeter = ',:';
-
-        if (delimeter.includes(v) || customDelimiter === v) {
+        if (isDelimeter(v, customDelimiter)) {
           result += prev;
           prev = 0;
           return;
