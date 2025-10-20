@@ -34,7 +34,12 @@ export function add(text) {
   for (const number of numberArray) {
     if (number === "") continue;
     const num = Number(number);
-
+    if (isNaN(num)) {
+      throw new Error("[ERROR] 숫자가 아닌 값이 입력되었습니다.");
+    }
+    if (num < 0) {
+      throw new Error("[ERROR] 음수는 입력할 수 없습니다.");
+    }
     sum += num;
   }
 
