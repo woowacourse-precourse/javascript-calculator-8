@@ -1,5 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-import { chooseDelimiter, extractNumbers } from './parse.js';
+import { chooseDelimiter, extractNumbers, validateNumbers } from './parse.js';
 
 class App {
   async run() {
@@ -12,8 +12,9 @@ class App {
       MissionUtils.Console.print('0');
     } else {
       // 추출한 숫자 출력
-      const tokens = extractNumbers(input);
-      MissionUtils.Console.print(tokens.join(','));
+      const tokens = extractNumbers(input); // 추출
+      const nums = validateNumbers(tokens); // 검증
+      MissionUtils.Console.print(nums.join(','));
     }
   }
 }

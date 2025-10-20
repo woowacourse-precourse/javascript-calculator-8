@@ -45,3 +45,28 @@ export function extractNumbers(input) {
   // 커스텀 구분자
   return numbersPart.split(delimiter);
 }
+
+// 추출한 숫자 검증
+export function validateNumbers(tokens) {
+  // 토큰 배열 검사
+  if (!Array.isArray(tokens)) {
+    throw new Error('[ERROR] 내부 오류: 토큰 배열이 아닙니다.');
+  }
+
+  const nums = [];
+
+  for (const raw of tokens) {
+    const t = String(raw).trim();
+    // 빈 token 검사
+    if (t === '') {
+      throw new Error('[ERROR] 잘못된 구분자 사용으로 빈 항목이 포함되어 있습니다.');
+    }
+    // 남아있는 문자열 검사
+    if (!/^\d+$/.test(t)) {
+      throw new Error('[ERROR] 숫자가 아닌 값이 포함되어 있습니다.');
+    }
+    nums.push(Number(t));
+  }
+
+  return nums;
+}
