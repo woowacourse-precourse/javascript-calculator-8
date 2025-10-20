@@ -8,17 +8,20 @@ class App {
         "덧셈할 문자열을 입력해 주세요."
       );
 
+      let delimiters = [",", ":"];
+      let numbersStr = expression;
+
       if (expression.startsWith("//")) {
         //expression = //3;\n1:2:3
-        const [delimiter, numbersStr] = expression.split("\\n"); // [//3;, 1:2:3]
-        const customStr = delimiter.slice(2); // 3;
-        const customArr = customStr.split(""); // [3, ;]
-        const customDelimiter = customArr.pop(); // ;
-        const leadingNumbers = Number(customArr.join("")); // "3"
-        expression = numbersStr + "," + leadingNumbers;
+        const [delimiter, rest] = expression.split("\n"); // [//3;, 1:2:3]
+        const customDelimiter = delimiter.slice(2); // 3;
+        delimiters.push(customDelimiter);
+        numbersStr = rest;
       }
 
-      const numbers = expression.split(/,|:/).map((num) => {
+      const splitRegex = new RegExp(`[${delimiters.join("")}]`);
+
+      const numbers = numbersStr.split(splitRegex).map((num) => {
         const a = num.trim() === "" ? 0 : Number(num);
         if (isNaN(a)) {
           throw new Error("잘못된 값을 입력하셨습니다.");
@@ -30,7 +33,6 @@ class App {
       Console.print(result);
     } catch (error) {
       Console.print("[Error]" + error.message);
-      process.exit(1);
     }
   }
 }
