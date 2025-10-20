@@ -25,8 +25,9 @@ class App {
     const { separators, numbers } = this.#parse(text);
     const tokens = this.#split(numbers, separators);
     const validNumbers = this.#validateNumbers(tokens);
+    const sum = this.#calculateSum(validNumbers);
 
-    return 0;
+    return sum;
   }
 
   #parse(text) {
@@ -99,6 +100,16 @@ class App {
   #hasInvalidFormat(token) {
     const validNumberPattern = /^[1-9]\d*(\.\d+)?$|^0\.\d+$/;
     return !validNumberPattern.test(token);
+  }
+
+  #calculateSum(numbers) {
+    const sum = numbers.reduce((total, number) => total + number, 0);
+
+    if (!Number.isFinite(sum)) {
+      throw new Error('[ERROR] 계산 결과가 유효하지 않습니다.');
+    }
+
+    return sum;
   }
 }
 
