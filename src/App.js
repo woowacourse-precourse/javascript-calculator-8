@@ -50,10 +50,15 @@ class App {
 
         /* 숫자 분리 */
         let number = input.split(delimiter);
+
+        // 예외처리 - 숫자에 0을 입력한 경우
+        if (number.includes("0")) {
+            throw new Error("[ERROR] 양수만 입력할 수 있습니다.");
+        }
         number = number.map((num) => +num);
 
         /* 계산 및 결과 반환 */
-        let answer = number.reduce((sum, num) => (sum += num));
+        let answer = number.reduce((sum, num) => (sum += +num));
         Console.print(`결과 : ${answer}`);
     }
 }
