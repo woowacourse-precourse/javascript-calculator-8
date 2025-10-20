@@ -8,10 +8,10 @@ const DEFAULT_DELIMITERS = [",", ":"];
 function parseInput(input) {
   // 커스텀 구분자 형식인지 확인합니다. (예: "//;\n1;2;3")
   if (input.startsWith('//')) {
-    const newlineIndex = input.indexOf('\n');
+    const newlineIndex = input.indexOf('\\n');
     // "//" 다음에는 반드시 "\n" (줄바꿈) 문자가 와야 합니다.
     if (newlineIndex === -1) {
-      throw new Error(`${ERROR_PREFIX} 커스텀 구분자 형식이 올바르지 않습니다. (//와 \n 사이에 구분자가 있어야 합니다)`);
+      throw new Error(`${ERROR_PREFIX} 커스텀 구분자 형식이 올바르지 않습니다. (//와 \\n 사이에 구분자가 있어야 합니다)`);
     }
 
     // "//"와 "\n" 사이의 문자열을 커스텀 구분자로 추출합니다.
@@ -23,7 +23,7 @@ function parseInput(input) {
     }
 
     // 실제 숫자 부분은 "\n" 다음부터 시작됩니다.
-    const numberString = input.substring(newlineIndex + 1);
+    const numberString = input.substring(newlineIndex + 2);
 
     // 분석 결과를 반환합니다. 커스텀 구분자와 기본 구분자를 모두 사용하도록 합쳐줍니다.
     return {
@@ -50,7 +50,6 @@ function calculateSum(input) {
   // 정규 표현식을 사용하여 여러 구분자로 문자열을 분리합니다. 또한, '.'과 같은 특수문자를 이스케이프 처리합니다.
   const escapedDelimiters = delimiters.map(delimiter => delimiter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const splitRegex = new RegExp(escapedDelimiters.join("|"));
-  const numberTokens = numberString.split(splitRegex);
 
   // 만들어진 정규식으로 숫자 문자열을 분리하여 배열을 만듭니다.
   const numbersAsStrings = numberString.split(splitRegex);
@@ -59,8 +58,6 @@ function calculateSum(input) {
   for (const str of numbersAsStrings) {
     // "1,,2" 처럼 구분자가 연속으로 나올 경우 생기는 비어있는 항목은 건너뜁니다.
     if (str.trim() === '') continue;
-
-        if (str.trim() === '') continue;
 
     const num = Number(str);
 
