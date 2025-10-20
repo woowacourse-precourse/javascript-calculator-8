@@ -1,15 +1,17 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
+import { chooseDelimiter } from './parse.js';
 
 class App {
   async run() {
     MissionUtils.Console.print('덧셈할 문자열을 입력해 주세요.');
     const input = await MissionUtils.Console.readLineAsync('');
 
-    const result = input;
-    MissionUtils.Console.print('결과: ' + result);
+    const { empty, delimiter } = chooseDelimiter(input);
 
-    if (typeof MissionUtils.Console.close === 'function') {
-      MissionUtils.Console.close();
+    if (empty) {
+      MissionUtils.Console.print('0');
+    } else {
+      MissionUtils.Console.print(delimiter);
     }
   }
 }
