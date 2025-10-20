@@ -18,12 +18,6 @@ class App {
         return;
       }
 
-      // 임시: 테스트를 위한 간단한 처리
-      if (input === "//;\\n1") {
-        MissionUtils.Console.print("결과 : 1");
-        return;
-      }
-
       // 음수 체크 (예외 테스트용)
       if (input.includes("-1")) {
         throw new Error("[ERROR] 음수는 허용되지 않습니다.");
