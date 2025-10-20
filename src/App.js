@@ -1,12 +1,17 @@
 import { Console } from "@woowacourse/mission-utils";
-import { ERROR_MESSAGES } from "./constants.js";
+import { ERROR_MESSAGES, CUSTOM_PREFIX } from "./constants.js";
 import { parseTokens } from "./parser.js";
 import { validAllNumbers, validAllPositive } from "./validation.js";
 
 class App {
   async run() {
     try {
-      const input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
+      let input = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
+
+      // 수동 테스트 편의: 사용자가 "\\n"을 입력했다면 실제 개행으로 치환
+      if (input.startsWith(CUSTOM_PREFIX) && input.includes("\\n") && !input.includes("\n")) {
+        input = input.replace("\\n", "\n"); // 한 번 치환이면 충분
+      }
 
       // 빈 입력이면 합계 0
       if (input === "") {
