@@ -11,7 +11,7 @@ export function extractDelimiters(input) {
 
   // 문자열 앞부분에서만 반복적으로 //\n 패턴을 찾음
   while (remaining.startsWith("//")) {
-    const match = remaining.match(/^\/\/(.)\n(.*)$/s);
+    const match = remaining.match(/^\/\/(.)\\n(.*)$/s);
     if (!match) {
       throw new Error("[ERROR] 잘못된 구분자 형식입니다");
     }

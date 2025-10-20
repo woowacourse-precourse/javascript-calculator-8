@@ -2,13 +2,13 @@ import { extractDelimiters } from "../extract";
 
 describe("extractDelimiters", () => {
   test("구분자 1개 추출", () => {
-    const result = extractDelimiters("//;\n1;2;3");
+    const result = extractDelimiters("//;\\n1;2;3");
     expect(result.delimiters).toEqual([";"]);
     expect(result.body).toBe("1;2;3");
   });
 
   test("구분자 여러 개 추출", () => {
-    const result = extractDelimiters("//;\n//:\n1;2:3");
+    const result = extractDelimiters("//;\\n//:\\n1;2:3");
     expect(result.delimiters).toEqual([";", ":"]);
     expect(result.body).toBe("1;2:3");
   });
@@ -21,10 +21,10 @@ describe("extractDelimiters", () => {
 
   //구분자는 한 문자만 와야 함
   test("두 글자 이상 구분자는 오류 발생", () => {
-    expect(() => extractDelimiters("//;;\n1;2;3")).toThrow(
+    expect(() => extractDelimiters("//;;\\n1;2;3")).toThrow(
       "[ERROR] 잘못된 구분자 형식입니다"
     );
-    expect(() => extractDelimiters("//ab\n1a2b3")).toThrow(
+    expect(() => extractDelimiters("//ab\\n1a2b3")).toThrow(
       "[ERROR] 잘못된 구분자 형식입니다"
     );
   });
@@ -34,11 +34,11 @@ describe("extractDelimiters", () => {
     expect(() => extractDelimiters("//;1;2;3")).toThrow(
       "[ERROR] 잘못된 구분자 형식입니다"
     );
-    expect(() => extractDelimiters("//;\n//:1;2:3")).toThrow(
+    expect(() => extractDelimiters("//;\\n//:1;2:3")).toThrow(
       "[ERROR] 잘못된 구분자 형식입니다"
     );
     // 구분자 선언 형식 내부에 구분자 선언이 또 있는 경우
-    expect(() => extractDelimiters("//;//:\n\n1;2:3")).toThrow(
+    expect(() => extractDelimiters("//;//:\\n\\n1;2:3")).toThrow(
       "[ERROR] 잘못된 구분자 형식입니다"
     );
   });
