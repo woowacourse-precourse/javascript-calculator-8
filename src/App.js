@@ -28,14 +28,14 @@ const parse = ( input ) => {
   
   if (normalized.startsWith('//')){
 
-    const startedNumberIdx = normalized.indexOf(`\n`);
+    const startedNumberIdx = normalized.indexOf(`\\n`);
     if(startedNumberIdx === -1) { throw new ParseError('커스텀 구분자 형식이 올바르지 않습니다')}
 
     const custom = normalized.slice(2, startedNumberIdx);
     if (custom.length !== 1) throw new ParseError('커스텀 구분자는 한 글자여야 합니다.');
 
     delimiter = new RegExp(`[${escape(custom)}]`);
-    body = normalized.slice(startedNumberIdx + 1);  
+    body = normalized.slice(startedNumberIdx + 2);  
 
   } else {
     delimiter = /[,:]/;
@@ -54,7 +54,7 @@ class App {
     const input = await Console.readLineAsync()
 
     const { tokens, numbers } = parse(input[0]);
-    const validatedData = validateTokens(tokens)
+    validateTokens(tokens)
 
 
     Console.print(`입력값 확인 : ${validatedData}`)
