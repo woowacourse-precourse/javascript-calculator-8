@@ -7,6 +7,12 @@ class App {
             "덧셈할 문자열을 입력해 주세요.\n"
         );
 
+        /* 예외처리 1 - 빈 문자열을 입력한 경우 */
+        if (input === "") {
+            Console.print("결과 : 0");
+            return;
+        }
+
         /* 커스텀 구분자 추가 */
         let custom = "";
         if (input.slice(0, 2) === "//" && input.slice(3, 5) === "\\n") {
