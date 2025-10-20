@@ -5,14 +5,20 @@ class App {
     const inputs = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
 
     let result = 0;
+    let prev = 0;
 
-    [...inputs].forEach((v) => {
+    [...inputs].forEach((v, index) => {
       const delimeter = ',:';
 
-      if (delimeter.includes(v)) return;
+      if (delimeter.includes(v)) {
+        result += prev;
+        prev = 0;
+        return;
+      }
 
       if (!isNaN(v)) {
-        result += Number(v)
+        prev = Number(v) + prev * 10;
+        if (index === inputs.length - 1) result += prev;
       } else {
         throw new Error('[ERROR]');
       }
