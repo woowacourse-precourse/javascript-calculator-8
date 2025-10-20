@@ -29,7 +29,14 @@ class App {
     const delimitersRegExp = new RegExp(`[${defaultDelimiters.join('')}]`);
     const numberExtraction = numberString.split(defaultDelimitersRegExp);
 
-    return 0;
+    //4.덧셈 계산
+    const numberList = numberExtraction.map(Number);
+    let sum = 0;
+    for(let i = 0; i < numberList.length;i++){
+      sum += numberList[i];
+    }
+    return sum;
   }
+  
 }
 export default App;
