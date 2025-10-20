@@ -7,8 +7,8 @@ class App {
       const result = this.add(input);
       Console.print(`결과 : ${result}`);
     } catch (error) {
-      const message = error?.message ?? '[ERROR] 알 수 없는 오류가 발생했습니다.';
-      Console.print(message);
+      Console.print(error.message);
+      throw error;
     }
   }
 
@@ -17,7 +17,9 @@ class App {
       return 0;
     }
 
-    const text = String(input).replace(/\s+/g, '');
+    let text = String(input).replace(/\s+/g, '');
+    text = text.replace(/\\n/g, '\n');
+
     if (text === '') {
       return 0;
     }
@@ -26,9 +28,8 @@ class App {
     this.#validateSeparators(numbers, separators);
     const tokens = this.#split(numbers, separators);
     const validNumbers = this.#validateNumbers(tokens);
-    const sum = this.#calculateSum(validNumbers);
 
-    return sum;
+    return this.#calculateSum(validNumbers);
   }
 
   #parse(text) {
