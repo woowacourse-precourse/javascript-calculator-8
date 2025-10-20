@@ -10,7 +10,7 @@ class App {
     const info = chooseDelimiter(input);
     if (info.empty) {
       // 빈 문자열이면 0 출력
-      MissionUtils.Console.print('0');
+      MissionUtils.Console.print('결과 : 0');
     } else {
       // 추출한 숫자 출력
       const tokens = extractNumbers(input); // 추출
