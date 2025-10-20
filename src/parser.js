@@ -19,6 +19,8 @@ export function parseTokens(input) {
     if (sep.length === 0) {
       throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
     }
+
+    // 커스텀 모드에서는 "오직 sep만" 허용
     // 기본 구분자 후보(, :) 중에서 sep가 아닌 문자가 body에 있으면 에러
     const forbiddenDefaults = [",", ":"].filter((d) => d !== sep);
     if (forbiddenDefaults.some((d) => body.includes(d))) {

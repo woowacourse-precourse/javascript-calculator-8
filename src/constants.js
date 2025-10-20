@@ -8,9 +8,9 @@ export const ERROR_MESSAGES = {
     UNKNOWN: "[ERROR] 알 수 없는 에러가 발생했습니다.",
 };
 
-// 기본 구분자(쉼표, 콜론)에 대한 정규식
+// 기본 구분자(쉼표, 콜론)
 export const DEFAULT_SEPARATOR = /,|:/;
 
-// 이후 커스텀 구분자 포맷 파싱에 사용할 키워드
+// 이후 커스텀 구분자 포맷 파싱에 사용
 export const CUSTOM_PREFIX = "//";
 export const NEWLINE = "\n";
