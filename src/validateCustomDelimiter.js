@@ -5,7 +5,7 @@ function validateCustomDelimiter(chars) {
   for (const char of chars) {
     if (validDelimiters.includes(char)) continue;
 
-    if (/^\/\/.\|n$/.test(char)) {
+    if (/^\/\/.\\n$/.test(char)) {
       validDelimiters.push(char[2]);
       continue;
     }

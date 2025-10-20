@@ -7,7 +7,11 @@ describe("validateCustomDelimiter", () => {
   });
 
   test("커스텀 구분자 지정 후 사용 시 true", () => {
-    const isValidCustomDelimiter = validateCustomDelimiter(["//;|n", ";", ":"]);
+    const isValidCustomDelimiter = validateCustomDelimiter([
+      "//;\\n",
+      ";",
+      ":",
+    ]);
     expect(isValidCustomDelimiter).toBe(true);
   });
 
@@ -17,12 +21,16 @@ describe("validateCustomDelimiter", () => {
   });
 
   test("커스텀 구분자 지정 형식이 잘못될 경우 false", () => {
-    const isValidCustomDelimiter = validateCustomDelimiter(["/;|n", ";", ":"]);
+    const isValidCustomDelimiter = validateCustomDelimiter(["/;\\n", ";", ":"]);
     expect(isValidCustomDelimiter).toBe(false);
   });
 
   test("커스텀 구분자 지정 전에 사용할 경우 fasle", () => {
-    const isValidCustomDelimiter = validateCustomDelimiter([";", "//;|n", ":"]);
+    const isValidCustomDelimiter = validateCustomDelimiter([
+      ";",
+      "//;\\n",
+      ":",
+    ]);
     expect(isValidCustomDelimiter).toBe(false);
   });
 });
