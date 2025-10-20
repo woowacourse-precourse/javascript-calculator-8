@@ -8,7 +8,7 @@ export function parse(input) {
     let targetInput = input;
     
     if (input.startsWith("//")) {
-        const [_, customSeperator, mainInput] = input.match(/^\/\/(.+)\n(.*)$/) || [];
+        const [_, customSeperator, mainInput] = input.match(/^\/\/(.+)(?:\\n|\n)(.*)$/) || [];
         
         if (!customSeperator) throw new Error("[ERROR] 커스텀 구분자 등록 형식에 맞지 않습니다.");
         
