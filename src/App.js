@@ -5,15 +5,15 @@ class App {
   async run() {
     try {
       // 입력 받기
-      const input = await Console.readLineAsync(
+      const INPUT = await Console.readLineAsync(
         "덧셈할 문자열을 입력해 주세요."
       );
       // 계산 처리
-      const sum = Calculator.add(input);
+      const RESULT = Calculator.add(INPUT);
       // 결과 출력
-      Console.print(`결과: ${sum}`);
+      Console.print(`결과 : ${RESULT}`);
     } catch (err) {
-      console.print(err?.message ?? "[ERROR] 알 수 없는 오류가 발생했습니다.");
+      Console.print(err?.message ?? "[ERROR] 알 수 없는 오류가 발생했습니다.");
     }
   }
 }
