@@ -4,10 +4,10 @@ function isNumeric(value) {
   return !Number.isNaN(Number(value));
 }
 
-function isDelimeter(v, customDelimiter = '') {
+function isDelimeter(v) {
   const delimeter = ',:';
 
-  if (delimeter.includes(v) || customDelimiter === v) return true;
+  if (delimeter.includes(v)) return true;
 
   return false;
 }
@@ -22,7 +22,6 @@ class App {
 
       let customDelimiterBuffer = '';
       let isCustomPossibility = false;
-      let customDelimiter = '';
 
       [...inputs].forEach((v, index) => {
         if (isNumeric(v)) {
@@ -31,7 +30,7 @@ class App {
           return;
         }
 
-        if (isDelimeter(v, customDelimiter)) {
+        if (isDelimeter(v)) {
           result += prev;
           prev = 0;
           return;
@@ -54,9 +53,11 @@ class App {
         }
 
         if (customDelimiterBuffer === lineFeed) {
-          customDelimiter = v;
           isCustomPossibility = false;
           customDelimiterBuffer = '';
+
+          result += prev;
+          prev = 0;
         }
       });
 
