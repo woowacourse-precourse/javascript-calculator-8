@@ -33,3 +33,25 @@ describe("splitBySeparatrors", () => {
     expect(() => splitBySeparatrors()).toThrow("[ERROR] 입력이 없습니다");
   });
 });
+
+describe("splitBySeparatrors with custom separators", () => {
+  test("기본 구분자와 커스텀 구분자 혼합 사용", () => {
+    expect(splitBySeparatrors("1,2;3:4|5", [",", ";", ":", "|"])).toEqual([
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+    ]);
+  });
+
+  test("기본 구분자와 중복된 커스텀 구분자 혼합 사용", () => {
+    expect(splitBySeparatrors("1,2:3:4|5", [",", ":", ":", "|"])).toEqual([
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+    ]);
+  });
+});
