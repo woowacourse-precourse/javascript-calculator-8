@@ -14,6 +14,11 @@ class Calculator {
     const headerRegex = new RegExp(/^\/\/(.)\\n/);
     const header = userInput.match(headerRegex);
     if (header) {
+      if (/[0-9]/.test(header[1])) {
+        throw new Error(
+          "잘못된 커스텀 구분자 형식입니다. - 커스텀 구분자는 숫자가 될 수 없습니다."
+        );
+      }
       this.customSeparator = header[1];
       const headerlessInput = userInput.substring(5);
       return headerlessInput;
