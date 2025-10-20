@@ -2,53 +2,57 @@ import { Console } from '@woowacourse/mission-utils';
 
 class App {
   async run() {
-    const inputs = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
+    try {
+      const inputs = await Console.readLineAsync('덧셈할 문자열을 입력해 주세요.\n');
 
-    let result = 0;
-    let prev = 0;
+      let result = 0;
+      let prev = 0;
 
-    let customDelimiterBuffer = '';
-    let isCustomPossibility = false;
-    let customDelimiter = '';
+      let customDelimiterBuffer = '';
+      let isCustomPossibility = false;
+      let customDelimiter = '';
 
-    [...inputs].forEach((v, index) => {
-      if (!isNaN(v)) {
-        prev = Number(v) + prev * 10;
-        if (index === inputs.length - 1) result += prev;
-        return;
-      }
+      [...inputs].forEach((v, index) => {
+        if (!isNaN(v)) {
+          prev = Number(v) + prev * 10;
+          if (index === inputs.length - 1) result += prev;
+          return;
+        }
 
-      const delimeter = ',:';
+        const delimeter = ',:';
 
-      if (delimeter.includes(v) || customDelimiter === v) {
-        result += prev;
-        prev = 0;
-        return;
-      }
+        if (delimeter.includes(v) || customDelimiter === v) {
+          result += prev;
+          prev = 0;
+          return;
+        }
 
-      const forwardSlashs = '//'; // prefix
-      const lineFeed = '\\n'; // suffix
-      const customDelimiterMarker = forwardSlashs + lineFeed;
+        const forwardSlashs = '//'; // prefix
+        const lineFeed = '\\n'; // suffix
+        const customDelimiterMarker = forwardSlashs + lineFeed;
 
-      if (!customDelimiterMarker.includes(v)) {
-        if (!isCustomPossibility) throw Error('[ERROR]');
-        return;
-      }
+        if (!customDelimiterMarker.includes(v)) {
+          if (!isCustomPossibility) throw Error();
+          return;
+        }
 
-      customDelimiterBuffer += v;
+        customDelimiterBuffer += v;
 
-      if (customDelimiterBuffer === forwardSlashs) {
-        isCustomPossibility = true;
-        customDelimiterBuffer = '';
-      }
+        if (customDelimiterBuffer === forwardSlashs) {
+          isCustomPossibility = true;
+          customDelimiterBuffer = '';
+        }
 
-      if (customDelimiterBuffer === lineFeed) {
-        customDelimiter = v;
-        customDelimiterBuffer = '';
-      }
-    });
+        if (customDelimiterBuffer === lineFeed) {
+          customDelimiter = v;
+          customDelimiterBuffer = '';
+        }
+      });
 
-    Console.print(`결과 : ${result}`);
+      Console.print(`결과 : ${result}`);
+    } catch (e) {
+      throw Error('[ERROR]');
+    }
   }
 }
 
