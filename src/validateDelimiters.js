@@ -1,12 +1,12 @@
-function validateDelimiters(chars) {
+function validateDelimiters(delimiterTokens) {
   const validDelimiters = [",", ":"];
   let isValidDelimiter = true;
 
-  for (const char of chars) {
-    if (validDelimiters.includes(char)) continue;
+  for (const token of delimiterTokens) {
+    if (validDelimiters.includes(token)) continue;
 
-    if (/^\/\/.\\n$/.test(char)) {
-      validDelimiters.push(char[2]);
+    if (/^\/\/.\\n$/.test(token)) {
+      validDelimiters.push(token[2]);
       continue;
     }
 

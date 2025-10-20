@@ -1,8 +1,8 @@
-function addNumbers(numbers) {
+function addNumbers(numberTokens) {
   let sum = 0;
 
-  numbers.forEach((num) => {
-    sum += Number(num);
+  numberTokens.forEach((token) => {
+    sum += Number(token);
   });
 
   return sum;
