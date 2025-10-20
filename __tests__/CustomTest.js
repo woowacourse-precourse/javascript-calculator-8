@@ -98,4 +98,19 @@ describe('문자열 계산기', () => {
 
     await expect(app.run()).rejects.toThrow("[ERROR]");
   });
+
+  test('커스텀 구분자 사용: ["//;\\n1"]', async () => {
+    const inputs = ["//;\\n1"];
+    mockQuestions(inputs);
+
+    const logSpy = getLogSpy();
+    const outputs = ["결과 : 1"];
+
+    const app = new App();
+    await app.run();
+
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
 });
