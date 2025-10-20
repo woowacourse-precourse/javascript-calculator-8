@@ -1,6 +1,6 @@
 import extractCustomDelimiter from "../src/customDelimiter.js";
 
-describe("extractCustomDelimiter", () => {
+describe("커스텀 구별자 식별 extractCustomDelimiter", () => {
   describe("정상 동작", () => {
     test.each([
       ["기본 구분자가 ,(쉼표)가 포함된", "//,\\n1,2,3", ",", "1,2,3"],
