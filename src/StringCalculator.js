@@ -1,5 +1,9 @@
 const DEFAULT_DELIMS = [",", ":"];
 
+function escapeRegexChar(ch) {
+  return ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function parseDelimiterAndBody(input) {
   if (input.startsWith("//")) {
     const idx = input.indexOf("\n");
@@ -19,9 +23,19 @@ function parseDelimiterAndBody(input) {
   return { delims: DEFAULT_DELIMS, body: input };
 }
 
+function splitTokens(body, delims) {
+  if (body === "") return [];
+  const escaped = delims.map(escapeRegexChar).join("");
+  const re = new RegExp(`[${escaped}]`, "g");
+  const raw = body.split(re).map((t) => t.trim());
+  return raw;
+}
+
 export function add(input) {
   const trimmed = (input ?? "").trim();
   if (trimmed === "") return 0;
 
   const { delims, body } = parseDelimiterAndBody(trimmed);
+
+  const tokens = splitTokens(body, delims);
 }
