@@ -47,6 +47,45 @@ class Calculator {
     }
     return input;
   }
+
+  splitBySeparators(input) {
+    if (input === "") {
+      return [];
+    }
+
+    const splitRegex = new RegExp(`[${this.basicSeparators}]`);
+    return this.customSeparator
+      ? input.split(this.customSeparator)
+      : input.split(splitRegex);
+  }
+
+  splitBySeparators(input) {
+    if (input === "") {
+      return [];
+    }
+
+    const splitRegex = new RegExp(`[${this.basicSeparators}]`);
+    return this.customSeparator
+      ? input.split(this.customSeparator)
+      : input.split(splitRegex);
+  }
+
+  validateArray(arr) {
+    if (arr.length === 0) {
+      return;
+    }
+
+    if (arr.some((element) => element === "")) {
+      throw new Error("잘못된 입력 형식입니다. - 구분자 사이에 숫자가 없음");
+    }
+
+    const intRegex = /^\d+$/;
+    for (const element of arr) {
+      if (!intRegex.test(element)) {
+        throw new Error("잘못된 입력 형식입니다. - 숫자 이외의 문자가 포함됨");
+      }
+    }
+  }
 }
 
 class App {
