@@ -26,7 +26,26 @@ class Parser {
 
   // 다중 구분자 여부 확인
   hasMultipleDelimiters(input) {
-    return input.includes('[') && input.includes(']');
+    // 대괄호 형식: //[;][%] 또는 //[(공백)$]
+    if (input.includes('[') && input.includes(']')) {
+      return true;
+    }
+    
+    // 공백이 포함된 구분자 형식: //(공백)$ (공백이 포함된 경우)
+    const delimiterPart = input.split('\n')[0];
+    if (delimiterPart && delimiterPart.startsWith('//')) {
+      const customDelimiter = delimiterPart.substring(2);
+      // 공백이 섞인 경우 → 다중으로 간주(세부 처리는 extractDelimiters에서 에러/허용 분기)
+      if (customDelimiter.includes(' ')) {
+        return true;
+      }
+      // 공백은 없지만 다문자라면(예: "#$%") 각 문자를 개별 구분자로 처리하기 위해 다중으로 간주
+      if (customDelimiter.length > 1) {
+        return true;
+      }
+    }
+    
+    return false;
   }
 
   // 타입별 파싱 실행
@@ -111,7 +130,28 @@ class Parser {
     }
 
     if (delimiters.length === 0) {
-      throw new Error('[ERROR] 다중 구분자가 지정되지 않았습니다.');
+      const customDelimiter = delimiterPart.substring(2);
+      
+      // 공백이 포함된 비대괄호 형식 처리 규칙
+      // - 공백이 섞여 있고, 공백 기준으로 2개 이상 토큰이면 애매하므로 대괄호 형식을 강제
+      //   예: "//$ % ^"  -> 에러: //[ ][%][^] 사용 권장
+      // - 전부 공백으로만 구성된 경우는 그 전체 공백을 하나의 구분자로 허용
+      // - 단일 토큰이지만 선/후행 공백이 있는 경우는 그 공백을 포함한 전체를 하나의 구분자로 허용
+      if (customDelimiter.includes(' ')) {
+        const tokens = customDelimiter.split(/\s+/).filter(Boolean);
+        const trimmed = customDelimiter.trim();
+        const isAllSpaces = trimmed.length === 0;
+        if (tokens.length > 1) {
+          throw new Error('[ERROR] 공백이 섞인 커스텀 구분자는 대괄호 형식으로 명시하세요. 예: //[ ][%][^]');
+        }
+        if (isAllSpaces) {
+          return [customDelimiter];
+        }
+        return [customDelimiter];
+      }
+      
+      // 공백이 없는 경우: 각 문자를 개별 구분자로 처리
+      return customDelimiter.split('');
     }
 
     return delimiters;
@@ -128,7 +168,15 @@ class Parser {
 
   // 숫자 파싱 공통 로직
   parseNumbers(numbersPart, delimiter) {
-    const numbers = numbersPart.split(delimiter).map(str => str.trim());
+    let numbers;
+    
+    // 정규식 객체인 경우와 문자열인 경우를 구분
+    if (delimiter instanceof RegExp) {
+      numbers = numbersPart.split(delimiter).map(str => str.trim());
+    } else {
+      numbers = numbersPart.split(delimiter).map(str => str.trim());
+    }
+    
     return numbers
       .filter(str => str !== '')
       .map(str => parseInt(str, 10));

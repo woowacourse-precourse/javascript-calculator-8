@@ -83,9 +83,11 @@ class Validator {
   // 구분자 형식 검증
   validateDelimiterFormat(input) {
     let normalizedInput = input;
-    if (input.includes('\\n')) {
-      normalizedInput = input.replace(/\\n/g, '\n');
-    }
+    
+         // 줄바꿈은 오직 "\\n" 이스케이프만 허용
+         if (input.includes('\\n')) {
+           normalizedInput = input.replace(/\\n/g, '\n');
+         }
     
     const parts = normalizedInput.split('\n');
     if (parts.length !== 2) {
