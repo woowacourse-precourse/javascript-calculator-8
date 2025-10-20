@@ -1,24 +1,22 @@
 export class Calculator {
+  #defaultSeparator;
+  #customSeparatorConfig;
+
   constructor(defaultSeparator, customSeparatorConfig) {
-    this.defaultSeparator = defaultSeparator;
-    this.customSeparatorConfig = customSeparatorConfig;
+    this.#defaultSeparator = defaultSeparator;
+    this.#customSeparatorConfig = customSeparatorConfig;
   }
 
   /**
-   * 입력받은 문자열에서 구분자와 숫자 문자열을 추출합니다.
+   * 커스텀 구분자로부터 숫자 문자열 부분만 추출합니다.
    * @param {string} input
-   * @returns { { separator: string[], numberInput: string } }
+   * @returns {string}
    */
-  parseInput(input) {
-    if (this.hasCustomSeparator(input)) {
-      const separator = this.extractCustomSeparator(input);
-      const numberInput = input.substring(
-        input.indexOf(this.customSeparatorConfig.END) +
-          this.customSeparatorConfig.END.length
-      );
-      return { separator, numberInput };
-    }
-    return { separator: this.defaultSeparator, numberInput: input };
+  #extractNumberInput(input) {
+    return input.substring(
+      input.indexOf(this.#customSeparatorConfig.END) +
+        this.#customSeparatorConfig.END.length
+    );
   }
 
   /**
@@ -26,10 +24,10 @@ export class Calculator {
    * @param {string} input 입력 문자열
    * @returns {boolean}
    */
-  hasCustomSeparator(input) {
+  #hasCustomSeparator(input) {
     return (
-      input.startsWith(this.customSeparatorConfig.START) &&
-      input.includes(this.customSeparatorConfig.END)
+      input.startsWith(this.#customSeparatorConfig.START) &&
+      input.includes(this.#customSeparatorConfig.END)
     );
   }
 
@@ -38,10 +36,10 @@ export class Calculator {
    * @param {string} input 입력 문자열
    * @returns {string}
    */
-  extractCustomSeparator(input) {
+  #extractCustomSeparator(input) {
     return input.substring(
-      this.customSeparatorConfig.START.length,
-      input.indexOf(this.customSeparatorConfig.END)
+      this.#customSeparatorConfig.START.length,
+      input.indexOf(this.#customSeparatorConfig.END)
     );
   }
 
@@ -51,7 +49,7 @@ export class Calculator {
    * @param {string[] | string} separator 구분자 배열
    * @returns {string[]}
    */
-  splitBySeparator(numberInput, separator) {
+  static #splitBySeparator(numberInput, separator) {
     const escapedSeparators = Array.isArray(separator)
       ? separator
           .map((sep) => sep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
@@ -67,7 +65,7 @@ export class Calculator {
    * @param {string} number
    * @returns {number}
    */
-  toPositiveNumber(number) {
+  static #toPositiveNumber(number) {
     const num = Number(number);
     if (isNaN(num)) {
       throw new Error(`숫자가 아닌 값이 있어요: ${number}`);
@@ -82,9 +80,8 @@ export class Calculator {
   /**
    * 숫자 배열의 합을 계산합니다.
    * @param {number[]} numbers 숫자 배열
-   * @returns {number}
    */
-  sum(numbers) {
+  static #calculateSum(numbers) {
     if (numbers.length === 0) {
       return 0;
     }
@@ -97,7 +94,7 @@ export class Calculator {
    * @param {string} input 입력 문자열
    * @throws {Error} 유효하지 않은 입력값인 경우
    */
-  validateInput(input) {
+  static #validateInput(input) {
     if (typeof input !== "string") {
       throw new Error("입력값은 문자열이어야 합니다.");
     }
@@ -113,18 +110,27 @@ export class Calculator {
    * @returns {number} 계산 결과
    */
   calculate(input) {
-    this.validateInput(input);
+    Calculator.#validateInput(input);
 
-    const { separator, numberInput } = this.parseInput(input.trim());
+    let separator;
+    let numberInput;
+
+    if (this.#hasCustomSeparator(input)) {
+      separator = this.#extractCustomSeparator(input);
+      numberInput = this.#extractNumberInput(input);
+    } else {
+      separator = this.#defaultSeparator;
+      numberInput = input;
+    }
 
     if (numberInput.trim().length === 0) {
       return 0;
     }
 
-    const numbers = this.splitBySeparator(numberInput, separator).map((num) =>
-      this.toPositiveNumber(num)
+    const numbers = Calculator.#splitBySeparator(numberInput, separator).map(
+      (num) => Calculator.#toPositiveNumber(num)
     );
 
-    return this.sum(numbers);
+    return Calculator.#calculateSum(numbers);
   }
 }
