@@ -2,9 +2,16 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 import Parser from "./Parser.js";
 import Calculator from "./Calculator.js";
 import Validator from "./Validator.js";
+import { config, validateConfig, printConfig, isDevelopment, shouldLog } from "./config/env.js";
 
 class App {
   constructor() {
+    // 환경 설정 검증
+    validateConfig();
+    
+    // 개발 모드에서 설정 정보 출력
+    printConfig();
+    
     this.parser = new Parser();
     this.calculator = new Calculator();
     this.validator = new Validator();
@@ -31,8 +38,18 @@ class App {
       // 입력 파싱
       const numbers = this.parser.parse(input);
       
+      // 디버그 로깅
+      if (shouldLog('debug') && isDevelopment()) {
+        console.log(`🔍 Debug: Parsed numbers: [${numbers.join(', ')}]`);
+      }
+      
       // 숫자 유효성 검증
       this.calculator.validateNumbers(numbers);
+      
+      // 최대값 체크
+      if (numbers.some(num => num > config.calculator.maxNumber)) {
+        throw new Error(`[ERROR] 숫자는 ${config.calculator.maxNumber} 이하여야 합니다.`);
+      }
       
       // 숫자 합산
       const result = this.calculator.sum(numbers);
@@ -40,6 +57,11 @@ class App {
       // 결과 출력
       const formattedResult = this.calculator.formatResult(result);
       MissionUtils.Console.print(formattedResult);
+      
+      // 성공 로깅
+      if (shouldLog('info')) {
+        console.log(`✅ Calculation completed: ${formattedResult}`);
+      }
       
     } catch (error) {
       console.error(error.message);
