@@ -20,13 +20,10 @@ export function parseTokens(input) {
       throw new Error(ERROR_MESSAGES.INVALID_CUSTOM);
     }
 
-    // sep이 기본 구분자(, 또는 :)면 혼용으로 보지 않고 ,|: 모두 허용
-    if (sep === "," || sep === ":") {
-      return body.split(DEFAULT_SEPARATOR).map((s) => s.trim());
-    }
-
-    // sep이 기본 구분자가 아니면 본문에 , 또는 : 가 섞이면 에러
-    if (body.includes(",") || body.includes(":")) {
+    // ✅ 정책: 커스텀 모드에서는 "오직 sep만" 허용 (명시적 규칙 우선)
+    // 기본 구분자 후보(, :) 중에서 sep가 아닌 문자가 body에 있으면 에러
+    const forbiddenDefaults = [",", ":"].filter((d) => d !== sep);
+    if (forbiddenDefaults.some((d) => body.includes(d))) {
       throw new Error(ERROR_MESSAGES.INVALID_MIXED_DELIMITER);
     }
 
