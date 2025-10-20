@@ -33,7 +33,7 @@ describe("문자열 계산기", () => {
   });
 
   test("커스텀 구분자 사용", async () => {
-    const inputs = ["//;\\n1"];
+    const inputs = ["//;\n1"];
     mockQuestions(inputs);
 
     const logSpy = getLogSpy();
@@ -120,6 +120,15 @@ describe("문자열 계산기", () => {
     outputs.forEach((output) => {
       expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
     });
+  });
+
+  test("커스텀 구분자 등록 형식 불일치", async () => {
+    const inputs = ["//((\\n1*2,3"];
+    mockQuestions(inputs);
+    
+    const app = new App();
+    
+    await expect(app.run()).rejects.toThrow("[ERROR] 커스텀 구분자 등록 형식에 맞지 않습니다.");
   });
 
   test("사용할 수 없는 구분자 사용 1", async () => {
