@@ -1,0 +1,33 @@
+test("문자열 계산기", () => {});
+
+import App from "../src/App.js";
+import { MissionUtils } from "@woowacourse/mission-utils";
+
+const mockQuestions = (inputs) => {
+  MissionUtils.Console.readLineAsync = jest.fn();
+
+  MissionUtils.Console.readLineAsync.mockImplementation(() => {
+    const input = inputs.shift();
+    return Promise.resolve(input);
+  });
+};
+
+const getLogSpy = () => {
+  const logSpy = jest.spyOn(MissionUtils.Console, "print");
+  logSpy.mockClear();
+  return logSpy;
+};
+
+describe('문자열 계산기', () => {
+  test('문자열을 입력하지 않으면 0 으로 나온다: [""]', async () => {
+    const inputs = [""];
+    mockQuestions(inputs);
+    const logSpy = getLogSpy();
+    const outputs = ['결과 : 0'];
+    const app = new App();
+    await app.run();
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
+});
