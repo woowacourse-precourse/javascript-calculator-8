@@ -35,6 +35,10 @@ class App {
     }
 
     const numbers = tokens.map(Number);
+
+    const result = numbers.reduce((acc, cur) => acc + cur, 0);
+
+    MissionUtils.Console.print(`결과 : ${result}`);
   }
 }
 
