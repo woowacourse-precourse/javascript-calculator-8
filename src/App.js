@@ -5,6 +5,27 @@ class Calculator {
     this.basicSeparators = ",:";
     this.customSeparator = null;
   }
+
+  validateHeader(userInput) {
+    if (userInput == null || userInput === "") {
+      return "";
+    }
+
+    const headerRegex = new RegExp(/^\/\/(.)\\n/);
+    const header = userInput.match(headerRegex);
+    if (header) {
+      this.customSeparator = header[1];
+      const headerlessInput = userInput.substring(5);
+      return headerlessInput;
+    }
+
+    if (userInput.startsWith("//")) {
+      throw new Error(
+        "잘못된 커스텀 구분자 형식입니다. - 커스텀 구분자 입력 형식은 '//<구분자>\\n'입니다."
+      );
+    }
+    return userInput;
+  }
 }
 
 class App {
@@ -12,10 +33,17 @@ class App {
     this.calculator = new Calculator();
   }
   async run() {
-    const userInput = await Console.readLineAsync(
-      "덧셈할 문자열을 입력해 주세요. \n"
-    );
-    Console.print(`입력값: ${userInput}`);
+    try {
+      const userInput = await Console.readLineAsync(
+        "덧셈할 문자열을 입력해 주세요. \n"
+      );
+
+      const result = this.calculator.validateHeader(userInput);
+      Console.print(`검증 결과: ${result}`);
+    } catch (err) {
+      const errorMessage = `[ERROR] ${err.message}`;
+      throw new Error(errorMessage);
+    }
   }
 }
 
