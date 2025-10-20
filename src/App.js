@@ -32,7 +32,7 @@ class App {
 
     //3.2 defaultDelimiters의 구분자에 따라 split을 사용하여 값을 쪼갠다.
     const delimitersRegExp = new RegExp(`[${defaultDelimiters.join('')}]`);
-    const numberExtraction = numberString.split(defaultDelimitersRegExp);
+    const numberExtraction = numberString.split(delimitersRegExp);
 
     //4.덧셈 계산
     const numberList = numberExtraction.map(Number);
