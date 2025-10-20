@@ -1,6 +1,10 @@
 import { Console } from "@woowacourse/mission-utils";
 // 다음 라이브러리(객체) 안에서 Console 속성만 가져옴을 의미
 
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 class App {
   async run() {
     try {
@@ -12,14 +16,19 @@ class App {
       let numbersStr = expression;
 
       if (expression.startsWith("//")) {
-        //expression = //3;\n1:2:3
-        const [delimiter, rest] = expression.split("\n"); // [//3;, 1:2:3]
-        const customDelimiter = delimiter.slice(2); // 3;
+        const delimiterParts = expression.split("\\n");
+        if (delimiterParts.length !== 2) {
+          throw new Error("올바른 포맷이 아닙니다.");
+        }
+        const [delimiter, rest] = delimiterParts;
+        const customDelimiter = delimiter.slice(2);
         delimiters.push(customDelimiter);
         numbersStr = rest;
       }
 
-      const splitRegex = new RegExp(`[${delimiters.join("")}]`);
+      const splitRegex = new RegExp(
+        delimiters.map((d) => escapeRegExp(d)).join("|")
+      );
 
       const numbers = numbersStr.split(splitRegex).map((num) => {
         const a = num.trim() === "" ? 0 : Number(num);
@@ -30,9 +39,10 @@ class App {
       });
 
       const result = numbers.reduce((acc, cur) => acc + cur, 0);
-      Console.print(result);
+      Console.print(`결과 : ${result}`);
     } catch (error) {
       Console.print("[Error]" + error.message);
+      throw error;
     }
   }
 }
