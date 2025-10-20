@@ -17,6 +17,26 @@ const getLogSpy = () => {
 };
 
 describe("문자열 계산기", () => {
+  test.each([
+    { input: "", expected: "결과 : 0" },
+    { input: "1,2", expected: "결과 : 3" },
+    { input: "1,2,3", expected: "결과 : 6" },
+    { input: "1,2:3", expected: "결과 : 6" },
+  ])("기본 구분자 '$input' 사용", async ({ input, expected }) => {
+    const inputs = [input];
+    mockQuestions(inputs);
+
+    const logSpy = getLogSpy();
+    const outputs = [expected];
+
+    const app = new App();
+    await app.run();
+
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
+
   test("커스텀 구분자 사용", async () => {
     const inputs = ["//;\\n1"];
     mockQuestions(inputs);
