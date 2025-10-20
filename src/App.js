@@ -19,9 +19,17 @@ class App {
             custom = `|${input[2]}`;
             input = input.slice(5);
         }
+        let delimiter = new RegExp(`,|:${custom}`);
+
+        /* 예외처리 2 - 지정된 구분자 외에 다른 문자가 포함된 경우 */
+        let pattern = new RegExp(`\\d,|:${custom}`);
+        if (!pattern.test(input)) {
+            throw new Error(
+                "[ERROR] 지정된 구분자 외에 다른 문자가 포함되어 있습니다."
+            );
+        }
 
         /* 숫자 분리 */
-        let delimiter = new RegExp(`,|:${custom}`);
         let number = input.split(delimiter);
         number = number.map((num) => +num);
 
