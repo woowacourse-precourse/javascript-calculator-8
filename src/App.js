@@ -42,7 +42,7 @@ const extractNumbers = (input, delimiter) => {
   }
 
   const extractedNumbers = numbers.split(delimiter).map((num) => {
-    if (num.includes(' ')) {
+    if (/\s/.test(num)) {
       throwError(ERROR_MESSAGES.CONTAINS_WHITESPACE);
     }
     return Number(num);
