@@ -66,4 +66,16 @@ describe('문자열 계산기', () => {
       expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
     });
   });
+
+  test('입력사이에 구분자로 쉼표 와 콜론이 혼용되는 경우 처리한다: ["1:2,3"]', async () => {
+    const inputs = ["1:2,3"];
+    mockQuestions(inputs);
+    const logSpy = getLogSpy();
+    const outputs = ['결과 : 6'];
+    const app = new App();
+    await app.run();
+    outputs.forEach((output) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output));
+    });
+  });
 });
