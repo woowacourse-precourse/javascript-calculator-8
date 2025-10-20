@@ -5,7 +5,7 @@ export const DEFAULT_DELIMITERS = [":", ","];
 export const DEFAULT_DELIMITER_VALIDATION_PATTERN = /^[0-9\-.:,\s]+$/;
 // 커스텀 구분자 유효성 검사 정규식
 export const CUSTOM_DELIMITER_VALIDATION_PATTERN =
-  "^\\/\\/(.+?)\\\\n\\d+(?:\\1\\d+)*$";
+  /^\/\/(.+?)\\n\d+(?:\1\d+)*$/;
 // 커스텀 구분자 추출용 정규식
 export const CUSTOM_DELIMITER_EXTRACT_PATTERN = /^\/\/(.+)\\n(.+)$/;
 

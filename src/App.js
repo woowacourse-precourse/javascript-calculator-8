@@ -41,10 +41,7 @@ export const validateDefaultDelimiter = (input) => {
  * 커스텀 구분자 사용에 대한 유효성 검사를 진행합니다.
  */
 export const validateCustomDelimiter = (input) => {
-  const CUSTOM_DELIMITER_REGEX = new RegExp(
-    CUSTOM_DELIMITER_VALIDATION_PATTERN
-  );
-  if (!CUSTOM_DELIMITER_REGEX.test(input))
+  if (!CUSTOM_DELIMITER_VALIDATION_PATTERN.test(input))
     throw new Error(ERROR_MESSAGES.INVALID_CUSTOM_DELIMITER);
 };
 
