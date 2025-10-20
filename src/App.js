@@ -56,7 +56,7 @@ class App {
     }
 
     // 6. 최종 실행
-    rl.question("덧셈할 문자열을 입력해주세요\n", (input) => {
+    rl.question("덧셈할 문자열을 입력해주세요.\n", (input) => {
       try {
         const result = calSum(input);
         console.log(`결과 : ${result}`);
