@@ -7,6 +7,10 @@ class App {
     let result = 0;
     let prev = 0;
 
+    let customDelimiterBuffer = '';
+    let isCustomPossibility = false;
+    let customDelimiter = '';
+
     [...inputs].forEach((v, index) => {
       const delimeter = ',:';
 
@@ -22,7 +26,26 @@ class App {
         return;
       }
 
-      throw new Error('[ERROR]');
+      const forwardSlashs = '//'; // prefix
+      const lineFeed = '\\n'; // suffix
+      const customDelimiterMarker = forwardSlashs + lineFeed;
+
+      if (!customDelimiterMarker.includes(v)) {
+        if (!isCustomPossibility) throw Error('[ERROR]');
+        return;
+      }
+
+      customDelimiterBuffer += v;
+
+      if (customDelimiterBuffer === forwardSlashs) {
+        isCustomPossibility = true;
+        customDelimiterBuffer = '';
+      }
+
+      if (customDelimiterBuffer === lineFeed) {
+        customDelimiter = v;
+        customDelimiterBuffer = '';
+      }
     });
 
 
