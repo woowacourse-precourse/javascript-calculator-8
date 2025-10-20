@@ -1,14 +1,14 @@
 import { Console } from "@woowacourse/mission-utils";
-import StringAddCalculator from "./StringAddCalculator.js"; // StringAddCalculator 가져오기
+import StringAddCalculator from "./StringAddCalculator.
 
 class App {
   // 11번 기능
   async run() {
-    // 9번 기능
-    const inputString = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
-    
     try {
-        // 분리된 계산기 클래스의 add 함수를 호출하여 계산
+        // 9번 기능
+        const inputString = await Console.readLineAsync("덧셈할 문자열을 입력해 주세요.\n");
+        
+        // 1~8번 기능을 가진 add 함수를 호출해서 계산
         const result = StringAddCalculator.add(inputString); 
         
         // 10번 기능
