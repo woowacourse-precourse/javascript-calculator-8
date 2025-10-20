@@ -25,6 +25,7 @@ class App {
     if (input == null || input === "") return 0;
     const { sep, body } = this.parseInput(input);
     const nums = this.validateInput(sep, body);
+    return nums.reduce((acc, cur) => acc + cur, 0);
   }
   validateInput(sep, body) {
     const tokens = body.split(sep);
