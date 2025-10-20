@@ -55,6 +55,7 @@ class App {
 
         if (customDelimiterBuffer === lineFeed) {
           customDelimiter = v;
+          isCustomPossibility = false;
           customDelimiterBuffer = '';
         }
       });
