@@ -1,4 +1,5 @@
 import { readInput, printResult, printError } from "./io/InputHandler.js";
+import { calculateSum } from "./calculator/Calculator.js";
 
 class App {
   async run() {
